@@ -406,9 +406,11 @@ S.forEach((sh,k)=>{
   if(o.pos&&o.pos[id]){const p=o.pos[id];pos[id]=[pl==='wide'?p[0]*.9:p[0]*.7,p[1]]}
   else if((pl==='close'||pl==='over')&&who.length>0){ if(id===focusId)pos[id]=[0.2,5.2]; else {pos[id]=[(oi%2?-1:1)*(2.8+0.8*Math.floor(oi/2)),5.6];oi++} }
   else pos[id]=defPos(who.length,i)});
+ const NARROW={hallway:2.3,lockerRoom:2.6};const lim=NARROW[set];
+ if(lim)for(const id in pos)pos[id]=[Math.max(-lim,Math.min(lim,pos[id][0])),pos[id][1]];
  const dz=SETZ[set]||0;for(const id in pos)pos[id]=[pos[id][0],+(pos[id][1]+dz).toFixed(2)];
  // перемещения тоже сдвигаем по z
- if(o.mv){o.mvz={};for(const id in o.mv)o.mvz[id]=[o.mv[id][0]*(pl==='wide'?.9:.7),o.mv[id][1]+dz]}
+ if(o.mv){o.mvz={};for(const id in o.mv){let x=o.mv[id][0]*(pl==='wide'?.9:.7);if(lim)x=Math.max(-lim,Math.min(lim,x));o.mvz[id]=[x,o.mv[id][1]+dz]}}
  // говорящие
  const talk={};
  const bub=[];
@@ -437,7 +439,7 @@ S.forEach((sh,k)=>{
   if(o.face&&o.face[id]===-1)a.flip=true;
   // автоходьба для оживления: часть шотов wide/mid — персонаж проходит 0.9–1.4 м
   if(!a.moves&&!a.pose&&!a.poses&&!talk[id]&&(pl==='wide'||pl==='mid')&&dur>2.4&&cm!=='hold'&&((k+i)%3===0)&&!o.ins){
-    const dx=(a.at[0]>0?-1:1)*(pl==='wide'?1.4:.9);const nx=Math.max(-2.8,Math.min(2.8,a.at[0]+dx));
+    const dx=(a.at[0]>0?-1:1)*(pl==='wide'?1.4:.9);const L2=lim||2.8;const nx=Math.max(-L2,Math.min(L2,a.at[0]+dx));
     a.moves=[{t0:.25,t1:T(Math.max(1.4,dur-.35)),to:[+nx.toFixed(2),a.at[1]]}];a.autoFace=true;}
   // «живость»: если у актёра нет действия — лёгкое движение
   if(!a.gestures&&!a.moves&&!a.pose&&!a.poses&&!a.reacts){a.reacts=[[T(Math.min(.8,dur*.3)),i%2?'nod':'lean']]}
@@ -449,7 +451,7 @@ S.forEach((sh,k)=>{
  if(pl==='close'||pl==='over'){out.close=o.close||who[0];if(pl==='close'){cam.bgBlur=3}}
  out.camera=cam;
  if(o.fg)out.fgHeads=o.fg;else if(pl==='over'&&!o.fg)out.fgHeads=[[-3.2,2.4]];
- if(o.crowd)out.crowd=o.crowd;
+ if(o.crowd){out.crowd={...o.crowd};if(lim)out.crowd.x=[-(lim-.4),lim-.4]}
  // тексты
  const texts=[...bub];
  if(o.n)o.n.forEach(([id,text,color,t0,t1])=>{texts.push([t0!=null?t0:.15,t1!=null?t1:T(dur-.05),'neon',text,{actor:id,color}])});
