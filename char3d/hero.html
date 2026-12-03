@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+const P=new URLSearchParams(location.search);
+const AZ=+(P.get('a')||20)*Math.PI/180,VIEW=P.get('v')||'full',MOOD=P.get('m')||'calm',W=+(P.get('w')||1280),H=+(P.get('h')||1280),WAVE=P.get('wave');
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.NoToneMapping;document.body.appendChild(r.domElement);
+const scene=new THREE.Scene();
+const bc=document.createElement('canvas');bc.width=4;bc.height=512;const bg=bc.getContext('2d');const gr=bg.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#efe3d0');gr.addColorStop(1,'#dcc7a8');bg.fillStyle=gr;bg.fillRect(0,0,4,512);
+const bt=new THREE.CanvasTexture(bc);bt.colorSpace=THREE.SRGBColorSpace;scene.background=bt;
+scene.add(new THREE.HemisphereLight(0xfff6e8,0xb89a7a,1.5));
+const sun=new THREE.DirectionalLight(0xfff0d8,2.2);sun.position.set(-2.5,4.5,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-2,right:2,top:3,bottom:-1,near:1,far:15});sun.shadow.radius=6;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun);
+// toon
+const gm=new Uint8Array([120,175,225,255]);const grad=new THREE.DataTexture(gm,4,1,THREE.RedFormat);grad.needsUpdate=true;grad.minFilter=grad.magFilter=THREE.NearestFilter;
+const T=(c,o={})=>new THREE.MeshToonMaterial({color:c,gradientMap:grad,...o});
+const INK=new THREE.MeshBasicMaterial({color:0x1b2347,side:THREE.BackSide});
+const char=new THREE.Group();scene.add(char);
+function mk(g,m,x=0,y=0,z=0,p=char,ol=.012,sc=[1,1,1]){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(...sc);o.castShadow=o.receiveShadow=true;p.add(o);
+ if(ol){const h=new THREE.Mesh(g,INK);const b=g.boundingBox||(g.computeBoundingBox(),g.boundingBox);const s=new THREE.Vector3();b.getSize(s);
+  h.scale.set(1+ol*2/s.x,1+ol*2/s.y,1+ol*2/s.z);o.add(h);}return o;}
+const sph=(rad,m,x,y,z,p,sc,ol)=>mk(new THREE.SphereGeometry(rad,48,32),m,x,y,z,p,ol,sc);
+const cap=(rad,len,m,x,y,z,p,ol)=>mk(new THREE.CapsuleGeometry(rad,len,12,32),m,x,y,z,p,ol);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.MeshToonMaterial({color:0xe0b68a,gradientMap:grad}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const skin=T(0xf6eee2),skinS=T(0xeadfce);
+const blue=T(0xf0b43a),blueD=T(0xd89a22),blueL=T(0xf6c862);
+const orange=T(0x4a3340),orangeD=T(0x3a2630);
+const pants=T(0x4a5a78),white=T(0xf4f4f6),ink=new THREE.MeshBasicMaterial({color:0x1b2347});
+// ---- ноги ----
+for(const s of [-1,1]){const lg=new THREE.Group();lg.position.set(s*.12,1.0,0);char.add(lg);
+ cap(.07,.74,pants,0,-.48,0,lg);
+ sph(.13,white,0,-.93,.07,lg,[.95,.62,1.55]);
+ const st=sph(.12,blue,s*.0,-.9,.0,lg,[1,.18,1.3],0);st.position.z=.01;
+}
+// ---- торс-толстовка ----
+const tor=new THREE.Group();tor.position.set(0,1.0,0);char.add(tor);
+const bd=cap(.2,.34,blue,0,.3,0,tor);bd.scale.set(1.08,1,.78);
+for(const s of [-1,1])cap(.009,.2,white,s*.055,.42,.168,tor,0);
+const hood=mk(new THREE.TorusGeometry(.115,.045,16,32),blueD,0,.66,-.01,tor,.01);hood.rotation.x=Math.PI/2;hood.scale.set(1,.9,1);
+// шея
+cap(.05,.07,skin,0,1.72,0,char,.01);
+// ---- руки ----
+const arms={};
+for(const s of [-1,1]){const sh=new THREE.Group();sh.position.set(s*.255,1.57,0);char.add(sh);arms[s]=sh;
+ cap(.06,.3,blue,0,-.19,0,sh);
+ sph(.062,skin,0,-.43,0,sh,[1,1.05,.9]);
+  sh.rotation.z=s*.1;sh.rotation.x=s>0?-.1:.08;}
+if(WAVE){arms[1].rotation.z=-2.5;arms[1].rotation.x=0;}
+// ---- голова ----
+const head=new THREE.Group();head.position.set(0,1.98,0);char.add(head);
+sph(.27,skin,0,0,0,head,[1,1.06,.96],.013);
+// лицо
+const ey=-.01;
+for(const s of [-1,1]){
+ if(MOOD==='shock'||MOOD==='open'){const e=sph(.048,white,s*.095,ey,.245,head,[1,1.15,.4],.006);sph(.022,ink,s*.095,ey,.265,head,[1,1,.4],0);}
+ else{const a=new THREE.Mesh(new THREE.TorusGeometry(.042,.008,8,24,Math.PI),ink);a.position.set(s*.095,ey,.255);a.rotation.z=Math.PI;head.add(a);}
+ const br=cap(.007,.06,ink,s*.095,.075+(MOOD==='shock'?.03:0),.25,head,0);br.rotation.z=Math.PI/2+(MOOD==='sad'?-s*.4:MOOD==='angry'?s*.4:s*.1);
+}
+if(MOOD==='shock'){sph(.032,T(0x8a2a3a),0,-.1,.255,head,[1,1.3,.4],.005);}
+else if(MOOD==='angry'||MOOD==='sad'){const m=new THREE.Mesh(new THREE.TorusGeometry(.035,.007,8,20,Math.PI),ink);m.position.set(0,-.1+(MOOD==='sad'?0:-.02),.258);m.rotation.z=MOOD==='sad'?0:Math.PI;head.add(m);}
+else{const m=new THREE.Mesh(new THREE.TorusGeometry(.035,.007,8,20,Math.PI),ink);m.position.set(0,-.085,.258);m.rotation.z=Math.PI;head.add(m);}
+if(MOOD==='calm'||MOOD==='sweat'){sph(.014,T(0xbfe6ff),.19,.1,.19,head,[.8,1.3,.6],.004);}
+// румянец-блик
+for(const s of [-1,1])sph(.04,T(0xf4b8a8),s*.15,-.06,.2,head,[1.3,.8,.3],0);
+// ---- простая причёска: гладкая шапка + чёлка ----
+const hg=new THREE.Group();head.add(hg);
+const cp=mk(new THREE.SphereGeometry(.292,48,32,0,Math.PI*2,0,Math.PI*.46),orange,0,.01,-.02,hg,.012);cp.rotation.x=-.32;
+sph(.27,orange,0,.02,-.07,hg,[1.02,1.0,.9],0);
+const bang=mk(new THREE.SphereGeometry(.15,32,24,0,Math.PI*2,0,Math.PI*.5),orange,.06,.17,.17,hg,.01);bang.rotation.set(.9,0,-.5);bang.scale.set(1.5,1,.8);
+// два хвостика-шара
+for(const sx of [-1,1])sph(.07,orange,sx*.27,.0,-.05,hg,[1,1.1,1],.01);
+
+// ---- простая 3D-комната ----
+const W1=T(0xe9d6b8),W2=T(0xdcc4a2),WOOD=T(0xc98f5a),RUG=T(0x6aa89a);
+const back=mk(new THREE.BoxGeometry(9,4.2,.2),W1,0,2.1,-2.6,scene,0);back.receiveShadow=true;
+const left=mk(new THREE.BoxGeometry(.2,4.2,9),W2,-3.6,2.1,.5,scene,0);
+const rug=mk(new THREE.CylinderGeometry(1.5,1.5,.03,64),RUG,0,.015,0,scene,.012);
+const win=mk(new THREE.BoxGeometry(1.7,1.5,.06),T(0xbfe3f5),1.5,2.2,-2.47,scene,.03);
+for(const [w,h,x,y] of [[1.7,.07,0,0],[.07,1.5,0,0]])mk(new THREE.BoxGeometry(w,h,.1),WOOD,1.5+x,2.2+y,-2.42,scene,.01);
+const shelf=mk(new THREE.BoxGeometry(1.2,.07,.35),WOOD,-1.6,2.2,-2.4,scene,.01);
+for(let i=0;i<5;i++)mk(new THREE.BoxGeometry(.14,.4+i%2*.1,.22),T([0xe86a5a,0x5a8ae8,0xf0c04a,0x6ab88a,0xa87ad8][i]),-2.05+i*.2,2.45+i%2*.05,-2.4,scene,.008);
+const chair=new THREE.Group();scene.add(chair);
+mk(new THREE.BoxGeometry(.7,.08,.7),WOOD,1.9,.55,-.8,chair,.012);mk(new THREE.BoxGeometry(.7,.8,.08),WOOD,1.9,.98,-1.14,chair,.012);
+for(const x of [-.3,.3])for(const z of [-.3,.3])mk(new THREE.BoxGeometry(.07,.55,.07),WOOD,1.9+x,.27,-.8+z,chair,.008);
+// ---- камера ----
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,50);
+let tgt=new THREE.Vector3(0,1.15,0),dist=(VIEW==='room'?9:5.2),el=.1;
+if(VIEW==='head'){tgt.set(0,2.0,0);dist=2.5;el=.04;}
+if(VIEW==='bust'){tgt.set(0,1.6,0);dist=3.7;el=.06;}
+cam.position.set(Math.sin(AZ)*dist,tgt.y+Math.sin(el)*dist+.1,Math.cos(AZ)*dist);cam.lookAt(tgt);
+r.render(scene,cam);window.READY=true;
+</script></body></html>
