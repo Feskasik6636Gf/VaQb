@@ -64,12 +64,12 @@ def ss(t):
 # ===== тело одним мешем + складки =====
 def body():
     sk=[('pelvis',(0,0,HIP_Z+.06),(.225,.15)),('chest',(0,0,SHOULDER_Z-.10),(.235,.15)),('neck',(0,0,NECK_Z+.01),(.055,.055)),
-     ('shL',(-.285,0,SHOULDER_Z-.04),(.085,.09)),('elL',(-.305,0,SHOULDER_Z-.33),(.083,.083)),('haL',(-.305,-.02,HIP_Z+.04),(.074,.074)),
-     ('shR',(.285,0,SHOULDER_Z-.04),(.085,.09)),('elR',(.305,0,SHOULDER_Z-.33),(.083,.083)),('haR',(.305,-.02,HIP_Z+.04),(.074,.074)),
+     ('clL',(-.16,0,SHOULDER_Z),(.095,.10)),('shL',(-.275,0,SHOULDER_Z-.045),(.098,.098)),('uaL',(-.298,.004,SHOULDER_Z-.19),(.088,.088)),('elL',(-.305,.008,SHOULDER_Z-.33),(.078,.078)),('faL',(-.306,-.006,SHOULDER_Z-.45),(.073,.073)),('haL',(-.305,-.02,HIP_Z+.04),(.066,.066)),
+     ('clR',(.16,0,SHOULDER_Z),(.095,.10)),('shR',(.275,0,SHOULDER_Z-.045),(.098,.098)),('uaR',(.298,.004,SHOULDER_Z-.19),(.088,.088)),('elR',(.305,.008,SHOULDER_Z-.33),(.078,.078)),('faR',(.306,-.006,SHOULDER_Z-.45),(.073,.073)),('haR',(.305,-.02,HIP_Z+.04),(.066,.066)),
      ('hipL',(-.105,0,HIP_Z+.02),(.105,.10)),('knL',(-.105,0,.40),(.092,.092)),('anL',(-.105,0,.05),(.098,.098)),
      ('hipR',(.105,0,HIP_Z+.02),(.105,.10)),('knR',(.105,0,.40),(.092,.092)),('anR',(.105,0,.05),(.098,.098))]
     ix={n:i for i,(n,_,_) in enumerate(sk)}
-    ed=[('pelvis','chest'),('chest','neck'),('chest','shL'),('shL','elL'),('elL','haL'),('chest','shR'),('shR','elR'),('elR','haR'),('pelvis','hipL'),('hipL','knL'),('knL','anL'),('pelvis','hipR'),('hipR','knR'),('knR','anR')]
+    ed=[('pelvis','chest'),('chest','neck'),('chest','clL'),('clL','shL'),('shL','uaL'),('uaL','elL'),('elL','faL'),('faL','haL'),('chest','clR'),('clR','shR'),('shR','uaR'),('uaR','elR'),('elR','faR'),('faR','haR'),('pelvis','hipL'),('hipL','knL'),('knL','anL'),('pelvis','hipR'),('hipR','knR'),('knR','anR')]
     me=bpy.data.meshes.new('sk');me.from_pydata([p for _,p,_ in sk],[(ix[a],ix[b]) for a,b in ed],[])
     o=bpy.data.objects.new('sk',me);sc.collection.objects.link(o);bpy.context.view_layer.objects.active=o;o.select_set(True)
     bpy.ops.object.modifier_add(type='SKIN')
@@ -246,11 +246,15 @@ def hair(h):
     return parts
 # ===== кисть: ладонь, 4 пальца и большой палец (обобщённо, мягко) =====
 def hand(side,pos):
-    s=side;V=[('wr',(0,0,.06),(.058,.054)),('palm',(0,-.004,-.03),(.060,.034))]
+    """кисть одним мешем (Skin+Subsurf): круглая ладонь, 4 слегка разведённых пальца из 3 суставов, большой палец отходит от ладони"""
+    s=side;V=[('wr',(0,0,.06),(.054,.046)),('palm',(0,-.004,-.034),(.058,.032))]
     E=[('wr','palm')]
-    for i,fx in enumerate((-.039,-.013,.013,.039)):
-        L=.040-abs(fx)*.45;V+=[(f'fb{i}',(fx,-.006,-.066),(.0165,.0165)),(f'ft{i}',(fx*1.02,-.012,-.066-L),(.0150,.0150))];E+=[('palm',f'fb{i}'),(f'fb{i}',f'ft{i}')]
-    V+=[('tb',(-s*.030,-.028,-.020),(.021,.021)),('tt',(-s*.034,-.040,-.066),(.0175,.0175))];E+=[('palm','tb'),('tb','tt')]
+    for i,(fx,k) in enumerate(((-.045,.80),(-.015,1.0),(.015,1.05),(.045,.9))):
+        sp=1+.16*abs(fx)/.045*0+.12;fl=.032*k
+        V+=[(f'fb{i}',(fx,-.008,-.064),(.0150,.0135)),(f'fm{i}',(fx*sp,-.014,-.064-fl),(.0135,.0125)),(f'ft{i}',(fx*sp*1.05,-.024,-.064-fl-.026*k),(.0108,.0108))]
+        E+=[('palm',f'fb{i}'),(f'fb{i}',f'fm{i}'),(f'fm{i}',f'ft{i}')]
+    V+=[('tb',(-s*.040,-.016,-.026),(.0165,.0165)),('tm',(-s*.058,-.026,-.044),(.0140,.0140)),('tt',(-s*.066,-.032,-.064),(.0120,.0120))]
+    E+=[('palm','tb'),('tb','tm'),('tm','tt')]
     ix={n:i for i,(n,_,_) in enumerate(V)}
     me=bpy.data.meshes.new('hsk');me.from_pydata([p for _,p,_ in V],[(ix[a_],ix[b_]) for a_,b_ in E],[])
     o=bpy.data.objects.new('hsk',me);sc.collection.objects.link(o);bpy.context.view_layer.objects.active=o;o.select_set(True)
@@ -340,7 +344,7 @@ def area(loc,e,col,size,tgt=(0,0,1.0)):
 area((-4.2,-5.6,5.0),650,(1,.93,.84),5.0);area((5.5,-3.5,2.4),200,(.78,.86,1),4.0);area((3.0,5.0,4.2),450,(1,.9,.8),3.5)
 w=bpy.data.worlds.new('w');w.use_nodes=True;sc.world=w;b=w.node_tree.nodes['Background'];b.inputs['Color'].default_value=(*srgb(0xd8ccb8),1);b.inputs[1].default_value=.6
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;cam.lens=60
-V={'front':((0,-5.0,1.0),(0,0,1.0)),'three':((2.6,-4.4,1.1),(0,0,1.0)),'side':((5.0,0,1.0),(0,0,1.0)),'head':((.7,-2.4,1.72),(0,0,1.62)),'headf':((0,-2.3,1.76),(0,0,1.72)),'hand':((.9,-1.9,.8),(-.15,-.02,.75)),'shoes':((.55,-1.35,.42),(0,0,.1)),'handL':((-.75,-1.1,.9),(-.305,-.02,.77)),'handR':((.75,-1.1,.9),(.305,-.02,.77)),'handLs':((-1.3,.2,.85),(-.305,-.02,.77)),'wrist':((.0,-.95,.78),(.0,0,.76)),'ankle':((.0,-1.1,.2),(0,0,.14)),'shoeside':((1.3,-.3,.35),(0,0,.08)),'shoeback':((-.9,1.2,.45),(0,0,.1))}
+V={'front':((0,-5.0,1.0),(0,0,1.0)),'three':((2.6,-4.4,1.1),(0,0,1.0)),'side':((5.0,0,1.0),(0,0,1.0)),'head':((.7,-2.4,1.72),(0,0,1.62)),'headf':((0,-2.3,1.76),(0,0,1.72)),'hand':((.9,-1.9,.8),(-.15,-.02,.75)),'shoes':((.55,-1.35,.42),(0,0,.1)),'handL':((-.75,-1.1,.9),(-.305,-.02,.77)),'handR':((.75,-1.1,.9),(.305,-.02,.77)),'handLs':((-1.3,.2,.85),(-.305,-.02,.77)),'wrist':((.0,-.95,.78),(.0,0,.76)),'ankle':((.0,-1.1,.2),(0,0,.14)),'handsF':((0,-1.35,.82),(0,0,.76)),'handsS':((1.35,-.05,.80),(.305,-.02,.76)),'handsB':((1.0,-1.0,.95),(.2,-.02,.8)),'shoeside':((1.3,-.3,.35),(0,0,.08)),'shoeback':((-.9,1.2,.45),(0,0,.1))}
 loc,look=V[VIEW];co.location=loc;co.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
 coll=bpy.data.collections.new('NoInk');sc.collection.children.link(coll)
 for o in NOINK:
