@@ -1,0 +1,248 @@
+0|0|0.0-4.0|Marcus stands at the front of Ms. Ferrell's class with your slides glowing on the screen.
+1|16|4.6-7.9|I made every single one myself. Ms. Ferrell claps.
+2|25|8.6-12.3|So does everyone else. You stay in your seat with your mouth open.
+3|38|12.9-17.4|Above Marcus's head, gold letters unroll like a receipt. Owes you.
+4|49|18.0-22.2|One whole weekend. Six sets of homework answers. One apology.
+5|59|23.0-26.6|Marcus looks right at you and smiles. Thanks for the notes, Nova.
+6|71|27.3-31.5|You rub your eyes. The receipt is still there. You look at Ms. Ferrell.
+7|85|32.0-34.7|Owes you. One detention that wasn't yours.
+8|92|35.4-39.3|You look at the kid next to you. Three pencils. One secret kept.
+9|105|40.0-41.9|You can see everyone's debt to you.
+10|112|42.3-46.3|And there are three people whose lines are always empty. You haven't noticed yet.
+11|126|46.9-49.1|After class, you catch Marcus at his locker.
+12|134|49.6-50.8|You don't plan what you say.
+13|140|51.2-54.0|You just read it off the air. You owe me an apology.
+14|152|54.7-58.6|Marcus's mouth opens before he decides to open it. I'm sorry.
+15|163|58.9-62.7|I'm really sorry. I didn't even want to do it. I just... He stops.
+16|177|63.4-66.2|He looks as surprised as you are. Above his head,
+17|187|66.6-71.0|one line flickers and disappears. One apology. Gone.
+18|195|71.6-76.2|That's the rule. Say a debt out loud and the person pays it. They can't say no.
+19|212|76.6-78.3|They never know why they said yes.
+20|219|78.9-80.9|By lunch, you've figured out the rest.
+21|226|81.4-85.1|The ledger counts everything. Money, rides, favors,
+22|233|85.5-87.3|lies covered, secrets kept.
+23|237|88.0-91.0|Your best friend Dev owes you 11 rides to hockey practice.
+24|248|91.6-93.1|You say it and he stops chewing.
+25|255|93.6-96.5|My mom's driving you home today. Also, you're coming to dinner.
+26|266|97.0-100.0|He looks confused the whole time. He says it twice.
+27|276|100.8-105.1|Your little sister Poppy owes you nine secrets kept. The lamp, the cat,
+28|289|105.4-107.2|the diary she thinks you never read.
+29|296|107.7-110.2|At breakfast, she slides her waffles onto your plate.
+30|305|110.7-112.2|I don't know why I'm doing this.
+31|312|112.2-113.6|Don't question it.
+32|315|114.0-117.0|Principal Brandt owes you one detention you never earned.
+33|324|117.5-118.9|You say it softly in the hallway.
+34|331|119.4-121.1|He stands there for a long time.
+35|338|121.6-124.3|Then he signs a pass. Take Friday off.
+36|346|124.9-127.6|The lunch lady owes you a scoop she skipped in third grade.
+37|358|128.2-131.5|You get tater tots to the rim. Your mom's line is empty.
+38|370|132.0-134.8|Your dad's line is empty. Your Gran's line is empty.
+39|380|135.3-136.5|You figure they just paid up.
+40|386|136.8-138.4|Or the power skips family.
+41|391|138.9-140.1|You don't think about it again.
+42|397|140.1-141.7|Not for a long time.
+43|402|142.3-146.0|For one whole week, it is the best thing that has ever happened to you.
+44|417|146.4-147.7|Nobody cuts in front of you.
+45|423|148.0-150.0|Nobody copies your homework without asking.
+46|429|150.4-151.8|Nobody laughs at your shoes.
+47|434|152.4-154.6|You walk down the hallway and every single
+48|442|154.6-157.1|person has a little gold receipt over their head.
+49|451|157.2-158.7|And you read it like a menu.
+50|458|159.3-162.4|The bus driver owes you a seat from the second week of sixth grade.
+51|472|163.0-166.3|You say it and the kid in the front row moves without being asked.
+52|486|166.3-169.8|Coach Dunn owes you one apology for the dodgeball incident.
+53|496|170.2-173.1|He gives it at practice, loud, to the whole team.
+54|506|173.7-176.6|Even the janitor owes you something. A bag of cough drops.
+55|517|177.2-178.6|You decide you'll let that one go.
+56|524|179.2-180.5|You feel like a king.
+57|529|181.0-185.6|You feel like a king who has never once been told no. Then you notice something.
+58|545|186.3-187.5|The numbers aren't random.
+59|549|188.0-190.3|They only grow when you do something for somebody.
+60|558|190.8-195.4|So you start doing something for everybody. You lend a pencil. You hold a door.
+61|573|195.4-199.4|You cover for a kid who forgot his permission slip. You split your fries.
+62|587|200.0-203.7|Every time, a number ticks up above a head like a seed coming up.
+63|601|204.2-206.3|You call it planting. By October,
+64|607|206.8-210.4|11 kids owe you something. By November, 112.
+65|615|211.3-215.1|A girl in the band owes you a ride, a charger, and her whole Tuesday.
+66|630|215.7-218.9|A kid in the grade above owes you one lie told to his dad.
+67|644|219.3-221.4|You never have to ask for anything big.
+68|652|221.8-223.8|They just look at you and know they're behind.
+69|661|223.8-228.2|In December, you decide to run for student council. You don't give a speech.
+70|675|228.6-232.4|You walk the hall. I'd like a vote. Of course, obviously.
+71|686|233.1-234.9|You win with 91%.
+72|690|234.9-237.0|The other 9 % didn't show up.
+73|697|237.4-240.5|At the victory party, the whole gym stands up and claps.
+74|708|241.0-243.0|You read every receipt in the room.
+75|715|243.7-247.0|340 gold lines glowing like a city at night.
+76|724|247.5-249.5|Psychologists call it reciprocity.
+77|728|249.9-253.3|In one famous experiment, a stranger gave people a free soda.
+78|739|253.3-256.4|A few minutes later, he asked them to buy raffle tickets.
+79|750|256.9-259.6|The people who got the soda bought about twice as many,
+80|761|260.0-263.6|even when they didn't like him, even when they didn't care about the raffle.
+81|775|264.0-267.3|People can't stand owing somebody. It feels heavy.
+82|783|267.8-270.0|They will do almost anything to set it down.
+83|792|270.6-273.8|You are collecting that weight from 340 people.
+84|800|274.2-276.7|You don't think about what they do with it when they leave the room.
+85|814|277.1-279.7|They carry it into the hallway. They carry it home.
+86|824|280.1-283.0|They carry it into every conversation they have with you.
+87|834|283.0-284.5|And it makes them smaller.
+88|839|285.2-288.1|Dev stops sitting with you in January. He doesn't say why.
+89|850|288.6-290.3|His tray just ends up somewhere else.
+90|857|290.8-295.3|You find him in the library behind the atlases. What's going on? He doesn't look up.
+91|873|295.8-297.9|It's like hanging out with a bank, he says.
+92|882|298.4-302.1|Every time I see you, I owe you something new. You tell him he doesn't.
+93|897|302.5-306.2|He looks right at you. Yes, I do. Above his head,
+94|908|306.6-309.3|14 rides. You didn't even say anything.
+95|915|309.8-312.0|The hallway goes quiet when you walk down it.
+96|924|312.0-315.2|Everybody says, hey, everybody says it fast.
+97|931|315.9-318.7|Kids hold doors for you with a little panic in their shoulders.
+98|943|319.4-320.8|Nobody teases you anymore.
+99|947|321.4-324.4|Nobody invites you anywhere either. In February,
+100|954|324.7-327.6|you find out about Jaden's birthday party from a group photo.
+101|965|328.2-332.7|You catch him by the vending machine. Why wasn't I invited? He picks at the wrapper.
+102|981|333.4-337.3|If you're there, everybody has to be extra nice. It's exhausting.
+103|992|338.0-339.2|He gives you a bag of chips.
+104|999|339.9-344.3|His number goes up by one. You don't say it. You never say it.
+105|1013|344.7-346.9|But now you can't stop seeing it.
+106|1020|347.4-350.6|Then you do the worst thing yet. And it's to Poppy.
+107|1031|351.2-354.3|She's nine and she's been guarding one secret for a month.
+108|1042|354.8-357.6|You can see it in the way she hums. At dinner,
+109|1053|358.0-359.4|you whisper it across the table.
+110|1059|360.0-363.7|You owe me nine secrets. I'll take one. Who do you like?
+111|1071|364.3-366.6|Her fork stops. Please don't.
+112|1076|367.1-371.6|But the ledger doesn't care what she wants. She says his name. Theo.
+113|1089|372.3-373.9|Her whole face goes red.
+114|1094|374.5-376.1|Mom doesn't hear it, but you do.
+115|1101|376.6-378.7|Poppy puts her fork down and walks upstairs.
+116|1109|379.5-382.0|That night, there's a sign on her door in marker.
+117|1119|382.6-385.1|No accountants. The next morning,
+118|1124|385.4-386.7|she doesn't slide you her waffles.
+119|1130|387.3-389.1|She doesn't owe you anything anymore.
+120|1136|389.7-392.2|You'd give a whole year of waffles to have it back.
+121|1147|393.0-395.9|Jules is the only person who still sits across from you.
+122|1158|396.3-398.2|She's been your best friend since you were four.
+123|1167|398.8-400.2|Her line was always empty.
+124|1172|400.2-401.8|You loved that about her.
+125|1177|402.2-406.2|Then you look up one day in the cafeteria and her line says 22.
+126|1191|406.8-410.9|You didn't mean to. You bought her fries when she forgot her money. You said,
+127|1206|411.4-413.8|don't worry about it. You covered her for the test.
+128|1216|414.2-416.0|You gave her your hoodie when she was cold.
+129|1225|416.5-420.7|A thousand tiny favors and every one of them quietly went on the tab.
+130|1239|421.2-424.0|By March, it's 38. She notices,
+131|1245|424.7-426.3|why do you keep doing stuff for me?
+132|1253|426.6-429.6|It feels like you're charging me. I'm not, you say.
+133|1263|430.2-434.5|She looks at your face for a long time. Above her head, 38.
+134|1276|435.2-437.4|She looks down at her tray. Okay.
+135|1283|438.1-442.9|You sit in your room that night and try to feel good about the victory party. You can't.
+136|1301|443.3-445.7|So you do something you haven't done in months.
+137|1310|446.2-449.8|You walk down to the kitchen and look at your mom. She's at the sink,
+138|1325|450.0-453.9|still in her work cardigan, scrubbing a pan that has already been scrubbed.
+139|1338|454.3-455.4|Her line is empty.
+140|1342|456.0-457.1|It's always been empty.
+141|1346|457.6-459.4|You look at it for a long time.
+142|1354|459.4-463.5|For the first time, you wonder what her ledger would say about you.
+143|1367|463.9-465.2|You can't see what you owe.
+144|1373|465.8-467.0|You can only do math.
+145|1378|467.8-469.8|She drives you to school every morning,
+146|1385|470.2-473.0|home every afternoon. Two rides a day,
+147|1392|473.4-476.3|180 school days a year, six years,
+148|1399|477.0-479.2|2,160 rides.
+149|1401|479.8-481.0|And that's only the rides.
+150|1406|481.8-483.7|Nobody has ever said it out loud.
+151|1413|484.3-487.7|Nobody has ever written it down. Mom turns around.
+152|1422|488.4-490.2|You've been quiet. Nothing.
+153|1426|491.0-494.1|She scoops extra mashed potatoes onto your plate without a word.
+154|1437|494.7-497.5|Her line is still empty. She isn't counting.
+155|1445|498.0-499.4|She has never been counting.
+156|1450|500.2-504.9|On the Monday after midterms, Jules sets a gallon bag on your desk. Inside,
+157|1464|505.3-509.0|there are 31 things. A pack of gum. A phone charger.
+158|1475|509.5-511.9|A blue hoodie. The same one. Brand new.
+159|1483|512.5-514.0|A gift card to the milkshake place.
+160|1490|514.7-517.1|Everyone has a sticky note with a date on it.
+161|1500|517.1-521.1|February 2, February 19, March 6.
+162|1506|521.7-526.5|She spent her whole birthday money. I paid it back. I counted. We're even.
+163|1520|527.3-531.3|Above her head, for the first time in her life, there's nothing at all.
+164|1534|531.8-535.9|She walks to the door. You open your mouth. She doesn't turn around.
+165|1547|536.5-538.9|You've never wanted anyone to owe you more
+166|1555|538.9-542.5|than you want her to owe you right now. In June,
+167|1566|542.9-545.0|the last assembly of the year is held in the gym.
+168|1577|545.0-548.4|You are class president. You walk up to the podium.
+169|1587|549.0-550.5|The principal hands you the microphone.
+170|1593|551.4-553.1|600 people look up at you.
+171|1599|553.6-555.6|Above every one of them, gold.
+172|1605|556.3-560.7|A sea of numbers that goes all the way to the back wall. In the front row,
+173|1622|561.0-563.4|Marcus sits with his hands pressed between his knees.
+174|1631|564.0-565.2|His line is 41.
+175|1635|565.9-567.9|You have been collecting from him since September.
+176|1643|568.5-570.5|He looks as scared as a kid can look.
+177|1652|571.1-575.0|You've never tried to say it to everyone at once. You could do it now.
+178|1667|575.6-577.1|Say it into the microphone.
+179|1672|577.6-582.1|600 people would pay in front of each other. Early dismissal. The trip.
+180|1685|582.6-585.2|A standing ovation. Whatever you wanted.
+181|1691|585.6-587.1|However long you wanted it.
+182|1696|587.7-589.0|You look out across the room.
+183|1702|589.5-590.9|Then you look up at the bleachers.
+184|1709|591.5-592.9|Your mom is in the third row.
+185|1716|593.5-595.5|She's holding her phone sideways to film.
+186|1723|596.0-597.2|She took the afternoon off.
+187|1728|597.7-600.7|You didn't even tell her you were speaking. Next to her,
+188|1739|601.0-603.9|Gran has a tiny paper flag she must have made in the car.
+189|1752|604.5-605.7|Their lines are empty.
+190|1756|606.3-609.7|Nobody in that whole gym is counting the way they're counting.
+191|1767|610.5-613.9|You do the math again. 2160.
+192|1773|614.6-617.6|You lean toward the microphone. Everybody's paid.
+193|1780|618.5-622.9|The gold goes out like a blackout rolling down a city. Row by row.
+194|1794|623.4-627.4|Marcus's number is the last one. 41, then 12,
+195|1803|627.9-630.9|then nothing. The gym is just a gym.
+196|1811|630.9-632.7|You see 600 faces.
+197|1815|633.2-636.4|And for the first time since September, they're only faces.
+198|1825|637.1-638.5|You never see another number.
+199|1830|639.1-642.2|You walk off the stage with a speech in your pocket you didn't give.
+200|1844|642.8-645.8|Marcus is waiting by the door. I need to say something.
+201|1855|646.4-648.1|He walks to the microphone on his own.
+202|1863|648.6-650.3|His legs shake the whole way.
+203|1869|650.9-654.7|The slides in Ms. Ferrell's class. I didn't make them. Nova did.
+204|1881|655.2-657.3|Everyone claps for the wrong person at first.
+205|1889|657.8-659.1|And then the right one.
+206|1894|659.1-660.6|Nobody told him to.
+207|1898|661.1-664.1|You check above his head out of habit. There is nothing there.
+208|1910|664.6-666.5|You will never know what that cost him.
+209|1918|667.1-671.5|Dev is at your lunch table on Monday. He puts his tray down. He doesn't say anything.
+210|1935|672.1-674.0|You don't ask. From now on,
+211|1941|674.3-675.8|you'll never know who owes you.
+212|1947|676.3-679.9|You'll never know who isn't keeping score. You just have to guess.
+213|1959|680.5-682.1|And you decide to guess generously.
+214|1965|682.9-684.6|Jules is on the bench by the bus loop.
+215|1974|685.1-689.7|You sit down and hand her the gallon bag. Everything's still inside. Even the hoodie.
+216|1989|690.3-694.2|Keep it. That's 31 things. I know. I wasn't counting.
+217|1999|694.7-699.2|She raises an eyebrow. You were. Yeah, you say. I was.
+218|2010|699.7-703.2|I stopped. She holds the bag in her lap and doesn't say anything.
+219|2023|703.6-706.3|Then she takes a pencil from your hand. Tomorrow,
+220|2032|706.6-708.3|she gives you a gummy worm from her lunch.
+221|2041|708.8-712.9|You can't tell if she's paying you back or just giving it to you. That's the point.
+222|2058|712.9-716.7|That night, Poppy's door is open for the first time in months.
+223|2070|717.3-721.2|No accountants is still taped up, but someone has crossed out the word no.
+224|2084|721.7-725.2|You knock on the frame. She doesn't owe you a single thing.
+225|2096|725.5-728.1|And you can't see it, so you just sit on her floor.
+226|2108|728.7-730.6|You promise not to ask for anything.
+227|2115|731.2-732.4|She watches you for a while.
+228|2121|732.9-737.7|Then she tells you the name again, on purpose. This time, nobody makes her.
+229|2135|738.2-740.2|On Tuesday, you wake up at 6:10.
+230|2142|740.2-744.0|You make coffee for the first time in your life and spill half of it.
+231|2157|744.4-745.9|You carry the mug to your mom's room.
+232|2165|746.4-748.0|She sits up and looks at it.
+233|2172|748.3-749.9|What did I do to deserve this?
+234|2179|750.5-754.7|About 2,160 rides, you say. She doesn't understand.
+235|2187|755.3-759.4|She holds your face in both hands anyway. I'll take it. In September,
+236|2200|759.8-761.0|there's a new group project.
+237|2205|761.5-763.1|Ms. Ferrell hands out the assignments.
+238|2211|763.7-766.0|Marcus slides his notebook across the desk.
+239|2218|766.5-767.6|You slide yours back.
+240|2222|767.6-770.2|He takes a long look at the slides you made.
+241|2232|770.7-772.1|He doesn't take your name off them.
+242|2239|772.5-774.8|In front of the class, he points right at you.
+243|2249|775.3-779.1|Nova did every one of these. Thanks for the notes, Nova. Anytime.
+244|2261|779.8-783.5|You don't look above his head. There's nothing to see. There never was.
+245|2274|784.0-785.8|And sometimes, late at night,
+246|2279|786.2-790.2|you still wonder what number would be hanging over your own. So,
+247|2291|790.5-792.7|would you want to see everyone's debt to you?
