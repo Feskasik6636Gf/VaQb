@@ -36,14 +36,14 @@ def capsule(name,loc,r,length,mat,rot=(0,0,0),noink=False):
     me=bpy.data.meshes.new(name);bm.to_mesh(me);bm.free();o=obj(me,name,[mat]);o.location=loc;o.rotation_euler=rot
     if noink:NOINK.append(o)
     return o
-SKIN=pbr(0xf3d3bd,.62,sss=.18,name='skin');SKIN_D=pbr(0xd6aa90,.65,sss=.15,name='skinD')
+SKIN=pbr(0x231d30,.3,spec=.7,name='skin');SKIN_D=pbr(0x4a3f5e,.4,spec=.5,name='skinD')
 HOOD=pbr(0xd81f28,.86,sheen=.25,name='hoodie');HOOD_D=pbr(0xb81a22,.88,sheen=.4,name='hoodieD');HOOD_L=pbr(0xee4048,.86,sheen=.5,name='hoodieL')
 PANTS=pbr(0x2a2426,.84,sheen=.4,name='pants');PANTS_D=pbr(0x1f1a1c,.86,name='pantsD');SHOE=pbr(0xe3232c,.62,name='shoe');SOLE=pbr(0xd9d1c4,.7,name='sole');SHOE_A=pbr(0xb81a22,.7,name='shoeA')
 HAIR=pbr(0x6e3c22,.55,sheen=.25,spec=.3,name='hair');HAIR_L=pbr(0xb8703e,.55,sheen=.25,spec=.3,name='hairL');HAIR_D=pbr(0x4a2414,.6,name='hairD')
 INKM=pbr(0x1a1226,.5,name='ink');BROW=pbr(0x4a2414,.6,name='brow')
-SCL=pbr(0xfdfaf6,.35,spec=.3,name='sclera');IRO=pbr(0x4a2a1a,.4,name='irisO');IRI=pbr(0x8a5230,.4,name='irisI');PUP=pbr(0x0a0710,.3,name='pupil')
+SCL=pbr(0xfdfaf6,.35,spec=.3,name='sclera');IRO=pbr(0x15101e,.4,name='irisO');IRI=pbr(0x2a2038,.4,name='irisI');PUP=pbr(0x0a0710,.3,name='pupil')
 HLM=pbr(0xffffff,.2,name='hl');HLM.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,1,1,1);HLM.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=2.2
-TEAL=pbr(0x2fb59a,.8,sheen=.4,name='teal');WHITE=pbr(0xf6f2ec,.62,name='white');MOUTHM=pbr(0x7d2233,.5,name='mouth');TONG=pbr(0xd9607a,.55,name='tongue');BLUSH=pbr(0xf2a79a,.7,sss=.2,name='blush');LIP=pbr(0xd98f84,.55,sss=.15,name='lip')
+TEAL=pbr(0x2fb59a,.8,sheen=.4,name='teal');WHITE=pbr(0xf6f2ec,.62,name='white');MLINE=pbr(0xf3ecfa,.5,name='mline');MOUTHM=pbr(0x7d2233,.5,name='mouth');TONG=pbr(0xd9607a,.55,name='tongue');BLUSH=pbr(0xf2a79a,.7,sss=.2,name='blush');LIP=pbr(0xd98f84,.55,sss=.15,name='lip')
 def ss(t):
     t=max(0,min(1,t));return t*t*(3-2*t)
 # ===== тело одним мешем + складки =====
@@ -136,15 +136,15 @@ def face(h,ex):
     P.append(tube([ray(h,0,HC.z-.07,.002),ray(h,0,HC.z-.105,.0035)],.0028,SKIN_D,taper=[(0,.2),(1,.8)]))
     mz=HC.z-.178;m=E['mouth']
     if m=='smile':
-        P.append(tube(arcp(h,0,mz+.022,.034,.024,212,328,14,.003),.0036,INKM,taper=[(0,.3),(.5,1),(1,.3)]))
-        for s in(-1,1):P.append(tube(arcp(h,s*.034,mz+.012,.007,.007,60+(0 if s>0 else 60),200+(0 if s>0 else 60),5,.002),.0019,INKM))
+        P.append(tube(arcp(h,0,mz+.022,.034,.024,212,328,14,.003),.0036,MLINE,taper=[(0,.3),(.5,1),(1,.3)]))
+        for s in(-1,1):P.append(tube(arcp(h,s*.034,mz+.012,.007,.007,60+(0 if s>0 else 60),200+(0 if s>0 else 60),5,.002),.0019,MLINE))
         P.append(blob('lip',ray(h,0,mz-.012,.0),(.018,.006,.007),LIP,20,True))
     elif m=='frown':
-        P.append(tube(arcp(h,0,mz-.02,.03,.02,35,145,14,.003),.0036,INKM,taper=[(0,.3),(.5,1),(1,.3)]));P.append(blob('lip',ray(h,0,mz-.036,.0),(.016,.006,.006),LIP,20,True))
+        P.append(tube(arcp(h,0,mz-.02,.03,.02,35,145,14,.003),.0036,MLINE,taper=[(0,.3),(.5,1),(1,.3)]));P.append(blob('lip',ray(h,0,mz-.036,.0),(.016,.006,.006),LIP,20,True))
     elif m=='open':
         P.append(blob('cav',ray(h,0,mz,.0),(.036,.008,.024),MOUTHM,32,True));P.append(blob('tg',ray(h,0,mz-.012,.001),(.019,.006,.009),TONG,20,True))
-        P.append(tube(arcp(h,0,mz+.018,.038,.026,200,340,14,.003),.0036,INKM,taper=[(0,.3),(.5,1),(1,.3)]))
-    elif m=='o':P.append(blob('cav',ray(h,0,mz-.004,.0),(.015,.008,.021),MOUTHM,24,True));P.append(tube(arcp(h,0,mz-.004,.019,.026,0,360,16,.003),.003,INKM))
+        P.append(tube(arcp(h,0,mz+.018,.038,.026,200,340,14,.003),.0036,MLINE,taper=[(0,.3),(.5,1),(1,.3)]))
+    elif m=='o':P.append(blob('cav',ray(h,0,mz-.004,.0),(.015,.008,.021),MOUTHM,24,True));P.append(tube(arcp(h,0,mz-.004,.019,.026,0,360,16,.003),.003,MLINE))
     return P
 # ===== волосы: объёмная причёска из крупных прядей =====
 def lock(path,w0,th,mat,name='lock',prof=None,sides=10):
