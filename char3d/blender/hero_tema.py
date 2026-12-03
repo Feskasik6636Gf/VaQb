@@ -223,10 +223,10 @@ def hair_pieces(h):
     bm=bmesh.new();bm.from_mesh(h.data)
     def cond(p):
         t=max(ss((p.y+.20)/.16),ss((abs(p.x)-.17)/.10))
-        return p.z>HC.z+.12-.19*t-.06*ss((p.y-.04)/.14)
+        return p.z>HC.z+.12-.19*t-.30*ss((p.y+.0)/.14)
     bmesh.ops.delete(bm,geom=[v for v in bm.verts if not cond(v.co)],context='VERTS')
     def cz(p):
-        t=max(ss((p.y+.20)/.16),ss((abs(p.x)-.17)/.10));return HC.z+.12-.19*t-.06*ss((p.y-.04)/.14)
+        t=max(ss((p.y+.20)/.16),ss((abs(p.x)-.17)/.10));return HC.z+.12-.19*t-.30*ss((p.y+.0)/.14)
     for e in bm.edges:
         if len(e.link_faces)==1:
             for v in e.verts:v.co.z=cz(v.co)
@@ -378,6 +378,14 @@ bone_parent([c for c in cl if c.name.startswith(('pocket','hem','t','aglet'))and
 for s,n in((-1,'L'),(1,'R')):
     bone_parent([c for c in cl if c.name.startswith(('shoe','lace','tongue','pcuff')) and ((c.location.x<0)==(s<0))],'shin'+n)
     bone_parent([c for c in cl if c.name==('cuff'+n)]+[h_ for h_ in hands if ((h_.location.x<0)==(s<0))],'larm'+n)
+# ===== поза: rot=кость:ось:градусы;... (напр. rot=uarmR:z:150;thighL:x:-25) =====
+PRESETS={'idle':'','wave':'uarmR:z:-150;larmR:z:-25;head:z:6','walk':'thighL:x:-25;shinL:x:20;thighR:x:25;uarmL:x:25;uarmR:x:-25','sit':'thighL:x:-90;thighR:x:-90;shinL:x:90;shinR:x:90'}
+ROT=arg('rot',PRESETS.get(arg('pose','idle'),''))
+if ROT:
+    bpy.context.view_layer.objects.active=arm;bpy.ops.object.mode_set(mode='POSE')
+    for it in ROT.split(';'):
+        bn,ax,dg=it.split(':');pb=arm.pose.bones[bn];pb.rotation_mode='XYZ';e=list(pb.rotation_euler);e['xyz'.index(ax)]=math.radians(float(dg));pb.rotation_euler=e
+    bpy.ops.object.mode_set(mode='OBJECT')
 # ===== сцена: мягкий кинематографичный свет, контактные тени =====
 bpy.ops.mesh.primitive_plane_add(size=40);fl=bpy.context.object;fl.is_shadow_catcher=True;NOINK.append(fl)
 def area(loc,e,col,size,tgt=(0,0,1.0)):
@@ -386,7 +394,7 @@ def area(loc,e,col,size,tgt=(0,0,1.0)):
 area((-4.2,-5.6,5.0),650,(1,.93,.84),5.0);area((5.5,-3.5,2.4),200,(.78,.86,1),4.0);area((3.0,5.0,4.2),450,(1,.9,.8),3.5)
 w=bpy.data.worlds.new('w');w.use_nodes=True;sc.world=w;b=w.node_tree.nodes['Background'];b.inputs['Color'].default_value=(*srgb(0xd8ccb8),1);b.inputs[1].default_value=.6
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;cam.lens=60
-V={'front':((0,-5.0,1.0),(0,0,1.0)),'three':((2.6,-4.4,1.1),(0,0,1.0)),'side':((5.0,0,1.0),(0,0,1.0)),'head':((.7,-2.4,1.72),(0,0,1.62)),'headf':((0,-2.3,1.76),(0,0,1.72)),'hand':((.9,-1.9,.8),(-.15,-.02,.75)),'shoes':((.55,-1.35,.42),(0,0,.1)),'handL':((-.75,-1.1,.9),(-.305,-.02,.77)),'handR':((.75,-1.1,.9),(.305,-.02,.77)),'handLs':((-1.3,.2,.85),(-.305,-.02,.77)),'wrist':((.0,-.95,.78),(.0,0,.76)),'ankle':((.0,-1.1,.2),(0,0,.14)),'handsF':((0,-1.35,.82),(0,0,.76)),'handsS':((1.35,-.05,.80),(.305,-.02,.76)),'handsB':((1.0,-1.0,.95),(.2,-.02,.8)),'h_front':((0,-2.3,1.74),(0,0,1.72)),'h_45':((1.63,-1.63,1.76),(0,0,1.72)),'h_side':((2.3,0,1.74),(0,0,1.72)),'shoeside':((1.3,-.3,.35),(0,0,.08)),'shoeback':((-.9,1.2,.45),(0,0,.1))}
+V={'front':((0,-5.0,1.0),(0,0,1.0)),'three':((2.6,-4.4,1.1),(0,0,1.0)),'side':((5.0,0,1.0),(0,0,1.0)),'head':((.7,-2.4,1.72),(0,0,1.62)),'headf':((0,-2.3,1.76),(0,0,1.72)),'hand':((.9,-1.9,.8),(-.15,-.02,.75)),'shoes':((.55,-1.35,.42),(0,0,.1)),'handL':((-.75,-1.1,.9),(-.305,-.02,.77)),'handR':((.75,-1.1,.9),(.305,-.02,.77)),'handLs':((-1.3,.2,.85),(-.305,-.02,.77)),'wrist':((.0,-.95,.78),(.0,0,.76)),'ankle':((.0,-1.1,.2),(0,0,.14)),'handsF':((0,-1.35,.82),(0,0,.76)),'handsS':((1.35,-.05,.80),(.305,-.02,.76)),'handsB':((1.0,-1.0,.95),(.2,-.02,.8)),'h_front':((0,-2.3,1.74),(0,0,1.72)),'h_45':((1.63,-1.63,1.76),(0,0,1.72)),'h_side':((2.3,0,1.74),(0,0,1.72)),'back':((0,5.0,1.0),(0,0,1.0)),'hback':((.0,2.3,1.74),(0,0,1.72)),'hback45':((-1.6,1.6,1.74),(0,0,1.7)),'torso':((0,-2.0,1.12),(0,0,1.1)),'shoeside':((1.3,-.3,.35),(0,0,.08)),'shoeback':((-.9,1.2,.45),(0,0,.1))}
 loc,look=V[VIEW];co.location=loc;co.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
 coll=bpy.data.collections.new('NoInk');sc.collection.children.link(coll)
 for o in NOINK:
@@ -397,5 +405,5 @@ sc.render.resolution_x=RES;sc.render.resolution_y=RES;sc.view_settings.view_tran
 if OUTLINE:
     sc.render.use_freestyle=True;sc.render.line_thickness=1.3
     vl=sc.view_layers[0];vl.use_freestyle=True;ls=vl.freestyle_settings.linesets.new('ink');ls.select_silhouette=True;ls.select_border=True;ls.select_crease=False
-    ls.select_by_collection=True;ls.collection=coll;ls.collection_negation='EXCLUSIVE';ls.linestyle.color=srgb(0x2a1a2a);ls.linestyle.thickness=2.6
+    ls.select_by_collection=True;ls.collection=coll;ls.collection_negation='EXCLUSIVE';ls.linestyle.color=srgb(0x1b2347);ls.linestyle.thickness=2.2
 bpy.ops.render.render(write_still=True);print('done',OUT)
