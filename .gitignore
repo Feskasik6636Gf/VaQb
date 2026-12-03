@@ -1,3 +1,5 @@
 node_modules/
 projects/*/build/
 __pycache__/
+renders/dl/
+renders/*.mp4
