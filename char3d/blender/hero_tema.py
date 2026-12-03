@@ -36,14 +36,14 @@ def capsule(name,loc,r,length,mat,rot=(0,0,0),noink=False):
     me=bpy.data.meshes.new(name);bm.to_mesh(me);bm.free();o=obj(me,name,[mat]);o.location=loc;o.rotation_euler=rot
     if noink:NOINK.append(o)
     return o
-SKIN=pbr(0x231d30,.3,spec=.7,name='skin');SKIN_D=pbr(0x4a3f5e,.4,spec=.5,name='skinD')
+SKIN=pbr(0x231d30,.3,spec=.7,name='skin');SKIN_D=pbr(0x4a3f5e,.5,spec=.3,name='skinD');HSKIN=pbr(0x231d30,.5,spec=.28,sheen=.10,name='hskin')
 HOOD=pbr(0xd81f28,.86,sheen=.25,name='hoodie');HOOD_D=pbr(0xb81a22,.88,sheen=.4,name='hoodieD');HOOD_L=pbr(0xee4048,.86,sheen=.5,name='hoodieL')
 PANTS=pbr(0x2a2426,.84,sheen=.4,name='pants');PANTS_D=pbr(0x1f1a1c,.86,name='pantsD');SHOE=pbr(0xe3232c,.62,name='shoe');SOLE=pbr(0xd9d1c4,.7,name='sole');SHOE_A=pbr(0xb81a22,.7,name='shoeA')
 HAIR=pbr(0x6e3c22,.55,sheen=.25,spec=.3,name='hair');HAIR_L=pbr(0xb8703e,.55,sheen=.25,spec=.3,name='hairL');HAIR_D=pbr(0x4a2414,.6,name='hairD')
 INKM=pbr(0x1a1226,.5,name='ink');BROW=pbr(0x4a2414,.6,name='brow')
 SCL=pbr(0xfdfaf6,.35,spec=.3,name='sclera');IRO=pbr(0x15101e,.4,name='irisO');IRI=pbr(0x2a2038,.4,name='irisI');PUP=pbr(0x0a0710,.3,name='pupil')
 HLM=pbr(0xffffff,.2,name='hl');HLM.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,1,1,1);HLM.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=2.2
-TEAL=pbr(0x2fb59a,.8,sheen=.4,name='teal');WHITE=pbr(0xf6f2ec,.62,name='white');MLINE=pbr(0xf3ecfa,.5,name='mline');MOUTHM=pbr(0x7d2233,.5,name='mouth');TONG=pbr(0xd9607a,.55,name='tongue');BLUSH=pbr(0xf2a79a,.7,sss=.2,name='blush');LIP=pbr(0xd98f84,.55,sss=.15,name='lip')
+TEAL=pbr(0x2fb59a,.8,sheen=.4,name='teal');WHITE=pbr(0xf6f2ec,.62,name='white');MLINE=pbr(0xf3ecfa,.5,name='mline');MOUTHM=pbr(0x7d2233,.5,name='mouth');TONG=pbr(0xd9607a,.55,name='tongue');BLUSH=pbr(0x8e4a5c,.75,name='blush');LIP=pbr(0xd98f84,.55,sss=.15,name='lip')
 
 def zmix(m1,m2,zb,attr='zh'):
     """худи выше zb, штаны ниже: граница считается по интерполированному атрибуту вершин, поэтому она ровная при любой сетке"""
@@ -116,14 +116,19 @@ def body():
         p.material_index=m
     return b
 def head():
+    """мультяшная голова: широкий свод черепа, полные щёки, сужающаяся челюсть и небольшой выдвинутый подбородок"""
     bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=192,v_segments=120,radius=1)
     for v in bm.verts:
-        x,y,z=v.co
-        if z<0:                                  # мягкая челюсть: щёки полнее, подбородок аккуратный
-            x*=1+z*.10-.03*math.sin(abs(z)*3.1)*0;y*=1+z*.03;z*=1.02
-        w=math.exp(-((z+.25)/.35)**2)*.035;x*=1+w      # скулы
+        x,y,z=v.co;low=max(0,-z);jaw=ss(max(0,(low-.22)/.78))
+        if z<0:                                              # нижняя часть: квадратнее (суперэллипс), а не конус
+            rs=math.sqrt(max(1e-6,1-z*z));rt=(1-abs(z)**2.5)**(1/2.5);k=1+(rt/rs-1)*.85;x*=k;y*=k
+        ch=math.exp(-((z+.30)/.26)**2)                      # щёки
+        x*=1-.13*jaw+.05*ch+.03*ss(max(0,z))
+        y*=1-.10*jaw+.03*ch
+        if y>0 and z>0:y*=1+.04*z                           # затылок
+        y-=.04*jaw*(1-min(1,abs(x)*1.3))                    # подбородок чуть вперёд
         v.co=Vector((x*HR[0],y*HR[1],z*HR[2]))+HC
-    me=bpy.data.meshes.new('head');bm.to_mesh(me);bm.free();return obj(me,'head',[SKIN])
+    me=bpy.data.meshes.new('head');bm.to_mesh(me);bm.free();return obj(me,'head',[HSKIN])
 def ray(h,x,z,off=0):
     hit,loc,n,_=h.ray_cast((x,-3,z),(0,1,0));return (loc+n*off) if hit else Vector((x,-.27,z))
 def tube(pts,th,mat,taper=None,noink=True,res=4):
@@ -158,15 +163,15 @@ def face(h,ex):
             # верхнее веко — густая линия с «хвостиком»
             P.append(tube(arcp(h,x,ez-.005+lidk*.02,.036*k,.046*k,18,158,12,.004)+[ray(h,x+s*.043,ez+.008,.004)],.0042,INKM,taper=[(0,.55),(.45,1),(1,.2)]))
             P.append(tube(arcp(h,x,ez,.033*k,.043*k,210,330,8,.003),.0017,SKIN_D))           # нижнее веко, едва заметное
-            if lidk>0:P.append(blob('lidshade',c+Vector((0,-.006,.032)),(.036,.007,.012*(1+lidk*2)),SKIN_D,24,True))
+            if lidk>0:P.append(blob('lidshade',c+Vector((0,-.006,.032)),(.034,.006,.008*(1+lidk)),HSKIN,24,True))
         elif E['eye']=='happy':P.append(tube(arcp(h,x,ez-.008,.037,.03,20,160,12,.004),.0048,INKM,taper=[(0,.5),(.5,1),(1,.3)]))
         else:P.append(tube(arcp(h,x,ez+.012,.037,.026,205,335,12,.004),.0048,INKM,taper=[(0,.4),(.5,1),(1,.4)]))
         t,r=E['br'];bz=ez+.075+r
         P.append(tube([ray(h,s*(exx-.036),bz-t*.016,.004),ray(h,s*(exx-.01),bz+.004-t*.004,.004),ray(h,s*(exx+.022),bz+.006,.004),ray(h,s*(exx+.048),bz+t*.009,.004)],.0046,BROW,taper=[(0,.55),(.4,1),(1,.35)]))
-        P.append(blob('cheek',ray(h,s*.152,HC.z-.115,.0),(.034,.008,.022),BLUSH,24,True))
+        P.append(blob('cheek',ray(h,s*.152,HC.z-.115,.0),(.028,.006,.018),BLUSH,24,True))
     # нос: объёмный кончик + мягкие крылья
     np_=ray(h,0,HC.z-.125,.0)
-    P.append(blob('nosetip',np_+Vector((0,-.004,0)),(.017,.014,.0125),SKIN,24))
+    P.append(blob('nosetip',np_+Vector((0,-.004,0)),(.017,.014,.0125),HSKIN,24))
     for s in(-1,1):P.append(blob('nostril',np_+Vector((s*.013,.0,-.004)),(.0085,.008,.007),SKIN_D,16))
     P.append(tube([ray(h,0,HC.z-.07,.002),ray(h,0,HC.z-.105,.0035)],.0028,SKIN_D,taper=[(0,.2),(1,.8)]))
     mz=HC.z-.178;m=E['mouth']
@@ -200,16 +205,16 @@ def sphpt(az,el,r=1.0,off=.0):
     """точка на поверхности головы: az (0=вперёд, + вправо), el (0=экватор, + вверх), в радианах"""
     a=math.radians(az);e=math.radians(el)
     return HC+Vector((math.sin(a)*math.cos(e)*(HR[0]+off),-math.cos(a)*math.cos(e)*(HR[1]+off),math.sin(e)*(HR[2]+off)))
-def hair(h):
+def hair_pieces(h):
     parts=[]
     # 1) объёмная база-шапка (выше линии роста, с толщиной)
     bm=bmesh.new();bm.from_mesh(h.data)
     def cond(p):
         t=max(ss((p.y+.20)/.16),ss((abs(p.x)-.17)/.10))
-        return p.z>HC.z+.12-.19*t
+        return p.z>HC.z+.12-.19*t-.06*ss((p.y-.04)/.14)
     bmesh.ops.delete(bm,geom=[v for v in bm.verts if not cond(v.co)],context='VERTS')
     def cz(p):
-        t=max(ss((p.y+.20)/.16),ss((abs(p.x)-.17)/.10));return HC.z+.12-.19*t
+        t=max(ss((p.y+.20)/.16),ss((abs(p.x)-.17)/.10));return HC.z+.12-.19*t-.06*ss((p.y-.04)/.14)
     for e in bm.edges:
         if len(e.link_faces)==1:
             for v in e.verts:v.co.z=cz(v.co)
@@ -242,9 +247,34 @@ def hair(h):
     # затылок
     for i,(az,el0,az1,el1) in enumerate([(160,60,150,-6),(190,62,200,-8),(130,64,126,-2),(-130,64,-128,-2),(-160,60,-152,-6)]):
         parts.append(lock(arcpath(az,el0,az1,el1,.012),.06,.026,HAIR_D if i%2 else HAIR,'back'))
-    for s in(-1,1):parts.append(blob('ear',Vector((s*HR[0]*.995,.0,HC.z-.035)),(.02,.034,.046),SKIN,32,rot=(0,0,s*.2)))
+    for s in(-1,1):parts.append(blob('ear',Vector((s*HR[0]*.995,.0,HC.z-.035)),(.02,.034,.046),HSKIN,32,rot=(0,0,s*.2)))
     return parts
 # ===== кисть: ладонь, 4 пальца и большой палец (обобщённо, мягко) =====
+HAIRM=None
+def hair_mat():
+    m=bpy.data.materials.new('hairgrad');m.use_nodes=True;nt=m.node_tree;N=nt.nodes;L=nt.links;b=N.get('Principled BSDF')
+    b.inputs['Roughness'].default_value=.62;b.inputs['Sheen Weight'].default_value=.3;b.inputs['Specular IOR Level'].default_value=.25
+    tc=N.new('ShaderNodeTexCoord');sp=N.new('ShaderNodeSeparateXYZ');mr=N.new('ShaderNodeMapRange');cr=N.new('ShaderNodeValToRGB')
+    L.new(tc.outputs['Object'],sp.inputs[0]);L.new(sp.outputs['Z'],mr.inputs['Value'])
+    mr.inputs[1].default_value=HC.z-.18;mr.inputs[2].default_value=HC.z+.52
+    e=cr.color_ramp.elements;e[0].position=0;e[0].color=(*srgb(0x4a2414),1);e[1].position=1;e[1].color=(*srgb(0xb8703e),1)
+    mid=e.new(.52);mid.color=(*srgb(0x6e3c22),1);mid.position=.52
+    # лёгкие прядевые полосы по азимуту
+    at=N.new('ShaderNodeMath');at.operation='ARCTAN2';L.new(sp.outputs['X'],at.inputs[0]);L.new(sp.outputs['Y'],at.inputs[1])
+    wv=N.new('ShaderNodeMath');wv.operation='SINE';mm=N.new('ShaderNodeMath');mm.operation='MULTIPLY';mm.inputs[1].default_value=14;L.new(at.outputs[0],mm.inputs[0]);L.new(mm.outputs[0],wv.inputs[0])
+    ad=N.new('ShaderNodeMath');ad.operation='MULTIPLY_ADD';ad.inputs[1].default_value=.05;L.new(wv.outputs[0],ad.inputs[0]);L.new(mr.outputs[0],ad.inputs[2])
+    L.new(ad.outputs[0],cr.inputs[0]);L.new(cr.outputs[0],b.inputs['Base Color']);return m
+def hair(h):
+    pieces=hair_pieces(h);ears=[p for p in pieces if p.name.startswith('ear')];rest=[p for p in pieces if not p.name.startswith('ear')]
+    bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();bm=bmesh.new()
+    for o in rest:
+        me=bpy.data.meshes.new_from_object(o.evaluated_get(dg));me.transform(o.matrix_world);bm.from_mesh(me);bpy.data.meshes.remove(me)
+    for o in rest:bpy.data.objects.remove(o)
+    me=bpy.data.meshes.new('hairraw');bm.to_mesh(me);bm.free();t=bpy.data.objects.new('hairraw',me);sc.collection.objects.link(t)
+    rm=t.modifiers.new('rm','REMESH');rm.mode='VOXEL';rm.voxel_size=.0065;rm.use_smooth_shade=True
+    sm=t.modifiers.new('sm','SMOOTH');sm.factor=.55;sm.iterations=10
+    bpy.context.view_layer.update();fin=bpy.data.meshes.new_from_object(t.evaluated_get(bpy.context.evaluated_depsgraph_get()));bpy.data.objects.remove(t)
+    ho=obj(fin,'hair',[hair_mat()]);return [ho]+ears
 def hand(side,pos):
     """кисть одним мешем (Skin+Subsurf): круглая ладонь, 4 слегка разведённых пальца из 3 суставов, большой палец отходит от ладони"""
     s=side;V=[('wr',(0,0,.06),(.054,.046)),('palm',(0,-.004,-.034),(.058,.032))]
@@ -344,7 +374,7 @@ def area(loc,e,col,size,tgt=(0,0,1.0)):
 area((-4.2,-5.6,5.0),650,(1,.93,.84),5.0);area((5.5,-3.5,2.4),200,(.78,.86,1),4.0);area((3.0,5.0,4.2),450,(1,.9,.8),3.5)
 w=bpy.data.worlds.new('w');w.use_nodes=True;sc.world=w;b=w.node_tree.nodes['Background'];b.inputs['Color'].default_value=(*srgb(0xd8ccb8),1);b.inputs[1].default_value=.6
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;cam.lens=60
-V={'front':((0,-5.0,1.0),(0,0,1.0)),'three':((2.6,-4.4,1.1),(0,0,1.0)),'side':((5.0,0,1.0),(0,0,1.0)),'head':((.7,-2.4,1.72),(0,0,1.62)),'headf':((0,-2.3,1.76),(0,0,1.72)),'hand':((.9,-1.9,.8),(-.15,-.02,.75)),'shoes':((.55,-1.35,.42),(0,0,.1)),'handL':((-.75,-1.1,.9),(-.305,-.02,.77)),'handR':((.75,-1.1,.9),(.305,-.02,.77)),'handLs':((-1.3,.2,.85),(-.305,-.02,.77)),'wrist':((.0,-.95,.78),(.0,0,.76)),'ankle':((.0,-1.1,.2),(0,0,.14)),'handsF':((0,-1.35,.82),(0,0,.76)),'handsS':((1.35,-.05,.80),(.305,-.02,.76)),'handsB':((1.0,-1.0,.95),(.2,-.02,.8)),'shoeside':((1.3,-.3,.35),(0,0,.08)),'shoeback':((-.9,1.2,.45),(0,0,.1))}
+V={'front':((0,-5.0,1.0),(0,0,1.0)),'three':((2.6,-4.4,1.1),(0,0,1.0)),'side':((5.0,0,1.0),(0,0,1.0)),'head':((.7,-2.4,1.72),(0,0,1.62)),'headf':((0,-2.3,1.76),(0,0,1.72)),'hand':((.9,-1.9,.8),(-.15,-.02,.75)),'shoes':((.55,-1.35,.42),(0,0,.1)),'handL':((-.75,-1.1,.9),(-.305,-.02,.77)),'handR':((.75,-1.1,.9),(.305,-.02,.77)),'handLs':((-1.3,.2,.85),(-.305,-.02,.77)),'wrist':((.0,-.95,.78),(.0,0,.76)),'ankle':((.0,-1.1,.2),(0,0,.14)),'handsF':((0,-1.35,.82),(0,0,.76)),'handsS':((1.35,-.05,.80),(.305,-.02,.76)),'handsB':((1.0,-1.0,.95),(.2,-.02,.8)),'h_front':((0,-2.3,1.74),(0,0,1.72)),'h_45':((1.63,-1.63,1.76),(0,0,1.72)),'h_side':((2.3,0,1.74),(0,0,1.72)),'shoeside':((1.3,-.3,.35),(0,0,.08)),'shoeback':((-.9,1.2,.45),(0,0,.1))}
 loc,look=V[VIEW];co.location=loc;co.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
 coll=bpy.data.collections.new('NoInk');sc.collection.children.link(coll)
 for o in NOINK:
