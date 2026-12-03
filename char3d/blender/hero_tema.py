@@ -51,8 +51,8 @@ def body():
     sk=[('pelvis',(0,0,HIP_Z+.06),(.225,.15)),('chest',(0,0,SHOULDER_Z-.10),(.235,.15)),('neck',(0,0,NECK_Z+.01),(.055,.055)),
      ('shL',(-.285,0,SHOULDER_Z-.04),(.085,.09)),('elL',(-.305,0,SHOULDER_Z-.33),(.083,.083)),('haL',(-.305,-.02,HIP_Z+.04),(.074,.074)),
      ('shR',(.285,0,SHOULDER_Z-.04),(.085,.09)),('elR',(.305,0,SHOULDER_Z-.33),(.083,.083)),('haR',(.305,-.02,HIP_Z+.04),(.074,.074)),
-     ('hipL',(-.105,0,HIP_Z+.02),(.105,.10)),('knL',(-.105,0,.40),(.092,.092)),('anL',(-.105,0,.10),(.098,.098)),
-     ('hipR',(.105,0,HIP_Z+.02),(.105,.10)),('knR',(.105,0,.40),(.092,.092)),('anR',(.105,0,.10),(.098,.098))]
+     ('hipL',(-.105,0,HIP_Z+.02),(.105,.10)),('knL',(-.105,0,.40),(.092,.092)),('anL',(-.105,0,.05),(.098,.098)),
+     ('hipR',(.105,0,HIP_Z+.02),(.105,.10)),('knR',(.105,0,.40),(.092,.092)),('anR',(.105,0,.05),(.098,.098))]
     ix={n:i for i,(n,_,_) in enumerate(sk)}
     ed=[('pelvis','chest'),('chest','neck'),('chest','shL'),('shL','elL'),('elL','haL'),('chest','shR'),('shR','elR'),('elR','haR'),('pelvis','hipL'),('hipL','knL'),('knL','anL'),('pelvis','hipR'),('hipR','knR'),('knR','anR')]
     me=bpy.data.meshes.new('sk');me.from_pydata([p for _,p,_ in sk],[(ix[a],ix[b]) for a,b in ed],[])
@@ -72,6 +72,9 @@ def body():
         if abs(x)>.22 and HIP_Z<z<SHOULDER_Z-.45:d+=.0035*math.sin(z*38+x*9)                                         # мягкая волна рукава
         if abs(x)<.17 and z<.45 and z>.34:d+=.0035*math.sin(z*70)*(1 if y<0 else .4)                                 # колено
         if d:v.co=v.co+n*d
+    bmc=bmesh.new();bmc.from_mesh(ne)
+    bmesh.ops.delete(bmc,geom=[v for v in bmc.verts if (abs(v.co.x)>.25 and v.co.z<HIP_Z+.035) or v.co.z<.07],context='VERTS')
+    bmc.to_mesh(ne);bmc.free()
     b=obj(ne,'body',[HOOD,SKIN,PANTS])
     for p in ne.polygons:
         c=p.center
@@ -211,12 +214,36 @@ def hair(h):
     return parts
 # ===== кисть: ладонь, 4 пальца и большой палец (обобщённо, мягко) =====
 def hand(side,pos):
-    P=[];s=side
-    P.append(blob('palm',pos,(.052,.036,.056),SKIN,32))
-    for i,fx in enumerate((-.03,-.01,.01,.03)):
-        L=.050-abs(fx)*.4;f=capsule('fing',pos+Vector((fx*1.0,-.008,-.06)),.0135,L,SKIN,rot=(math.radians(-14),0,0));P.append(f)
-    th=capsule('thumb',pos+Vector((-s*.055,-.018,-.015)),.016,.045,SKIN,rot=(math.radians(-18),0,math.radians(-s*28)));P.append(th)
-    return P
+    s=side;V=[('wr',(0,0,.06),(.050,.046)),('palm',(0,-.004,-.03),(.060,.034))]
+    E=[('wr','palm')]
+    for i,fx in enumerate((-.039,-.013,.013,.039)):
+        L=.040-abs(fx)*.45;V+=[(f'fb{i}',(fx,-.006,-.066),(.0165,.0165)),(f'ft{i}',(fx*1.02,-.012,-.066-L),(.0150,.0150))];E+=[('palm',f'fb{i}'),(f'fb{i}',f'ft{i}')]
+    V+=[('tb',(-s*.040,-.014,-.022),(.021,.021)),('tt',(-s*.050,-.034,-.060),(.0185,.0185))];E+=[('palm','tb'),('tb','tt')]
+    ix={n:i for i,(n,_,_) in enumerate(V)}
+    me=bpy.data.meshes.new('hsk');me.from_pydata([p for _,p,_ in V],[(ix[a_],ix[b_]) for a_,b_ in E],[])
+    o=bpy.data.objects.new('hsk',me);sc.collection.objects.link(o);bpy.context.view_layer.objects.active=o;o.select_set(True)
+    bpy.ops.object.modifier_add(type='SKIN')
+    for i,(n,_,r) in enumerate(V):
+        d=me.skin_vertices[0].data[i];d.radius=r;d.use_root=(n=='wr')
+    o.modifiers[0].use_smooth_shade=True;o.modifiers.new('ss','SUBSURF').levels=3
+    ne=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));bpy.data.objects.remove(o)
+    h=obj(ne,'hand',[SKIN]);h.location=pos;return [h]
+def shoe(s):
+    """цельный кроссовок: полюса сферы вдоль длины (чистый шов носка), подошва — нижняя половина"""
+    bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=96,v_segments=64,radius=1)
+    for v in bm.verts:v.co=Vector((v.co.x,v.co.z,v.co.y))          # полюса вдоль y (носок/пятка)
+    me=bpy.data.meshes.new('shoe');bm.to_mesh(me);bm.free()
+    for p in me.polygons:
+        c=p.center;p.material_index=1 if c.z<0 else (2 if c.y<-.52 else 0)
+    pw=lambda t,k:math.copysign(abs(t)**k,t)
+    for v in me.vertices:
+        x,y,z=v.co;x=pw(x,.8);y=pw(y,.9);f=ss(max(0,-y));hk=ss(max(0,y))
+        w=.098*(1-.10*hk-.06*f)
+        if z>=0:zz=.026+pw(z,.85)*.094*(1-.42*f)*(1-.05*hk)
+        else:zz=.026+z*.026
+        w*=1.03 if z<0 else 1
+        v.co=Vector((x*w,y*.162-.055,zz))
+    o=obj(me,'shoe',[SHOE,SOLE,WHITE]);o.location=(s*.105,0,0);return o
 def clothes(bd):
     parts=[]
     def ring(name,z,rx,ry,th,mat,tilt=0,cx=0,cy=0):
@@ -227,7 +254,7 @@ def clothes(bd):
     parts.append(ring('collar',NECK_Z+.012,.098,.085,.026,HOOD_D,-8))                # воротник
     hb=ring('hoodback',NECK_Z-.015,.135,.085,.05,HOOD,18,0,.045);parts.append(hb)     # опущенный капюшон
     parts.append(ring('hem',HIP_Z+.012,.232,.158,.03,HOOD_D))                         # ребристый подол
-    for s,n in((-1,'L'),(1,'R')):parts.append(ring('cuff'+n,HIP_Z+.075,.082,.077,.022,HOOD_D,0,s*.305,-.02))   # манжеты
+    for s,n in((-1,'L'),(1,'R')):parts.append(ring('cuff'+n,HIP_Z+.05,.084,.079,.024,HOOD_D,0,s*.305,-.02))   # манжеты
     # карман: объёмная рамка + линия шва + «губа» проёма
     hit,loc,nn,_=bd.ray_cast((0,-2,HIP_Z+.22),(0,1,0));pos=(loc+Vector((0,.003,0))) if hit else Vector((0,-.16,HIP_Z+.22))
     bmx=bmesh.new();bmesh.ops.create_cube(bmx,size=1);mex=bpy.data.meshes.new('pk');bmx.to_mesh(mex);bmx.free();pk=obj(mex,'pocket',[HOOD_L]);pk.location=pos;pk.scale=(.30,.026,.16)
@@ -244,18 +271,14 @@ def clothes(bd):
     for sx in(-1,1):parts.append(tube([Vector((sx*.12,.10,SHOULDER_Z+.03)),Vector((sx*.13,-.10,SHOULDER_Z-.05)),Vector((sx*.15,-.13,LEG+TORSO*.45)),Vector((sx*.15,.0,LEG+TORSO*.3))],.016,TEAL,noink=False))
     # штанины: манжеты у щиколоток; кроссовки
     for s,n in((-1,'L'),(1,'R')):
-        parts.append(ring('pcuff'+n,.115,.100,.097,.024,PANTS_D,0,s*.105,0))
+        parts.append(ring('pcuff'+n,.128,.104,.101,.017,PANTS_D,0,s*.105,0))
         x=s*.105
-        sh=blob('shoe',Vector((x,-.075,.062)),(.088,.205,.062),SHOE,40);parts.append(sh)
-        parts.append(blob('toecap',Vector((x,-.19,.055)),(.082,.085,.052),WHITE,32))
-        parts.append(blob('sole',Vector((x,-.075,.016)),(.093,.215,.02),SOLE,40))
-        parts.append(blob('tongue',Vector((x,-.03,.108)),(.045,.05,.03),SHOE_A,24,rot=(math.radians(-25),0,0)))
-        parts.append(blob('lace',Vector((x,-.07,.11)),(.045,.07,.016),WHITE,16))
-        parts.append(blob('heel',Vector((x,.07,.07)),(.052,.04,.04),SHOE_A,24))
+        parts.append(shoe(s))
+        for k in range(3):parts.append(capsule('lace',Vector((x,-.108-.03*k,.104-.007*k)),.0055,.054,WHITE,rot=(0,math.radians(90),0)))
     return parts
 bd=body();hd=head();fc=face(hd,EXPR);hr=hair(hd);cl=clothes(bd)
 hands=[]
-for s in(-1,1):hands+=hand(s,Vector((s*.305,-.025,HIP_Z-.035)))
+for s in(-1,1):hands+=hand(s,Vector((s*.305,-.02,HIP_Z+.02)))
 # ===== арматура =====
 bpy.ops.object.armature_add(enter_editmode=True,location=(0,0,0));arm=bpy.context.object;arm.name='rig';A=arm.data;A.edit_bones.remove(A.edit_bones[0])
 def bone(n,h,t,par=None):
@@ -278,7 +301,7 @@ def bone_parent(objs,bn):
 bone_parent([hd]+fc+hr,'head');bone_parent([c for c in cl if c.name.startswith(('collar','hoodback'))],'neck')
 bone_parent([c for c in cl if c.name.startswith(('pocket','hem','t','aglet'))and not c.name.startswith(('toecap','tongue'))],'spine')
 for s,n in((-1,'L'),(1,'R')):
-    bone_parent([c for c in cl if c.name.startswith(('shoe','sole','toecap','tongue','heel','pcuff')) and ((c.location.x<0)==(s<0))],'shin'+n)
+    bone_parent([c for c in cl if c.name.startswith(('shoe','lace','tongue','pcuff')) and ((c.location.x<0)==(s<0))],'shin'+n)
     bone_parent([c for c in cl if c.name==('cuff'+n)]+[h_ for h_ in hands if ((h_.location.x<0)==(s<0))],'larm'+n)
 # ===== сцена: мягкий кинематографичный свет, контактные тени =====
 bpy.ops.mesh.primitive_plane_add(size=40);fl=bpy.context.object;fl.is_shadow_catcher=True;NOINK.append(fl)
@@ -288,7 +311,7 @@ def area(loc,e,col,size,tgt=(0,0,1.0)):
 area((-4.2,-5.6,5.0),650,(1,.93,.84),5.0);area((5.5,-3.5,2.4),200,(.78,.86,1),4.0);area((3.0,5.0,4.2),450,(1,.9,.8),3.5)
 w=bpy.data.worlds.new('w');w.use_nodes=True;sc.world=w;b=w.node_tree.nodes['Background'];b.inputs['Color'].default_value=(*srgb(0xd8ccb8),1);b.inputs[1].default_value=.6
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;cam.lens=60
-V={'front':((0,-5.0,1.0),(0,0,1.0)),'three':((2.6,-4.4,1.1),(0,0,1.0)),'side':((5.0,0,1.0),(0,0,1.0)),'head':((.7,-2.4,1.72),(0,0,1.62)),'headf':((0,-2.3,1.76),(0,0,1.72)),'hand':((.9,-1.9,.8),(-.15,-.02,.75))}
+V={'front':((0,-5.0,1.0),(0,0,1.0)),'three':((2.6,-4.4,1.1),(0,0,1.0)),'side':((5.0,0,1.0),(0,0,1.0)),'head':((.7,-2.4,1.72),(0,0,1.62)),'headf':((0,-2.3,1.76),(0,0,1.72)),'hand':((.9,-1.9,.8),(-.15,-.02,.75)),'shoes':((.55,-1.35,.42),(0,0,.1)),'handL':((-.75,-1.1,.9),(-.305,-.02,.77)),'handR':((.75,-1.1,.9),(.305,-.02,.77)),'handLs':((-1.3,.2,.85),(-.305,-.02,.77)),'shoeside':((1.3,-.3,.35),(0,0,.08)),'shoeback':((-.9,1.2,.45),(0,0,.1))}
 loc,look=V[VIEW];co.location=loc;co.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
 coll=bpy.data.collections.new('NoInk');sc.collection.children.link(coll)
 for o in NOINK:
