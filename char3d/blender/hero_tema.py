@@ -10,7 +10,7 @@ OUT=arg('out','/tmp/r.png');VIEW=arg('view','front');EXPR=arg('expr','calm');SAM
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene
 H=2.0;LEG=.38*H;TORSO=.33*H;NECK=.03*H;HEAD_D=.30*H
 HIP_Z=LEG;SHOULDER_Z=LEG+TORSO-.07;NECK_Z=LEG+TORSO
-HC=Vector((0,0,NECK_Z+NECK+HEAD_D/2-.03));HR=(HEAD_D/2,HEAD_D/2*.95,HEAD_D/2*.99)
+HC=Vector((0,0,NECK_Z+NECK+HEAD_D/2+.025));HR=(HEAD_D/2*1.08,HEAD_D/2*.96,HEAD_D/2*.99)
 def srgb(h):
     c=[((h>>s)&255)/255 for s in (16,8,0)];return tuple((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)
 def pbr(h,rough=.78,sss=0,sheen=0,spec=.22,name=None):
@@ -36,19 +36,29 @@ def capsule(name,loc,r,length,mat,rot=(0,0,0),noink=False):
     me=bpy.data.meshes.new(name);bm.to_mesh(me);bm.free();o=obj(me,name,[mat]);o.location=loc;o.rotation_euler=rot
     if noink:NOINK.append(o)
     return o
-SKIN=pbr(0x231d30,.3,spec=.7,name='skin');SKIN_D=pbr(0x4a3f5e,.5,spec=.3,name='skinD');HSKIN=pbr(0x231d30,.5,spec=.28,sheen=.10,name='hskin')
+SKIN=pbr(0xf6ece0,.55,sss=.30,sheen=.12,spec=.25,name='skin');SKIN_D=pbr(0xd9c3b1,.6,sss=.1,name='skinD');HSKIN=SKIN
 HOOD=pbr(0xd81f28,.86,sheen=.25,name='hoodie');HOOD_D=pbr(0xb81a22,.88,sheen=.4,name='hoodieD');HOOD_L=pbr(0xee4048,.86,sheen=.5,name='hoodieL')
 PANTS=pbr(0x2a2426,.84,sheen=.4,name='pants');PANTS_D=pbr(0x1f1a1c,.86,name='pantsD');SHOE=pbr(0xe3232c,.62,name='shoe');SOLE=pbr(0xd9d1c4,.7,name='sole');SHOE_A=pbr(0xb81a22,.7,name='shoeA')
 HAIR=pbr(0x6e3c22,.55,sheen=.25,spec=.3,name='hair');HAIR_L=pbr(0xb8703e,.55,sheen=.25,spec=.3,name='hairL');HAIR_D=pbr(0x4a2414,.6,name='hairD')
 INKM=pbr(0x1a1226,.5,name='ink');BROW=pbr(0x4a2414,.6,name='brow')
 SCL=pbr(0xfdfaf6,.35,spec=.3,name='sclera');IRO=pbr(0x15101e,.4,name='irisO');IRI=pbr(0x2a2038,.4,name='irisI');PUP=pbr(0x0a0710,.3,name='pupil')
 HLM=pbr(0xffffff,.2,name='hl');HLM.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,1,1,1);HLM.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=2.2
-TEAL=pbr(0x2fb59a,.8,sheen=.4,name='teal');WHITE=pbr(0xf6f2ec,.62,name='white');MLINE=pbr(0xf3ecfa,.5,name='mline');MOUTHM=pbr(0x7d2233,.5,name='mouth');TONG=pbr(0xd9607a,.55,name='tongue');BLUSH=pbr(0x8e4a5c,.75,name='blush');LIP=pbr(0xd98f84,.55,sss=.15,name='lip')
+TEAL=pbr(0x2fb59a,.8,sheen=.4,name='teal');WHITE=pbr(0xf6f2ec,.62,name='white');MLINE=pbr(0x3a1a28,.5,name='mline');MOUTHM=pbr(0x7d2233,.5,name='mouth');TONG=pbr(0xd9607a,.55,name='tongue');BLUSH=pbr(0xf7b3a8,.8,sss=.2,name='blush');LIP=pbr(0xd98f84,.55,sss=.15,name='lip')
 
-def zmix(m1,m2,zb,attr='zh'):
+def zmix(m1,m2,zb,attr='zh',skin=None):
     """худи выше zb, штаны ниже: граница считается по интерполированному атрибуту вершин, поэтому она ровная при любой сетке"""
     m=bpy.data.materials.new('hoodpants');m.use_nodes=True;nt=m.node_tree;nt.nodes.clear();N=nt.nodes;L=nt.links
     out=N.new('ShaderNodeOutputMaterial');mx=N.new('ShaderNodeMixShader');L.new(mx.outputs[0],out.inputs[0])
+    if skin is not None:
+        mx2=N.new('ShaderNodeMixShader');L.new(mx2.outputs[0],out.inputs[0]);L.new(mx.outputs[0],mx2.inputs[1])
+        a2=N.new('ShaderNodeAttribute');a2.attribute_name='nk';r2=N.new('ShaderNodeMapRange');r2.inputs[1].default_value=-.0015;r2.inputs[2].default_value=.0015
+        L.new(a2.outputs['Fac'],r2.inputs['Value']);L.new(r2.outputs[0],mx2.inputs[0])
+        b2=N.new('ShaderNodeBsdfPrincipled');sb=skin.node_tree.nodes['Principled BSDF']
+        for k in sb.inputs:
+            if k.name in b2.inputs and hasattr(k,'default_value') and k.name not in('Normal','Tangent'):
+                try:b2.inputs[k.name].default_value=k.default_value
+                except Exception:pass
+        L.new(b2.outputs[0],mx2.inputs[2])
     at=N.new('ShaderNodeAttribute');at.attribute_name=attr;mr=N.new('ShaderNodeMapRange');mr.clamp=True
     mr.inputs[1].default_value=zb-.0012;mr.inputs[2].default_value=zb+.0012;L.new(at.outputs['Fac'],mr.inputs['Value']);L.new(mr.outputs[0],mx.inputs[0])
     for i,src in enumerate((m2,m1)):
@@ -63,7 +73,7 @@ def ss(t):
     t=max(0,min(1,t));return t*t*(3-2*t)
 # ===== тело одним мешем + складки =====
 def body():
-    sk=[('pelvis',(0,0,HIP_Z+.06),(.225,.15)),('chest',(0,0,SHOULDER_Z-.10),(.235,.15)),('neck',(0,0,NECK_Z+.01),(.055,.055)),
+    sk=[('pelvis',(0,0,HIP_Z+.06),(.225,.15)),('chest',(0,0,SHOULDER_Z-.10),(.235,.15)),('neck',(0,0,NECK_Z+.07),(.062,.058)),
      ('clL',(-.16,0,SHOULDER_Z),(.095,.10)),('shL',(-.275,0,SHOULDER_Z-.045),(.098,.098)),('uaL',(-.298,.004,SHOULDER_Z-.19),(.088,.088)),('elL',(-.305,.008,SHOULDER_Z-.33),(.078,.078)),('faL',(-.306,-.006,SHOULDER_Z-.45),(.073,.073)),('haL',(-.305,-.02,HIP_Z+.04),(.066,.066)),
      ('clR',(.16,0,SHOULDER_Z),(.095,.10)),('shR',(.275,0,SHOULDER_Z-.045),(.098,.098)),('uaR',(.298,.004,SHOULDER_Z-.19),(.088,.088)),('elR',(.305,.008,SHOULDER_Z-.33),(.078,.078)),('faR',(.306,-.006,SHOULDER_Z-.45),(.073,.073)),('haR',(.305,-.02,HIP_Z+.04),(.066,.066)),
      ('hipL',(-.105,0,HIP_Z+.02),(.105,.10)),('knL',(-.105,0,.40),(.092,.092)),('anL',(-.105,0,.05),(.098,.098)),
@@ -107,10 +117,12 @@ def body():
     bmc.to_mesh(ne);bmc.free()
     at=ne.attributes.new('zh','FLOAT','POINT')
     for i,v in enumerate(ne.vertices):at.data[i].value=v.co.z
-    b=obj(ne,'body',[zmix(HOOD,PANTS,HIP_Z-.012),SKIN,PANTS,HOOD_D])
+    an=ne.attributes.new('nk','FLOAT','POINT')
+    for i,v in enumerate(ne.vertices):an.data[i].value=v.co.z-(NECK_Z+.012)-3*max(0,abs(v.co.x)-.075)
+    b=obj(ne,'body',[zmix(HOOD,PANTS,HIP_Z-.012,skin=SKIN),SKIN,PANTS,HOOD_D])
     for p in ne.polygons:
         c=p.center
-        if c.z>NECK_Z+.02 and abs(c.x)<.08:m=1
+        if False:m=1
         elif c.z<.0:m=2
         else:m=0
         p.material_index=m
@@ -123,10 +135,10 @@ def head():
         if z<0:                                              # нижняя часть: квадратнее (суперэллипс), а не конус
             rs=math.sqrt(max(1e-6,1-z*z));rt=(1-abs(z)**2.5)**(1/2.5);k=1+(rt/rs-1)*.85;x*=k;y*=k
         ch=math.exp(-((z+.30)/.26)**2)                      # щёки
-        x*=1-.13*jaw+.05*ch+.03*ss(max(0,z))
-        y*=1-.10*jaw+.03*ch
+        x*=1-.05*jaw+.04*ch+.02*ss(max(0,z))
+        y*=1-.05*jaw+.03*ch
         if y>0 and z>0:y*=1+.04*z                           # затылок
-        y-=.04*jaw*(1-min(1,abs(x)*1.3))                    # подбородок чуть вперёд
+        y-=.02*jaw*(1-min(1,abs(x)*1.3))                    # подбородок чуть вперёд
         v.co=Vector((x*HR[0],y*HR[1],z*HR[2]))+HC
     me=bpy.data.meshes.new('head');bm.to_mesh(me);bm.free();return obj(me,'head',[HSKIN])
 def ray(h,x,z,off=0):
@@ -154,11 +166,12 @@ def face(h,ex):
         if E['eye'] in('open','wide'):
             c=ray(h,x,ez,.0)
             P.append(blob('scl',c+Vector((0,.004,0)),(.034*k,.010,.043*k),SCL,32,True))
-            P.append(blob('irO',c+Vector((s*-.002,-.004,-.002)),(.0275*k,.008,.0355*k),IRO,32,True))
-            P.append(blob('irI',c+Vector((s*-.002,-.0075,-.003)),(.0205*k,.006,.0275*k),IRI,32,True))
-            P.append(blob('pup',c+Vector((s*-.002,-.0105,-.003)),(.0115*k,.005,.0165*k),PUP,24,True))
+            P.append(blob('irO',c+Vector((s*-.002,-.004,-.002)),(.0315*k,.008,.0405*k),IRO,32,True))
+            P.append(blob('irI',c+Vector((s*-.002,-.0075,-.003)),(.0245*k,.006,.0315*k),IRI,32,True))
+            P.append(blob('pup',c+Vector((s*-.002,-.0105,-.003)),(.0145*k,.005,.0205*k),PUP,24,True))
             P.append(blob('hl',c+Vector((s*-.002-.009,-.013,.01)),(.0062,.004,.0075),HLM,12,True))
             P.append(blob('hl2',c+Vector((s*-.002+.008,-.012,-.011)),(.0028,.003,.0032),HLM,10,True))
+            P.append(tube(arcp(h,x,ez,.0365*k,.0465*k,0,360,36,.003),.0022,INKM))   # контур глаза
             lidk=E.get('lid',0)
             # верхнее веко — густая линия с «хвостиком»
             P.append(tube(arcp(h,x,ez-.005+lidk*.02,.036*k,.046*k,18,158,12,.004)+[ray(h,x+s*.043,ez+.008,.004)],.0042,INKM,taper=[(0,.55),(.45,1),(1,.2)]))
@@ -167,12 +180,11 @@ def face(h,ex):
         elif E['eye']=='happy':P.append(tube(arcp(h,x,ez-.008,.037,.03,20,160,12,.004),.0048,INKM,taper=[(0,.5),(.5,1),(1,.3)]))
         else:P.append(tube(arcp(h,x,ez+.012,.037,.026,205,335,12,.004),.0048,INKM,taper=[(0,.4),(.5,1),(1,.4)]))
         t,r=E['br'];bz=ez+.075+r
-        P.append(tube([ray(h,s*(exx-.036),bz-t*.016,.004),ray(h,s*(exx-.01),bz+.004-t*.004,.004),ray(h,s*(exx+.022),bz+.006,.004),ray(h,s*(exx+.048),bz+t*.009,.004)],.0046,BROW,taper=[(0,.55),(.4,1),(1,.35)]))
+        P.append(tube([ray(h,s*(exx-.036),bz-t*.016,.004),ray(h,s*(exx-.01),bz+.004-t*.004,.004),ray(h,s*(exx+.022),bz+.006,.004),ray(h,s*(exx+.048),bz+t*.009,.004)],.0058,BROW,taper=[(0,.55),(.4,1),(1,.35)]))
         P.append(blob('cheek',ray(h,s*.152,HC.z-.115,.0),(.028,.006,.018),BLUSH,24,True))
     # нос: объёмный кончик + мягкие крылья
     np_=ray(h,0,HC.z-.125,.0)
     P.append(blob('nosetip',np_+Vector((0,-.004,0)),(.017,.014,.0125),HSKIN,24))
-    for s in(-1,1):P.append(blob('nostril',np_+Vector((s*.013,.0,-.004)),(.0085,.008,.007),SKIN_D,16))
     P.append(tube([ray(h,0,HC.z-.07,.002),ray(h,0,HC.z-.105,.0035)],.0028,SKIN_D,taper=[(0,.2),(1,.8)]))
     mz=HC.z-.178;m=E['mouth']
     if m=='smile':
@@ -317,8 +329,8 @@ def clothes(bd):
         sp=tr.splines.new('POLY');sp.points.add(47);sp.use_cyclic_u=True
         for i,p in enumerate(sp.points):a=i/48*math.tau;p.co=(math.cos(a)*rx,math.sin(a)*ry,0,1)
         o=bpy.data.objects.new(name,tr);sc.collection.objects.link(o);o.data.materials.append(mat);o.location=(cx,cy,z);o.rotation_euler=(math.radians(tilt),0,0);return o
-    parts.append(ring('collar',NECK_Z+.012,.098,.085,.026,HOOD_D,-8))                # воротник
-    hb=ring('hoodback',NECK_Z-.015,.135,.085,.05,HOOD,18,0,.045);parts.append(hb)     # опущенный капюшон
+    parts.append(ring('collar',NECK_Z-.016,.098,.086,.020,HOOD_D,-6))                # воротник
+    hb=ring('hoodback',NECK_Z-.035,.135,.085,.05,HOOD,18,0,.045);parts.append(hb)     # опущенный капюшон
     # карман: объёмная рамка + линия шва + «губа» проёма
     hit,loc,nn,_=bd.ray_cast((0,-2,HIP_Z+.22),(0,1,0));pos=(loc+Vector((0,.003,0))) if hit else Vector((0,-.16,HIP_Z+.22))
     bmx=bmesh.new();bmesh.ops.create_cube(bmx,size=1);mex=bpy.data.meshes.new('pk');bmx.to_mesh(mex);bmx.free();pk=obj(mex,'pocket',[HOOD_L]);pk.location=pos;pk.scale=(.30,.026,.16)
@@ -385,5 +397,5 @@ sc.render.resolution_x=RES;sc.render.resolution_y=RES;sc.view_settings.view_tran
 if OUTLINE:
     sc.render.use_freestyle=True;sc.render.line_thickness=1.3
     vl=sc.view_layers[0];vl.use_freestyle=True;ls=vl.freestyle_settings.linesets.new('ink');ls.select_silhouette=True;ls.select_border=True;ls.select_crease=False
-    ls.select_by_collection=True;ls.collection=coll;ls.collection_negation='EXCLUSIVE';ls.linestyle.color=srgb(0x2a1a2a);ls.linestyle.thickness=1.8
+    ls.select_by_collection=True;ls.collection=coll;ls.collection_negation='EXCLUSIVE';ls.linestyle.color=srgb(0x2a1a2a);ls.linestyle.thickness=2.6
 bpy.ops.render.render(write_still=True);print('done',OUT)
