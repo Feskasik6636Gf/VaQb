@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2560" height="1440" viewBox="0 0 2560 1440">
+<defs>
+<radialGradient id="bg" cx="22%" cy="50%" r="80%"><stop offset="0" stop-color="#4a1d05"/><stop offset="0.45" stop-color="#1a1410"/><stop offset="1" stop-color="#0c0c10"/></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff7a00" stop-opacity="0.55"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
+<clipPath id="av"><circle cx="760" cy="720" r="193"/></clipPath>
+<filter id="glow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="22" result="b"/><feFlood flood-color="#ff7a00" flood-opacity="0.9"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sh"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.7"/></filter>
+</defs>
+<rect width="2560" height="1440" fill="url(#bg)"/>
+<circle cx="760" cy="720" r="520" fill="url(#halo)"/>
+<!-- faint side question marks (outside safe area) -->
+<g font-family="Inter, DejaVu Sans, sans-serif" font-weight="900" fill="#ff7a00" opacity="0.07">
+<text x="140" y="520" font-size="420">?</text><text x="2250" y="1180" font-size="520">?</text><text x="2300" y="420" font-size="260">?</text><text x="200" y="1220" font-size="260">?</text>
+</g>
+<!-- avatar -->
+<circle cx="760" cy="720" r="204" fill="#fff" filter="url(#sh)"/>
+<image href="avatar_user.png" x="560" y="520" width="400" height="400" clip-path="url(#av)"/>
+<!-- title -->
+<g font-family="Inter, DejaVu Sans, sans-serif" font-weight="900">
+<g transform="translate(1040 800) scale(0.92 1)" filter="url(#sh)">
+<text x="0" y="0" font-size="320" fill="#fff" letter-spacing="-6">WHO</text>
+<text x="800" y="0" font-size="320" fill="#ff7a00" letter-spacing="-6" filter="url(#glow)">?</text>
+</g>
+<text x="1048" y="885" font-size="50" font-weight="800" fill="#c9c9d1" letter-spacing="6">ONE QUESTION. YOUR ANSWER.</text>
+</g>
+</svg>
