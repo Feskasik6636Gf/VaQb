@@ -145,6 +145,7 @@ def build(tex_dir):
         spots.append({"p": [x * 0.8, 14, 12], "target": [0, 1.5, -9], "w": 18000, "color": "#FFF2DE", "angle": 60, "r": 1.0})
     return {
         "name": "stadium", "mood": "night", "lightmap_med": 0.24,   # floodlit pitch: brighter than a moonlit room
+        "target": {"med": [0.30, 0.52], "sat": [0.40, 0.65], "warm": [-0.20, 0.0]},   # own film target (tools/world_grade.py)
         "tone": {"exposure": -0.1, "contrast": 1.1, "sat": 1.15}, "bounds": [X0, 0, Z0, X1, TOP, Z1],
         "sun": {"dir": [0, -1, 0], "color": "#FFFFFF", "strength": 0},
         "sky": {"color": "#1C2347", "strength": 0.25},
