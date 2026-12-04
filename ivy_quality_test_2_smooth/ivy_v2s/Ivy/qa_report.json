@@ -1,0 +1,1398 @@
+{
+ "name": "Ivy",
+ "verdict": "PASS",
+ "summary": {
+  "total": 167,
+  "pass": 167,
+  "warn": 0,
+  "fail": 0
+ },
+ "failed": [],
+ "warnings": [],
+ "geometry": [
+  {
+   "check": "degenerate_faces",
+   "part": "head",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "neck",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "top",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "hand.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "hand.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "skirt",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "leg.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "leg.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "shoe.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "shoe.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "hair",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "degenerate_faces",
+   "part": "hair_clip",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "floating_parts",
+   "part": "head",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "1 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "neck",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "1 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "top",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "7 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "hand.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "4 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "hand.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "4 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "skirt",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "17 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "leg.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "1 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "leg.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "1 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "shoe.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "5 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "shoe.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "5 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "hair",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "20 pieces"
+  },
+  {
+   "check": "floating_parts",
+   "part": "hair_clip",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0017 m",
+   "note": "1 pieces"
+  },
+  {
+   "check": "head_neck_join",
+   "part": "neck",
+   "status": "pass",
+   "value": 1.0,
+   "limit": ">0.9",
+   "note": "neck top hidden inside head"
+  },
+  {
+   "check": "neck_torso_join",
+   "part": "neck",
+   "status": "pass",
+   "value": 1.0,
+   "limit": ">0.9",
+   "note": "neck base hidden inside collar/torso"
+  },
+  {
+   "check": "hand_sleeve_join",
+   "part": "hand.L",
+   "status": "pass",
+   "value": 2e-05,
+   "limit": "<0.002H",
+   "note": "hand emerges from sleeve / arm"
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.L->head",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.L->top",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.L->hair",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.L->hand.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.L->skirt",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.L->leg.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.L->leg.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_sleeve_join",
+   "part": "hand.R",
+   "status": "pass",
+   "value": 2e-05,
+   "limit": "<0.002H",
+   "note": "hand emerges from sleeve / arm"
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.R->head",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.R->top",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.R->hair",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.R->hand.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.R->skirt",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.R->leg.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "hand_clash",
+   "part": "hand.R->leg.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "arm_through_torso",
+   "part": "top:L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "arm_through_torso",
+   "part": "top:R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0050",
+   "note": ""
+  },
+  {
+   "check": "skirt_poke_through",
+   "part": "leg.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<0.02",
+   "note": "legs leave the skirt only through the hem"
+  },
+  {
+   "check": "skirt_poke_through",
+   "part": "leg.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<0.02",
+   "note": "legs leave the skirt only through the hem"
+  },
+  {
+   "check": "hair_through_body",
+   "part": "hair->top",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.015H",
+   "note": ""
+  },
+  {
+   "check": "hair_inside_head",
+   "part": "hair",
+   "status": "pass",
+   "value": 0.09449,
+   "limit": "<0.6",
+   "note": "share of hair vertices buried in the skull (roots are expected)"
+  },
+  {
+   "check": "head_into_collar",
+   "part": "head->top",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.02H",
+   "note": ""
+  },
+  {
+   "check": "ground_no_sink",
+   "part": "all",
+   "status": "pass",
+   "value": 0.00706,
+   "limit": ">= -0.004H",
+   "note": ""
+  },
+  {
+   "check": "ground_contact",
+   "part": "shoes",
+   "status": "pass",
+   "value": 0.00706,
+   "limit": "<= 0.02H",
+   "note": ""
+  },
+  {
+   "check": "symmetry",
+   "part": "head",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0013",
+   "note": ""
+  },
+  {
+   "check": "symmetry",
+   "part": "neck",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0013",
+   "note": ""
+  },
+  {
+   "check": "symmetry",
+   "part": "top",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0013",
+   "note": ""
+  },
+  {
+   "check": "symmetry",
+   "part": "skirt",
+   "status": "pass",
+   "value": 0.00113,
+   "limit": "<= 0.0013",
+   "note": ""
+  },
+  {
+   "check": "symmetry_pair",
+   "part": "hand.L/hand.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0013",
+   "note": ""
+  },
+  {
+   "check": "symmetry_pair",
+   "part": "leg.L/leg.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0013",
+   "note": ""
+  },
+  {
+   "check": "symmetry_pair",
+   "part": "shoe.L/shoe.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<= 0.0013",
+   "note": ""
+  },
+  {
+   "check": "proportion_height_heads",
+   "part": "body",
+   "status": "pass",
+   "value": 3.60577,
+   "limit": "3.2..4.5",
+   "note": ""
+  },
+  {
+   "check": "proportion_torso_to_head",
+   "part": "body",
+   "status": "pass",
+   "value": 0.62362,
+   "limit": "0.55..1.25",
+   "note": ""
+  },
+  {
+   "check": "proportion_hand_reach",
+   "part": "hand.L",
+   "status": "pass",
+   "value": 0.27374,
+   "limit": "0..0.45 leg",
+   "note": "fingertips between crotch and mid-thigh"
+  },
+  {
+   "check": "proportion_hand_reach",
+   "part": "hand.R",
+   "status": "pass",
+   "value": 0.27374,
+   "limit": "0..0.45 leg",
+   "note": "fingertips between crotch and mid-thigh"
+  },
+  {
+   "check": "materials_assigned",
+   "part": "head",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "neck",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "top",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "hand.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "hand.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "skirt",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "leg.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "leg.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "shoe.L",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "shoe.R",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "hair",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  },
+  {
+   "check": "materials_assigned",
+   "part": "hair_clip",
+   "status": "pass",
+   "value": 0.0,
+   "limit": 0,
+   "note": ""
+  }
+ ],
+ "images": [
+  {
+   "check": "render_missing_texture",
+   "part": "view_000.png",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<1e-4",
+   "note": ""
+  },
+  {
+   "check": "render_outline_present",
+   "part": "view_000.png",
+   "status": "pass",
+   "value": 0.02,
+   "limit": ">0.002",
+   "note": ""
+  },
+  {
+   "check": "render_exposure",
+   "part": "view_000.png",
+   "status": "pass",
+   "value": 160.1914,
+   "limit": "40..225",
+   "note": ""
+  },
+  {
+   "check": "render_in_frame",
+   "part": "camera",
+   "status": "pass",
+   "value": null,
+   "limit": null,
+   "note": "character bbox inside frame"
+  },
+  {
+   "check": "render_missing_texture",
+   "part": "view_035.png",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<1e-4",
+   "note": ""
+  },
+  {
+   "check": "render_outline_present",
+   "part": "view_035.png",
+   "status": "pass",
+   "value": 0.02003,
+   "limit": ">0.002",
+   "note": ""
+  },
+  {
+   "check": "render_exposure",
+   "part": "view_035.png",
+   "status": "pass",
+   "value": 159.36716,
+   "limit": "40..225",
+   "note": ""
+  },
+  {
+   "check": "render_missing_texture",
+   "part": "view_090.png",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<1e-4",
+   "note": ""
+  },
+  {
+   "check": "render_outline_present",
+   "part": "view_090.png",
+   "status": "pass",
+   "value": 0.01525,
+   "limit": ">0.002",
+   "note": ""
+  },
+  {
+   "check": "render_exposure",
+   "part": "view_090.png",
+   "status": "pass",
+   "value": 160.09622,
+   "limit": "40..225",
+   "note": ""
+  },
+  {
+   "check": "render_missing_texture",
+   "part": "view_180.png",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<1e-4",
+   "note": ""
+  },
+  {
+   "check": "render_outline_present",
+   "part": "view_180.png",
+   "status": "pass",
+   "value": 0.01778,
+   "limit": ">0.002",
+   "note": ""
+  },
+  {
+   "check": "render_exposure",
+   "part": "view_180.png",
+   "status": "pass",
+   "value": 155.88014,
+   "limit": "40..225",
+   "note": ""
+  },
+  {
+   "check": "render_missing_texture",
+   "part": "view_225.png",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<1e-4",
+   "note": ""
+  },
+  {
+   "check": "render_outline_present",
+   "part": "view_225.png",
+   "status": "pass",
+   "value": 0.01744,
+   "limit": ">0.002",
+   "note": ""
+  },
+  {
+   "check": "render_exposure",
+   "part": "view_225.png",
+   "status": "pass",
+   "value": 156.2506,
+   "limit": "40..225",
+   "note": ""
+  },
+  {
+   "check": "render_missing_texture",
+   "part": "closeup.png",
+   "status": "pass",
+   "value": 0.0,
+   "limit": "<1e-4",
+   "note": ""
+  },
+  {
+   "check": "render_outline_present",
+   "part": "closeup.png",
+   "status": "pass",
+   "value": 0.02495,
+   "limit": ">0.002",
+   "note": ""
+  },
+  {
+   "check": "render_exposure",
+   "part": "closeup.png",
+   "status": "pass",
+   "value": 143.63768,
+   "limit": "40..225",
+   "note": ""
+  }
+ ],
+ "extra_poses": {
+  "rest": [
+   {
+    "check": "degenerate_faces",
+    "part": "head",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "neck",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "top",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "hand.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "hand.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "skirt",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "leg.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "leg.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "shoe.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "shoe.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "hair",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "degenerate_faces",
+    "part": "hair_clip",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "floating_parts",
+    "part": "head",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "1 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "neck",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "1 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "top",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "7 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "hand.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "4 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "hand.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "4 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "skirt",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "17 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "leg.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "1 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "leg.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "1 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "shoe.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "5 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "shoe.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "5 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "hair",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "20 pieces"
+   },
+   {
+    "check": "floating_parts",
+    "part": "hair_clip",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0017 m",
+    "note": "1 pieces"
+   },
+   {
+    "check": "head_neck_join",
+    "part": "neck",
+    "status": "pass",
+    "value": 1.0,
+    "limit": ">0.9",
+    "note": "neck top hidden inside head"
+   },
+   {
+    "check": "neck_torso_join",
+    "part": "neck",
+    "status": "pass",
+    "value": 1.0,
+    "limit": ">0.9",
+    "note": "neck base hidden inside collar/torso"
+   },
+   {
+    "check": "hand_sleeve_join",
+    "part": "hand.L",
+    "status": "pass",
+    "value": 0.00051,
+    "limit": "<0.002H",
+    "note": "hand emerges from sleeve / arm"
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.L->head",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.L->top",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.L->hair",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.L->hand.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.L->skirt",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.L->leg.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.L->leg.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_sleeve_join",
+    "part": "hand.R",
+    "status": "pass",
+    "value": 0.00051,
+    "limit": "<0.002H",
+    "note": "hand emerges from sleeve / arm"
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.R->head",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.R->top",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.R->hair",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.R->hand.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.R->skirt",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.R->leg.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "hand_clash",
+    "part": "hand.R->leg.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "arm_through_torso",
+    "part": "top:L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "arm_through_torso",
+    "part": "top:R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0050",
+    "note": ""
+   },
+   {
+    "check": "skirt_poke_through",
+    "part": "leg.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<0.02",
+    "note": "legs leave the skirt only through the hem"
+   },
+   {
+    "check": "skirt_poke_through",
+    "part": "leg.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<0.02",
+    "note": "legs leave the skirt only through the hem"
+   },
+   {
+    "check": "hair_through_body",
+    "part": "hair->top",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.015H",
+    "note": ""
+   },
+   {
+    "check": "hair_inside_head",
+    "part": "hair",
+    "status": "pass",
+    "value": 0.09449,
+    "limit": "<0.6",
+    "note": "share of hair vertices buried in the skull (roots are expected)"
+   },
+   {
+    "check": "head_into_collar",
+    "part": "head->top",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.02H",
+    "note": ""
+   },
+   {
+    "check": "ground_no_sink",
+    "part": "all",
+    "status": "pass",
+    "value": 0.00704,
+    "limit": ">= -0.004H",
+    "note": ""
+   },
+   {
+    "check": "ground_contact",
+    "part": "shoes",
+    "status": "pass",
+    "value": 0.00704,
+    "limit": "<= 0.02H",
+    "note": ""
+   },
+   {
+    "check": "symmetry",
+    "part": "head",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0013",
+    "note": ""
+   },
+   {
+    "check": "symmetry",
+    "part": "neck",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0013",
+    "note": ""
+   },
+   {
+    "check": "symmetry",
+    "part": "top",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0013",
+    "note": ""
+   },
+   {
+    "check": "symmetry",
+    "part": "skirt",
+    "status": "pass",
+    "value": 0.00113,
+    "limit": "<= 0.0013",
+    "note": ""
+   },
+   {
+    "check": "symmetry_pair",
+    "part": "hand.L/hand.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0013",
+    "note": ""
+   },
+   {
+    "check": "symmetry_pair",
+    "part": "leg.L/leg.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0013",
+    "note": ""
+   },
+   {
+    "check": "symmetry_pair",
+    "part": "shoe.L/shoe.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": "<= 0.0013",
+    "note": ""
+   },
+   {
+    "check": "proportion_height_heads",
+    "part": "body",
+    "status": "pass",
+    "value": 3.60577,
+    "limit": "3.2..4.5",
+    "note": ""
+   },
+   {
+    "check": "proportion_torso_to_head",
+    "part": "body",
+    "status": "pass",
+    "value": 0.62362,
+    "limit": "0.55..1.25",
+    "note": ""
+   },
+   {
+    "check": "proportion_hand_reach",
+    "part": "hand.L",
+    "status": "pass",
+    "value": 0.27374,
+    "limit": "0..0.45 leg",
+    "note": "fingertips between crotch and mid-thigh"
+   },
+   {
+    "check": "proportion_hand_reach",
+    "part": "hand.R",
+    "status": "pass",
+    "value": 0.27374,
+    "limit": "0..0.45 leg",
+    "note": "fingertips between crotch and mid-thigh"
+   },
+   {
+    "check": "materials_assigned",
+    "part": "head",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "neck",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "top",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "hand.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "hand.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "skirt",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "leg.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "leg.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "shoe.L",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "shoe.R",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "hair",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   },
+   {
+    "check": "materials_assigned",
+    "part": "hair_clip",
+    "status": "pass",
+    "value": 0.0,
+    "limit": 0,
+    "note": ""
+   }
+  ]
+ },
+ "files": {
+  "turnaround": "out/ivy_v2s/Ivy/turnaround.png",
+  "closeup": "out/ivy_v2s/Ivy/closeup.png",
+  "expressions": "out/ivy_v2s/Ivy/expressions.png"
+ },
+ "seconds": 699.6,
+ "spec": {
+  "name": "Ivy",
+  "body": {
+   "build": "slim",
+   "height_heads": 3.75
+  },
+  "face": {
+   "lashes": true,
+   "eye_color": "#4A2A5A"
+  },
+  "hair": {
+   "style": "long_wavy",
+   "color": "auburn"
+  },
+  "outfit": {
+   "top": {
+    "type": "sweater",
+    "color": "mustard"
+   },
+   "bottom": {
+    "type": "skirt",
+    "color": "navy"
+   },
+   "shoes": {
+    "type": "sneaker",
+    "color": "white"
+   }
+  },
+  "accessories": [
+   {
+    "type": "hair_clip",
+    "color": "mint"
+   }
+  ],
+  "pose": "idle"
+ }
+}
