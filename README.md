@@ -42,6 +42,18 @@ python3 cli/make_crowd.py 12 7          # массовка в flat-облике 
 Готовый скил с 29 персонажами и генератором новых: `deliverables/what-if-world.skill` (персонажи — `references/CHARACTERS.md` внутри).
 Роли для скила (мама, учитель, босс, бабушка…) — `presets/flat/roles/`.
 
+## Локации с запечённым светом (worldforge)
+
+`worldforge/` строит локации для скила what-if-world: комната из деталей (`worldforge/rooms/*.py`, общие части — `rooms/common.py`), Cycles запекает свет в одну текстуру, на выходе `model.glb` + `lightmap.jpg` + `world.json`.
+
+```bash
+blender -b --factory-startup -P cli/world_preview.py -- bedroom out.png 24 auto front   # кадр-проверка
+blender -b --factory-startup -P cli/build_world.py -- bedroom out/worlds --size 4096 --spp 48   # запекание (~6–15 мин)
+blender -b --factory-startup -P cli/retone_world.py -- out/worlds bedroom --exposure -0.2   # тон без перезапекания
+```
+
+Готовые: bedroom, classroom, corridor, market, stadium, office, office_interview, dining, hall. Шаблон новой — `rooms/_template.py`.
+
 ## Пример результата
 
 Лист ракурсов (выход `make_character.py`, QA: PASS — [отчёт](docs/img/ivy_qa_report.md)):
