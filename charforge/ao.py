@@ -29,10 +29,11 @@ def bake_contact(ch, samples=48):
     sc.world.light_settings.distance = style.look("ao_distance_h", 0.30) * ch.body.H
     hidden = []
     for o in bpy.context.scene.objects:          # every outline hull in the scene would occlude
-        m = o.modifiers.get("Outline") if o.type == "MESH" else None
-        if m and m.show_render:
-            m.show_render = m.show_viewport = False
-            hidden.append(m)
+        for name in ("Outline", "Smooth"):   # bake on the base mesh: one value per base vertex
+            m = o.modifiers.get(name) if o.type == "MESH" else None
+            if m and m.show_render:
+                m.show_render = m.show_viewport = False
+                hidden.append(m)
     for o in objs:
         attrs = o.data.color_attributes
         if "cf_ao" in attrs:

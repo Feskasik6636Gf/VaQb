@@ -8,7 +8,7 @@ options:
   --no-post        skip the film post-process
   --no-expr        skip the expression sheet
   --poses a,b,c    extra poses to QA (geometry only), default: rest
-  --look v1|v2     visual quality profile (default v1 = original look)
+  --look v1|v2|v2s visual quality profile (default v1 = original look; v2s = v2 + render-time smoothing)
 
 Per character it writes  DIR/<name>/turnaround.png, closeup.png, expressions.png,
 qa_report.json, qa_report.md   and exits with code 1 if any character fails QA.

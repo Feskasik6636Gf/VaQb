@@ -13,7 +13,7 @@ DEFAULT = dict(bloom=0.22, bloom_threshold=0.80, bloom_radius=0.018, ca_px=1.1, 
 
 
 # look v2: no lifted blacks (they read as "washed out"), bloom only on real highlights,
-# gentle vibrance + S-curve for depth. Used when style.LOOK == "v2" and no explicit overrides.
+# gentle vibrance + S-curve for depth. Used when style.LOOK != "v1" and no explicit overrides.
 V2 = dict(bloom=0.12, bloom_threshold=0.88, bloom_radius=0.014, ca_px=0.5, vignette=0.24,
           grain=0.008, warmth=0.03, lift=0.0, vibrance=0.14, contrast=0.10, seed=7)
 
@@ -41,7 +41,7 @@ def _radial_scale(ch, s):
 
 def process(src, dst=None, **kw):
     from . import style
-    o = dict(V2 if style.LOOK == "v2" else DEFAULT, **kw)
+    o = dict(V2 if style.LOOK != "v1" else DEFAULT, **kw)
     im = Image.open(src)
     alpha = None
     if im.mode == "RGBA":

@@ -4,7 +4,7 @@ from __future__ import annotations
 import bpy
 import numpy as np
 
-from . import shading
+from . import shading, style
 from .geom import MeshData, ink_noise
 
 
@@ -63,6 +63,16 @@ def mesh_object(md: MeshData, name, materials, rig=None, outline=0.005, thicken=
         s.offset = -1
         s.use_rim = True
         s.use_even_offset = True
+
+    sub = style.look("subdiv", 0) if smooth else 0
+    if sub:
+        # render-only smoothing: viewport level 0 keeps the evaluated mesh (QA, collide, AO bake) == base mesh
+        sd = obj.modifiers.new("Smooth", "SUBSURF")
+        sd.levels = 0
+        sd.render_levels = sub
+        sd.uv_smooth = "PRESERVE_BOUNDARIES"
+        sd.boundary_smooth = "PRESERVE_CORNERS"
+        sd.quality = 3
 
     if outline:
         nmat = len(materials)

@@ -1,7 +1,6 @@
 {
-  "id": "ivy_quality_test_1",
+  "id": "ivy_quality_test_2_smooth",
   "jobs": [
-    {"name": "ivy_v1", "script": "cli/make_character.py", "args": "presets/characters/ivy.json --out OUT --look v1 --quality final"},
-    {"name": "ivy_v2", "script": "cli/make_character.py", "args": "presets/characters/ivy.json --out OUT --look v2 --quality final"}
+    {"name": "ivy_v2s", "script": "cli/make_character.py", "args": "presets/characters/ivy.json --out OUT --look v2s --quality final"}
   ]
 }

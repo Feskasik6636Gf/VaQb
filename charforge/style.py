@@ -84,6 +84,11 @@ LOOKS = {
 }
 
 
+# "v2s" = v2 + render-time surface smoothing (Subdivision modifier, render only, level 1).
+# Base mesh / rig / weights are untouched; QA and collision fixes keep working on the base mesh.
+LOOKS["v2s"] = dict(LOOKS["v2"], subdiv=1)
+
+
 def set_look(name):
     global LOOK
     if name not in ("v1",) + tuple(LOOKS):
