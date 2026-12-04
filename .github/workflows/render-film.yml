@@ -46,7 +46,7 @@ jobs:
         run: npm ci
       - name: Render chunk ${{ matrix.i }} (${{ matrix.a }}-${{ matrix.b }})
         working-directory: film
-        run: npx remotion render src/index.ts Film part_${{ matrix.i }}.mp4 --frames=${{ matrix.a }}-${{ matrix.b }} --muted --gl=swangle --concurrency=4
+        run: npx remotion render src/index.ts Film part_${{ matrix.i }}.mp4 --frames=${{ matrix.a }}-${{ matrix.b }} --muted --gl=swangle --concurrency=3 --timeout=300000
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.i }}
