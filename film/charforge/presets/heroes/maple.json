@@ -1,0 +1,40 @@
+{
+ "name": "Maple",
+ "seed": 12,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true,
+  "lashes": true
+ },
+ "hair": {
+  "style": "long",
+  "color": "#C9471E",
+  "length": 0.55,
+  "bun": true
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "#EDE3D3",
+   "accent": "#F7F3EC"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#343B5E"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F4F1EC"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": {
+  "preset": "embarrassed",
+  "brow_angle": 0,
+  "fx": []
+ }
+}

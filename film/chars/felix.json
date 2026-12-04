@@ -1,0 +1,4 @@
+{"name": "Felix", "face": {"age_lines": true, "brow_thick": true, "nose": "button"},
+ "hair": {"style": "balding", "color": "#BDB9B4", "strokes": 0.6},
+ "outfit": {"top": {"type": "sweater", "color": "#3F8F5A"}, "bottom": {"type": "pants", "color": "#6B5A48"}, "shoes": {"type": "sneaker", "color": "#5A3B3B"}},
+ "accessories": [{"type": "glasses", "shape": "round", "color": "#6B4A2E"}]}

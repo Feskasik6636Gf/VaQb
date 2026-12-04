@@ -1,0 +1,194 @@
+{
+ "id": "seller",
+ "name": "Seller",
+ "spec": "seller.json",
+ "height": 2.1254348796516656,
+ "top": 2.1254348754882812,
+ "floor": -4.163384303979001e-09,
+ "H": 0.42,
+ "head_center": [
+  0.0,
+  0.0,
+  1.6989
+ ],
+ "head_r": 0.21,
+ "hip_z": 0.9356760000000002,
+ "outline": "#1E1B38",
+ "outline_w": 0.012852,
+ "light_dir": [
+  -0.55,
+  -0.72,
+  0.42
+ ],
+ "gloss_dir": [
+  -0.7,
+  -0.25,
+  0.65
+ ],
+ "look": {
+  "shade_thr": 0.04,
+  "shade_thr_skin": 0.04,
+  "shade_soft": 0.012,
+  "shadow_val": 0.84,
+  "shadow_sat": 1.06,
+  "shadow_tint_k": 0.35,
+  "gloss": 0.78,
+  "gloss_band": [
+   0.17,
+   0.31
+  ],
+  "gloss_soft": 0.03,
+  "gloss_white": 1.0
+ },
+ "materials": {
+  "seller_0": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "face",
+   "pattern": {
+    "type": "image"
+   }
+  },
+  "CF_Outline": {
+   "role": "ink"
+  },
+  "seller_1": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "skin",
+   "pattern": null
+  },
+  "seller_2": {
+   "color": [
+    0.6938717612919899,
+    0.08650046203654976,
+    0.07818742180518633
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "seller_3": {
+   "color": [
+    0.846873231509858,
+    0.846873231509858,
+    0.846873231509858
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "CF_Ink": {
+   "role": "ink_line",
+   "color": [
+    0.011612245179743885,
+    0.009134058702220787,
+    0.03954623527673284
+   ]
+  },
+  "seller_4": {
+   "color": [
+    0.8879231178819663,
+    0.8713671191987972,
+    0.8227857543962835
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "seller_5": {
+   "color": [
+    0.04518620438567554,
+    0.07036009569659588,
+    0.12477181756095049
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "seller_6": {
+   "color": [
+    0.027320891639074894,
+    0.02315336617811041,
+    0.021219010376003555
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "seller_7": {
+   "color": [
+    0.8879231178819663,
+    0.8879231178819663,
+    0.8879231178819663
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "seller_8": {
+   "color": [
+    0.10224173308810132,
+    0.042311410620809675,
+    0.019382360956935723
+   ],
+   "tint": null,
+   "role": "hair",
+   "pattern": {
+    "type": "strands",
+    "dark": [
+     0.039275699660034115,
+     0.015977114516953023,
+     0.007162350510566834
+    ],
+    "density": 3.2,
+    "seed": 14.06,
+    "strokes": 0.5
+   }
+  },
+  "seller_9": {
+   "color": [
+    0.6866853124353135,
+    0.04091519690685319,
+    0.027320891639074894
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  }
+ },
+ "faces": [
+  "neutral",
+  "happy",
+  "laugh",
+  "surprised",
+  "sad",
+  "angry",
+  "shy",
+  "smug",
+  "worried",
+  "awe",
+  "joy",
+  "determined",
+  "sleepy",
+  "crying",
+  "thinking"
+ ],
+ "face_material": "seller_0"
+}

@@ -1,0 +1,174 @@
+{
+ "id": "mom",
+ "name": "Mom",
+ "spec": "mom.json",
+ "height": 2.1440362971931695,
+ "top": 2.144036293029785,
+ "floor": -4.163384303979001e-09,
+ "H": 0.42,
+ "head_center": [
+  0.0,
+  0.0,
+  1.6989
+ ],
+ "head_r": 0.21,
+ "hip_z": 0.9356760000000002,
+ "outline": "#1E1B38",
+ "outline_w": 0.012852,
+ "light_dir": [
+  -0.55,
+  -0.72,
+  0.42
+ ],
+ "gloss_dir": [
+  -0.7,
+  -0.25,
+  0.65
+ ],
+ "look": {
+  "shade_thr": 0.04,
+  "shade_thr_skin": 0.04,
+  "shade_soft": 0.012,
+  "shadow_val": 0.84,
+  "shadow_sat": 1.06,
+  "shadow_tint_k": 0.35,
+  "gloss": 0.78,
+  "gloss_band": [
+   0.17,
+   0.31
+  ],
+  "gloss_soft": 0.03,
+  "gloss_white": 1.0
+ },
+ "materials": {
+  "mom_0": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "face",
+   "pattern": {
+    "type": "image"
+   }
+  },
+  "CF_Outline": {
+   "role": "ink"
+  },
+  "mom_1": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "skin",
+   "pattern": null
+  },
+  "mom_2": {
+   "color": [
+    0.27467731206038465,
+    0.11443537382697373,
+    0.4793201831008268
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "mom_3": {
+   "color": [
+    0.846873231509858,
+    0.846873231509858,
+    0.846873231509858
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "CF_Ink": {
+   "role": "ink_line",
+   "color": [
+    0.011612245179743885,
+    0.009134058702220787,
+    0.03954623527673284
+   ]
+  },
+  "mom_4": {
+   "color": [
+    0.042311410620809675,
+    0.03560131487502034,
+    0.08021982031446832
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "mom_5": {
+   "color": [
+    0.06847816984440017,
+    0.0295568344378088,
+    0.0295568344378088
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "mom_6": {
+   "color": [
+    0.043735029256973465,
+    0.017641954488384078,
+    0.009134058702220787
+   ],
+   "tint": null,
+   "role": "hair",
+   "pattern": {
+    "type": "strands",
+    "dark": [
+     0.01813685136567102,
+     0.007444679043018947,
+     0.003921842206846694
+    ],
+    "density": 3.2,
+    "seed": 11.84,
+    "strokes": 0.6
+   }
+  },
+  "mom_7": {
+   "color": [
+    0.6866853124353135,
+    0.04091519690685319,
+    0.027320891639074894
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  }
+ },
+ "faces": [
+  "neutral",
+  "happy",
+  "laugh",
+  "surprised",
+  "sad",
+  "angry",
+  "shy",
+  "smug",
+  "worried",
+  "awe",
+  "joy",
+  "determined",
+  "sleepy",
+  "crying",
+  "thinking"
+ ],
+ "face_material": "mom_0"
+}

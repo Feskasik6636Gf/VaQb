@@ -1,0 +1,33 @@
+{
+ "name": "Friend",
+ "seed": 36,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "curly",
+  "color": "#2E1C14",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "#3FB6A8"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#3A3F58"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F0ECE2"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

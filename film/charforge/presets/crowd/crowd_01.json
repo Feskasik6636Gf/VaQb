@@ -1,0 +1,37 @@
+{
+ "name": "Crowd 1",
+ "seed": 100,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "long",
+  "color": "#3A2A22",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "polo",
+   "color": "#E03A3A"
+  },
+  "outer": {
+   "type": "vest",
+   "color": "#9A5A2A"
+  },
+  "bottom": {
+   "type": "jeans",
+   "color": "#24396E"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F4F1EC"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

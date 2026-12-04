@@ -1,0 +1,5 @@
+film/node_modules/
+film/out/
+film/.tmp/
+film/public/audio/
+film/part_*.mp4

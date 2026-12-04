@@ -1,0 +1,268 @@
+{
+"bpm": 112.5,
+"voiceAt": 0.53,
+"tail": 4.3,
+"chapters": [
+{
+"w": 0,
+"name": "THE BEE"
+},
+{
+"w": 183,
+"name": "THE DIAGNOSIS"
+},
+{
+"w": 306,
+"name": "THE LIGHTNESS"
+},
+{
+"w": 495,
+"name": "THE STORIES"
+},
+{
+"w": 809,
+"name": "GRANDPA"
+},
+{
+"w": 1173,
+"name": "THE TAPE"
+},
+{
+"w": 1424,
+"name": "PIP"
+},
+{
+"w": 1636,
+"name": "THE CHOICE"
+},
+{
+"w": 1966,
+"name": "THE BEE AGAIN"
+}
+],
+"shots": [
+{
+"id": "bee1",
+"w": -1
+},
+{
+"id": "bee2",
+"w": 27
+},
+{
+"id": "bee3",
+"w": 56
+},
+{
+"id": "bee4",
+"w": 74
+},
+{
+"id": "trophy",
+"w": 101
+},
+{
+"id": "momBack",
+"w": 125
+},
+{
+"id": "doctor",
+"w": 183
+},
+{
+"id": "doctor2",
+"w": 225
+},
+{
+"id": "house",
+"w": 246
+},
+{
+"id": "shoebox0",
+"w": 275
+},
+{
+"id": "lightest",
+"w": 306
+},
+{
+"id": "forget",
+"w": 321
+},
+{
+"id": "embar",
+"w": 337
+},
+{
+"id": "pickle",
+"w": 361
+},
+{
+"id": "locker",
+"w": 396
+},
+{
+"id": "wren1",
+"w": 446
+},
+{
+"id": "stories",
+"w": 495
+},
+{
+"id": "storiesB",
+"w": 529
+},
+{
+"id": "storiesC",
+"w": 574
+},
+{
+"id": "storiesD",
+"w": 604
+},
+{
+"id": "amnesia",
+"w": 648
+},
+{
+"id": "hallway",
+"w": 699
+},
+{
+"id": "hallway2",
+"w": 740
+},
+{
+"id": "nobody",
+"w": 785
+},
+{
+"id": "dinner",
+"w": 809
+},
+{
+"id": "dinner2",
+"w": 864
+},
+{
+"id": "porch",
+"w": 900
+},
+{
+"id": "porch2",
+"w": 941
+},
+{
+"id": "sat1",
+"w": 986
+},
+{
+"id": "sat2",
+"w": 1041
+},
+{
+"id": "momFloor",
+"w": 1076
+},
+{
+"id": "momFloor2",
+"w": 1131
+},
+{
+"id": "shoebox",
+"w": 1173
+},
+{
+"id": "tape",
+"w": 1221
+},
+{
+"id": "tape2",
+"w": 1268
+},
+{
+"id": "click",
+"w": 1339,
+"ev": {
+"click": 1338
+}
+},
+{
+"id": "lemon2",
+"w": 1381
+},
+{
+"id": "pip",
+"w": 1424
+},
+{
+"id": "window",
+"w": 1428
+},
+{
+"id": "slowly",
+"w": 1486
+},
+{
+"id": "slowly2",
+"w": 1526
+},
+{
+"id": "thursday",
+"w": 1574
+},
+{
+"id": "choice",
+"w": 1636
+},
+{
+"id": "choice2",
+"w": 1664
+},
+{
+"id": "friday",
+"w": 1694
+},
+{
+"id": "friday2",
+"w": 1740
+},
+{
+"id": "tobias",
+"w": 1785
+},
+{
+"id": "cal",
+"w": 1828
+},
+{
+"id": "wren2",
+"w": 1863
+},
+{
+"id": "newtape",
+"w": 1905
+},
+{
+"id": "nextbee",
+"w": 1966
+},
+{
+"id": "spell",
+"w": 2040
+},
+{
+"id": "pip2",
+"w": 2091
+},
+{
+"id": "question",
+"w": 2095
+},
+{
+"id": "end",
+"w": "end"
+}
+]
+}

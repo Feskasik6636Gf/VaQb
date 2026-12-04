@@ -1,0 +1,38 @@
+{
+ "name": "Coach",
+ "seed": 37,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "buzz",
+  "color": "#3A2A22",
+  "strokes": 0.5
+ },
+ "outfit": {
+  "top": {
+   "type": "polo",
+   "color": "#2C6BD6"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#23283D"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F4F4F4"
+  }
+ },
+ "accessories": [
+  {
+   "type": "cap",
+   "color": "#C8323C"
+  }
+ ],
+ "pose": "stand",
+ "expression": "neutral"
+}

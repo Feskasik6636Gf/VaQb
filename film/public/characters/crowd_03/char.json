@@ -1,0 +1,194 @@
+{
+ "id": "crowd_03",
+ "name": "Crowd 3",
+ "spec": "crowd_03.json",
+ "height": 2.108214859357476,
+ "top": 2.108214855194092,
+ "floor": -4.163384303979001e-09,
+ "H": 0.42,
+ "head_center": [
+  0.0,
+  0.0,
+  1.6989
+ ],
+ "head_r": 0.21,
+ "hip_z": 0.9356760000000002,
+ "outline": "#1E1B38",
+ "outline_w": 0.012852,
+ "light_dir": [
+  -0.55,
+  -0.72,
+  0.42
+ ],
+ "gloss_dir": [
+  -0.7,
+  -0.25,
+  0.65
+ ],
+ "look": {
+  "shade_thr": 0.04,
+  "shade_thr_skin": 0.04,
+  "shade_soft": 0.012,
+  "shadow_val": 0.84,
+  "shadow_sat": 1.06,
+  "shadow_tint_k": 0.35,
+  "gloss": 0.78,
+  "gloss_band": [
+   0.17,
+   0.31
+  ],
+  "gloss_soft": 0.03,
+  "gloss_white": 1.0
+ },
+ "materials": {
+  "crowd_03_0": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "face",
+   "pattern": {
+    "type": "image"
+   }
+  },
+  "CF_Outline": {
+   "role": "ink"
+  },
+  "crowd_03_1": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "skin",
+   "pattern": null
+  },
+  "crowd_03_2": {
+   "color": [
+    0.8713671191987972,
+    0.1946178304415758,
+    0.027320891639074894
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "crowd_03_3": {
+   "color": [
+    0.846873231509858,
+    0.846873231509858,
+    0.846873231509858
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "CF_Ink": {
+   "role": "ink_line",
+   "color": [
+    0.011612245179743885,
+    0.009134058702220787,
+    0.03954623527673284
+   ]
+  },
+  "crowd_03_4": {
+   "color": [
+    0.028426039504420793,
+    0.1589608350608804,
+    0.6724431569576875
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "crowd_03_5": {
+   "color": [
+    0.32314320911295075,
+    0.10224173308810132,
+    0.02315336617811041
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "crowd_03_6": {
+   "color": [
+    0.10224173308810132,
+    0.11697066775851084,
+    0.162029375639111
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "crowd_03_7": {
+   "color": [
+    0.7454042095403874,
+    0.042311410620809675,
+    0.042311410620809675
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "crowd_03_8": {
+   "color": [
+    0.7605245046752924,
+    0.4793201831008268,
+    0.10224173308810132
+   ],
+   "tint": null,
+   "role": "hair",
+   "pattern": {
+    "type": "strands",
+    "dark": [
+     0.2627412881685814,
+     0.16041719235983593,
+     0.028839180687194804
+    ],
+    "density": 3.2,
+    "seed": 37.74,
+    "strokes": 0.5
+   }
+  },
+  "crowd_03_9": {
+   "color": [
+    0.6866853124353135,
+    0.04091519690685319,
+    0.027320891639074894
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  }
+ },
+ "faces": [
+  "neutral",
+  "happy",
+  "laugh",
+  "surprised",
+  "sad",
+  "angry",
+  "shy",
+  "smug",
+  "worried",
+  "awe",
+  "joy",
+  "determined",
+  "sleepy",
+  "crying",
+  "thinking"
+ ],
+ "face_material": "crowd_03_0"
+}

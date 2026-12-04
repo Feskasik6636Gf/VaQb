@@ -1,0 +1,42 @@
+{
+ "name": "Crowd 4",
+ "seed": 103,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "curly",
+  "color": "#3A2A22",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "tshirt",
+   "color": "#F2B632",
+   "pattern": {
+    "type": "stripes",
+    "color2": "#E03A3A",
+    "freq": 8
+   }
+  },
+  "outer": {
+   "type": "vest",
+   "color": "#3FA34D"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#3E3A46"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#2F2C38"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

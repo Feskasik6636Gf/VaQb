@@ -1,0 +1,54 @@
+{
+ "name": "market_sunset",
+ "tone": {
+  "exposure": -0.852,
+  "contrast": 1.15,
+  "sat": 1.25
+ },
+ "bounds": [
+  -12.0,
+  0,
+  -12.0,
+  12.0,
+  14.0,
+  6.0
+ ],
+ "sun": {
+  "dir": [
+   0.9131,
+   -0.1219,
+   -0.3871
+  ],
+  "color": "#FF7A3A",
+  "strength": 6.5,
+  "angle": 1.2
+ },
+ "sky": {
+  "color": "#6E5FA8",
+  "strength": 0.55
+ },
+ "windows": [],
+ "lamps": [],
+ "outside": "none",
+ "backdrop": {
+  "kind": "evening",
+  "z": -13.0
+ },
+ "low_density": {
+  "ground": 0.45,
+  "house": 0.6
+ },
+ "areas": [],
+ "emit_scale": {
+  "lamp": 0.15
+ },
+ "mood": "sunset",
+ "grade": {
+  "gain": 0.55,
+  "gamma": 1.0,
+  "sat": 1.08,
+  "con": 1.0,
+  "temp": -0.03
+ },
+ "lightmap": "lightmap.webp"
+}

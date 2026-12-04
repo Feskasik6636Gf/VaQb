@@ -1,0 +1,41 @@
+{
+ "name": "Crowd 10",
+ "seed": 109,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "curly",
+  "color": "#8A4A2A",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "polo",
+   "color": "#8E5BD0"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#5A6070"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#E03A3A"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "shape": "round",
+   "color": "#1F1C24",
+   "width": 0.24,
+   "height": 0.18
+  }
+ ],
+ "pose": "stand",
+ "expression": "neutral"
+}

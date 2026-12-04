@@ -1,0 +1,42 @@
+{
+ "name": "Seller",
+ "seed": 38,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "buzz",
+  "color": "#5A3A26",
+  "strokes": 0.5
+ },
+ "outfit": {
+  "top": {
+   "type": "tshirt",
+   "color": "#D9534F"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#3C4B63"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#2E2A28"
+  },
+  "outer": {
+   "type": "vest",
+   "color": "#F2F0EA"
+  }
+ },
+ "accessories": [
+  {
+   "type": "cap",
+   "color": "#F2F2F2"
+  }
+ ],
+ "pose": "stand",
+ "expression": "neutral"
+}

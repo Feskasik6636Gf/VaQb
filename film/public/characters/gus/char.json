@@ -1,0 +1,203 @@
+{
+ "id": "gus",
+ "name": "Gus",
+ "spec": "gus.json",
+ "height": 2.108214859357476,
+ "top": 2.108214855194092,
+ "floor": -4.163384303979001e-09,
+ "H": 0.42,
+ "head_center": [
+  0.0,
+  0.0,
+  1.6989
+ ],
+ "head_r": 0.21,
+ "hip_z": 0.9356760000000002,
+ "outline": "#1E1B38",
+ "outline_w": 0.012852,
+ "light_dir": [
+  -0.55,
+  -0.72,
+  0.42
+ ],
+ "gloss_dir": [
+  -0.7,
+  -0.25,
+  0.65
+ ],
+ "look": {
+  "shade_thr": 0.04,
+  "shade_thr_skin": 0.04,
+  "shade_soft": 0.012,
+  "shadow_val": 0.84,
+  "shadow_sat": 1.06,
+  "shadow_tint_k": 0.35,
+  "gloss": 0.78,
+  "gloss_band": [
+   0.17,
+   0.31
+  ],
+  "gloss_soft": 0.03,
+  "gloss_white": 1.0
+ },
+ "materials": {
+  "gus_0": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "face",
+   "pattern": {
+    "type": "image"
+   }
+  },
+  "CF_Outline": {
+   "role": "ink"
+  },
+  "gus_1": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "skin",
+   "pattern": null
+  },
+  "gus_2": {
+   "color": [
+    0.09305896284668745,
+    0.13286832155381798,
+    0.21223075741405523
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "gus_3": {
+   "color": [
+    0.8549926081242338,
+    0.8069522576692516,
+    0.7304607400903537
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "CF_Ink": {
+   "role": "ink_line",
+   "color": [
+    0.011612245179743885,
+    0.009134058702220787,
+    0.03954623527673284
+   ]
+  },
+  "gus_4": {
+   "color": [
+    0.11632370355835932,
+    0.16608540194227248,
+    0.265288446767569
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "gus_5": {
+   "color": [
+    0.02518685962736163,
+    0.027320891639074894,
+    0.042311410620809675
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "gus_6": {
+   "color": [
+    0.846873231509858,
+    0.846873231509858,
+    0.846873231509858
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "gus_7": {
+   "color": [
+    0.14702726649759498,
+    0.05780543019106723,
+    0.021219010376003555
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "gus_8": {
+   "color": [
+    0.5457244613701866,
+    0.5394794890121072,
+    0.5775804404296506
+   ],
+   "tint": null,
+   "role": "hair",
+   "pattern": {
+    "type": "strands",
+    "dark": [
+     0.18981125345045077,
+     0.18751149491727692,
+     0.20155625379439707
+    ],
+    "density": 3.2,
+    "seed": 4.81
+   }
+  },
+  "gus_9": {
+   "color": [
+    0.6866853124353135,
+    0.04091519690685319,
+    0.027320891639074894
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "gus_10": {
+   "color": [
+    0.02315336617811041,
+    0.017641954488384078,
+    0.03954623527673284
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  }
+ },
+ "faces": [
+  "neutral",
+  "happy",
+  "laugh",
+  "surprised",
+  "sad",
+  "angry",
+  "shy",
+  "smug",
+  "worried",
+  "awe",
+  "joy",
+  "determined",
+  "sleepy",
+  "crying",
+  "thinking"
+ ],
+ "face_material": "gus_0"
+}

@@ -1,0 +1,39 @@
+{
+ "name": "Crowd 3",
+ "seed": 102,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "buzz",
+  "color": "#E2B85A",
+  "strokes": 0.5
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "#F07A2E",
+   "tie": true,
+   "tie_color": "#2F6FD6"
+  },
+  "outer": {
+   "type": "vest",
+   "color": "#9A5A2A"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#5A6070"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#E03A3A"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

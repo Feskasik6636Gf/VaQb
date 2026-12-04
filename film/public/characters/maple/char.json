@@ -1,0 +1,193 @@
+{
+ "id": "maple",
+ "name": "Maple",
+ "spec": "maple.json",
+ "height": 2.2085852664619683,
+ "top": 2.208585262298584,
+ "floor": -4.163384303979001e-09,
+ "H": 0.42,
+ "head_center": [
+  0.0,
+  0.0,
+  1.6989
+ ],
+ "head_r": 0.21,
+ "hip_z": 0.9356760000000002,
+ "outline": "#1E1B38",
+ "outline_w": 0.012852,
+ "light_dir": [
+  -0.55,
+  -0.72,
+  0.42
+ ],
+ "gloss_dir": [
+  -0.7,
+  -0.25,
+  0.65
+ ],
+ "look": {
+  "shade_thr": 0.04,
+  "shade_thr_skin": 0.04,
+  "shade_soft": 0.012,
+  "shadow_val": 0.84,
+  "shadow_sat": 1.06,
+  "shadow_tint_k": 0.35,
+  "gloss": 0.78,
+  "gloss_band": [
+   0.17,
+   0.31
+  ],
+  "gloss_soft": 0.03,
+  "gloss_white": 1.0
+ },
+ "materials": {
+  "maple_0": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "face",
+   "pattern": {
+    "type": "image"
+   }
+  },
+  "CF_Outline": {
+   "role": "ink"
+  },
+  "maple_1": {
+   "color": [
+    0.8549926081242338,
+    0.8227857543962835,
+    0.768151147247507
+   ],
+   "tint": [
+    0.8,
+    0.8,
+    0.92
+   ],
+   "role": "skin",
+   "pattern": null
+  },
+  "maple_2": {
+   "color": [
+    0.846873231509858,
+    0.768151147247507,
+    0.6514056374198242
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "maple_3": {
+   "color": [
+    0.9301108583754237,
+    0.8962693533742664,
+    0.83879901174074
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "CF_Ink": {
+   "role": "ink_line",
+   "color": [
+    0.011612245179743885,
+    0.009134058702220787,
+    0.03954623527673284
+   ]
+  },
+  "maple_4": {
+   "color": [
+    1.0,
+    0.9601889340593838,
+    0.8142570467747802
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "maple_5": {
+   "color": [
+    0.03433980680868217,
+    0.043735029256973465,
+    0.1119324278369056
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "maple_6": {
+   "color": [
+    0.846873231509858,
+    0.846873231509858,
+    0.846873231509858
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "maple_7": {
+   "color": [
+    0.9046611743911496,
+    0.8796223968878317,
+    0.83879901174074
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  },
+  "maple_8": {
+   "color": [
+    0.5840784178911641,
+    0.06301001765316767,
+    0.012983032342173012
+   ],
+   "tint": null,
+   "role": "hair",
+   "pattern": {
+    "type": "strands",
+    "dark": [
+     0.20373599885795943,
+     0.017608117811233306,
+     0.0024276088144236
+    ],
+    "density": 3.2,
+    "seed": 4.4399999999999995
+   }
+  },
+  "maple_9": {
+   "color": [
+    0.6866853124353135,
+    0.04091519690685319,
+    0.027320891639074894
+   ],
+   "tint": null,
+   "role": "cloth",
+   "pattern": null
+  }
+ },
+ "faces": [
+  "neutral",
+  "happy",
+  "laugh",
+  "surprised",
+  "sad",
+  "angry",
+  "shy",
+  "smug",
+  "worried",
+  "awe",
+  "joy",
+  "determined",
+  "sleepy",
+  "crying",
+  "thinking"
+ ],
+ "face_material": "maple_0"
+}

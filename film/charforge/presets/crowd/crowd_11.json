@@ -1,0 +1,37 @@
+{
+ "name": "Crowd 11",
+ "seed": 110,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "messy",
+  "color": "#E2B85A",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "polo",
+   "color": "#3FA34D"
+  },
+  "outer": {
+   "type": "vest",
+   "color": "#2E4C8F"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#5A6070"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#4A2E1C"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

@@ -1,0 +1,41 @@
+{
+ "name": "Teacher",
+ "seed": 33,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "bun",
+  "color": "#5A3522",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "#4E9C8F"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#38405C"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#30282A"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "shape": "round",
+   "color": "#1F1C24",
+   "width": 0.24,
+   "height": 0.18
+  }
+ ],
+ "pose": "stand",
+ "expression": "neutral"
+}

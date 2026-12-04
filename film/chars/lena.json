@@ -1,0 +1,5 @@
+{"name": "Lena", "face": {"blush": true, "lashes": true},
+ "hair": {"style": "long_wavy", "color": "#C4652E", "strokes": 0.6},
+ "outfit": {"top": {"type": "sweater", "color": "#58C2A0"}, "bottom": {"type": "skirt", "color": "#26386E"},
+            "shoes": {"type": "boot", "color": "#4A2E1C"}},
+ "accessories": [{"type": "hair_clip", "color": "#E8B53A"}]}

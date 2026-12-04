@@ -1,0 +1,34 @@
+{
+ "name": "Hero",
+ "seed": 31,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "feather",
+  "color": "#9A4E22",
+  "strokes": 0.8,
+  "sweep": "left"
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "#3B6FD8"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#26262E"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F4F1EC"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}
