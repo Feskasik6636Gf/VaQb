@@ -1,0 +1,84 @@
+{
+ "name": "bedroom_sunset",
+ "tone": {
+  "exposure": -0.15,
+  "contrast": 1.1,
+  "sat": 1.12
+ },
+ "bounds": [
+  -4.5,
+  0,
+  -6.0,
+  4.5,
+  3.4,
+  2.6
+ ],
+ "sun": {
+  "dir": [
+   -0.3658,
+   -0.309,
+   0.8779
+  ],
+  "color": "#FF7A3A",
+  "strength": 9.0,
+  "angle": 1.2
+ },
+ "sky": {
+  "color": "#6E5FA8",
+  "strength": 0.45
+ },
+ "windows": [
+  {
+   "c": [
+    1.6,
+    1.9,
+    -6.0
+   ],
+   "n": [
+    0,
+    0,
+    1
+   ],
+   "w": 1.8,
+   "h": 1.5
+  }
+ ],
+ "lamps": [],
+ "outside": "evening",
+ "points": [
+  {
+   "p": [
+    -0.42,
+    0.98,
+    -5.35
+   ],
+   "w": 10.8,
+   "color": "#FFB46A",
+   "r": 0.1
+  }
+ ],
+ "areas": [
+  {
+   "p": [
+    0,
+    3.25,
+    -2.5
+   ],
+   "target": [
+    0,
+    0,
+    -2.5
+   ],
+   "size": [
+    0.6,
+    0.6
+   ],
+   "w": 13.2,
+   "color": "#FFF1DC"
+  }
+ ],
+ "emit_scale": {
+  "lamp": 0.15
+ },
+ "mood": "sunset"
+}
