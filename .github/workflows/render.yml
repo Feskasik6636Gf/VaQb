@@ -58,6 +58,8 @@ jobs:
           ARGS=$(echo '${{ matrix.job.args }}' | sed "s#OUT#out/${{ matrix.job.name }}#g")
           echo "blender -b --factory-startup -P ${{ matrix.job.script }} -- $ARGS"
           ~/blender/blender -b --factory-startup -P ${{ matrix.job.script }} -- $ARGS 2>&1 | grep -vE "^Fra:|^Saved|^ Time" | tee "out/${{ matrix.job.name }}/log.txt"
+      - name: Drop heavy intermediates (float EXR atlases)
+        run: find "out/${{ matrix.job.name }}" -name "*.exr" -delete
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.job.name }}

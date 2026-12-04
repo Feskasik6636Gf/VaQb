@@ -1,30 +1,35 @@
 {
- "id": "flat_style_test_3",
+ "id": "worlds_v4_1",
  "jobs": [
   {
-   "name": "toby",
-   "script": "cli/make_character.py",
-   "args": "presets/flat/toby.json --out OUT --look flat --quality final"
+   "name": "office",
+   "script": "cli/build_world.py",
+   "args": "office OUT --size 4096 --spp 48"
   },
   {
-   "name": "sunny",
-   "script": "cli/make_character.py",
-   "args": "presets/flat/sunny.json --out OUT --look flat --quality final"
+   "name": "office_interview",
+   "script": "cli/build_world.py",
+   "args": "office_interview OUT --size 4096 --spp 48"
   },
   {
-   "name": "hale",
-   "script": "cli/make_character.py",
-   "args": "presets/flat/hale.json --out OUT --look flat --quality final"
+   "name": "dining",
+   "script": "cli/build_world.py",
+   "args": "dining OUT --size 4096 --spp 48"
   },
   {
-   "name": "finn",
-   "script": "cli/make_character.py",
-   "args": "presets/flat/finn.json --out OUT --look flat --quality final"
+   "name": "hall",
+   "script": "cli/build_world.py",
+   "args": "hall OUT --size 4096 --spp 48"
   },
   {
-   "name": "lineup",
-   "script": "cli/lineup.py",
-   "args": "OUT/lineup.png presets/flat/toby.json presets/flat/sunny.json presets/flat/hale.json presets/flat/finn.json --look flat --quality final"
+   "name": "corridor",
+   "script": "cli/build_world.py",
+   "args": "corridor OUT --size 4096 --spp 48"
+  },
+  {
+   "name": "market",
+   "script": "cli/build_world.py",
+   "args": "market OUT --size 4096 --spp 48"
   }
  ]
 }
