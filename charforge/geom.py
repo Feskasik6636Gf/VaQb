@@ -141,11 +141,16 @@ def cap_fan(ring_idx, center_idx, flip=False):
 def _arc_us(nu, e_h, a, b):
     """Angles giving (almost) equal arc length around a superellipse: boxy shapes otherwise get
     huge faces on their flat sides (cuts / openings on those faces become ragged)."""
-    uu = np.linspace(-math.pi, math.pi, 4096, endpoint=False)
-    x, y = a * spow(np.cos(uu), e_h), b * spow(np.sin(uu), e_h)
-    d = np.hypot(np.diff(np.r_[x, x[0]]), np.diff(np.r_[y, y[0]]))
-    s = np.r_[0.0, np.cumsum(d)[:-1]]
-    return np.interp(np.linspace(0, s[-1] + d[-1], nu, endpoint=False), s, uu)
+    # arc length on one quadrant only, then mirrored: the sampling stays exactly symmetric
+    q = np.linspace(0.0, math.pi / 2, 4097)
+    x, y = a * np.cos(q) ** e_h, b * np.sin(q) ** e_h
+    sq = np.r_[0.0, np.cumsum(np.hypot(np.diff(x), np.diff(y)))]
+    Q = sq[-1]
+    t = np.arange(nu) * (4 * Q / nu)
+    quad = np.minimum((t // Q).astype(int), 3)
+    r = t - quad * Q
+    g = np.where(quad % 2 == 0, np.interp(r, sq, q), math.pi / 2 - np.interp(Q - r, sq, q))
+    return -math.pi + quad * (math.pi / 2) + g
 
 
 def superellipsoid(a, b, c, e_v=0.4, e_h=0.5, nu=48, nv=28, taper=None, center=(0, 0, 0),
