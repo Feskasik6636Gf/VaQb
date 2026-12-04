@@ -85,13 +85,12 @@ def ss(t):
     t=max(0,min(1,t));return t*t*(3-2*t)
 # ===== тело одним мешем + складки =====
 def body():
-    sk=[('pelvis',(0,0,HIP_Z+.06),(.225,.15)),('chest',(0,0,SHOULDER_Z-.10),(.235,.15)),('neck',(0,0,NECK_Z+.07),(.062,.058)),
-     ('clL',(-.16,0,SHOULDER_Z),(.095,.10)),('shL',(-.275,0,SHOULDER_Z-.045),(.098,.098)),('uaL',(-.298,.004,SHOULDER_Z-.19),(.088,.088)),('elL',(-.305,.008,SHOULDER_Z-.33),(.078,.078)),('faL',(-.306,-.006,SHOULDER_Z-.45),(.073,.073)),('haL',(-.305,-.02,HIP_Z+.04),(.066,.066)),
-     ('clR',(.16,0,SHOULDER_Z),(.095,.10)),('shR',(.275,0,SHOULDER_Z-.045),(.098,.098)),('uaR',(.298,.004,SHOULDER_Z-.19),(.088,.088)),('elR',(.305,.008,SHOULDER_Z-.33),(.078,.078)),('faR',(.306,-.006,SHOULDER_Z-.45),(.073,.073)),('haR',(.305,-.02,HIP_Z+.04),(.066,.066)),
-     ('hipL',(-.105,0,HIP_Z+.02),(.105,.10)),('knL',(-.105,0,.40),(.092,.092)),('anL',(-.105,0,.05),(.098,.098)),
-     ('hipR',(.105,0,HIP_Z+.02),(.105,.10)),('knR',(.105,0,.40),(.092,.092)),('anR',(.105,0,.05),(.098,.098))]
+    sk=[('pelvis',(0,0,HIP_Z+.06),(.17,.13)),('chest',(0,0,SHOULDER_Z-.14),(.175,.13)),('top',(0,0,NECK_Z-.03),(.178,.125)),('neck',(0,0,NECK_Z+.07),(.056,.052))]
+    for s_,n_ in((-1,'L'),(1,'R')):
+        sk+=[('sh'+n_,(s_*.262,0,SHOULDER_Z-.015),(.078,.078)),('ua'+n_,(s_*.256,.004,SHOULDER_Z-.19),(.075,.075)),('el'+n_,(s_*.252,.006,SHOULDER_Z-.33),(.072,.072)),('fa'+n_,(s_*.250,-.01,SHOULDER_Z-.45),(.068,.068)),('ha'+n_,(s_*.248,-.03,HIP_Z+.04),(.064,.064)),
+         ('hip'+n_,(s_*.085,0,HIP_Z+.02),(.088,.088)),('kn'+n_,(s_*.085,0,.40),(.072,.072)),('an'+n_,(s_*.085,0,.05),(.070,.070))]
     ix={n:i for i,(n,_,_) in enumerate(sk)}
-    ed=[('pelvis','chest'),('chest','neck'),('chest','clL'),('clL','shL'),('shL','uaL'),('uaL','elL'),('elL','faL'),('faL','haL'),('chest','clR'),('clR','shR'),('shR','uaR'),('uaR','elR'),('elR','faR'),('faR','haR'),('pelvis','hipL'),('hipL','knL'),('knL','anL'),('pelvis','hipR'),('hipR','knR'),('knR','anR')]
+    ed=[('pelvis','chest'),('chest','top'),('top','neck')]+[e_ for n_ in 'LR' for e_ in(('top','sh'+n_),('sh'+n_,'ua'+n_),('ua'+n_,'el'+n_),('el'+n_,'fa'+n_),('fa'+n_,'ha'+n_),('pelvis','hip'+n_),('hip'+n_,'kn'+n_),('kn'+n_,'an'+n_))]
     me=bpy.data.meshes.new('sk');me.from_pydata([p for _,p,_ in sk],[(ix[a],ix[b]) for a,b in ed],[])
     o=bpy.data.objects.new('sk',me);sc.collection.objects.link(o);bpy.context.view_layer.objects.active=o;o.select_set(True)
     bpy.ops.object.modifier_add(type='SKIN')
@@ -104,27 +103,27 @@ def body():
     zE=SHOULDER_Z-.33
     for v in ne.vertices:
         n=v.normal;x,y,z=v.co;d=0
-        if HIP_Z-.01<z<HIP_Z+.15 and abs(x)<.30:d+=.013*ss(1-abs(z-(HIP_Z+.04))/.11)*(1 if z>HIP_Z else .0)          # нависание
-        if abs(x)>.22 and abs(z-zE)<.09:d+=.006*math.sin((z-zE)*60)*ss(1-abs(z-zE)/.09)                               # складки локтя
-        if abs(x)>.22 and HIP_Z<z<SHOULDER_Z-.45:d+=.0035*math.sin(z*38+x*9)                                         # мягкая волна рукава
-        if abs(x)<.17 and z<.45 and z>.34:d+=.0035*math.sin(z*70)*(1 if y<0 else .4)                                 # колено
+        if HIP_Z-.01<z<HIP_Z+.15 and abs(x)<.2:d+=.013*ss(1-abs(z-(HIP_Z+.04))/.11)*(1 if z>HIP_Z else .0)          # нависание
+        if abs(x)>.19 and abs(z-zE)<.09:d+=.006*math.sin((z-zE)*60)*ss(1-abs(z-zE)/.09)                               # складки локтя
+        if abs(x)>.19 and HIP_Z<z<SHOULDER_Z-.45:d+=.0035*math.sin(z*38+x*9)                                         # мягкая волна рукава
+        if abs(x)<.16 and z<.45 and z>.34:d+=.0035*math.sin(z*70)*(1 if y<0 else .4)                                 # колено
         if d:v.co=v.co+n*d
     bmc=bmesh.new();bmc.from_mesh(ne)
-    bmesh.ops.delete(bmc,geom=[v for v in bmc.verts if (abs(v.co.x)>.25 and v.co.z<HIP_Z+.035) or v.co.z<.07],context='VERTS')
+    bmesh.ops.delete(bmc,geom=[v for v in bmc.verts if (abs(v.co.x)>.183 and v.co.z<HIP_Z+.035) or v.co.z<.07],context='VERTS')
     for v in bmc.verts:
         x,y,z=v.co
-        if abs(x)>.255 and z<HIP_Z+.105:                       # рукав: ребристая манжета, плотно облегает запястье
-            sg=1 if x>0 else -1;cx=sg*.305;cy=-.02;dx=x-cx;dy=y-cy
+        if abs(x)>.183 and z<HIP_Z+.105:                       # рукав: ребристая манжета, плотно облегает запястье
+            sg=1 if x>0 else -1;cx=sg*.248;cy=-.03;dx=x-cx;dy=y-cy
             f=1-.17*ss((HIP_Z+.105-z)/.07);f*=1+.025*math.cos(22*math.atan2(dy,dx))*ss((HIP_Z+.10-z)/.02)+.03*math.exp(-((z-(HIP_Z+.108))/.011)**2)
             v.co=Vector((cx+dx*f,cy+dy*f,z))
-        elif abs(x)<.25 and .07<z<.17:                         # штанина: чуть собирается к щиколотке, без колец
-            sg=1 if x>0 else -1;cx=sg*.105;f=1-.085*ss((.17-z)/.09)
+        elif abs(x)<.183 and .07<z<.17:                         # штанина: чуть собирается к щиколотке, без колец
+            sg=1 if x>0 else -1;cx=sg*.085;f=1-.07*ss((.17-z)/.09)
             v.co=Vector((cx+(x-cx)*f,y*f,z))
-        elif abs(x)<.25 and HIP_Z-.012<=z<HIP_Z+.055:          # подол худи: ребристая кромка из ткани
+        elif abs(x)<.183 and HIP_Z-.012<=z<HIP_Z+.055:          # подол худи: ребристая кромка из ткани
             n=(v.co-Vector((0,0,z))).normalized() if (x or y) else Vector((0,-1,0))
             v.co=v.co+n*.007*ss(min((z-(HIP_Z-.012))/.012,(HIP_Z+.055-z)/.02))
     for v in bmc.verts:                                          # ровная линия подола: вершины у границы штаны/худи ложатся на одну высоту
-        if abs(v.co.x)<.25 and abs(v.co.z-(HIP_Z-.012))<.007:v.co.z=HIP_Z-.012
+        if abs(v.co.x)<.183 and abs(v.co.z-(HIP_Z-.012))<.007:v.co.z=HIP_Z-.012
     bmesh.ops.recalc_face_normals(bmc,faces=bmc.faces)
     bmc.to_mesh(ne);bmc.free()
     at=ne.attributes.new('zh','FLOAT','POINT')
@@ -147,7 +146,7 @@ def head():
         if z<0:                                              # нижняя часть: квадратнее (суперэллипс), а не конус
             rs=math.sqrt(max(1e-6,1-z*z));rt=(1-abs(z)**2.5)**(1/2.5);k=1+(rt/rs-1)*.85;x*=k;y*=k
         ch=math.exp(-((z+.30)/.26)**2)                      # щёки
-        x*=1-.05*jaw+.04*ch+.02*ss(max(0,z))
+        x*=1-.11*jaw+.04*ch+.07*ss(max(0,z))
         y*=1-.05*jaw+.03*ch
         if y>0 and z>0:y*=1+.04*z                           # затылок
         y-=.02*jaw*(1-min(1,abs(x)*1.3))                    # подбородок чуть вперёд
@@ -386,7 +385,7 @@ def shoe(s):
         else:zz=.026+z*.026
         w*=1.03 if z<0 else 1
         v.co=Vector((x*w,y*.162-.055,zz))
-    o=obj(me,'shoe',[SHOE,SOLE,WHITE]);o.location=(s*.105,0,0);return o
+    o=obj(me,'shoe',[SHOE,SOLE,WHITE]);o.location=(s*.085,0,0);o.rotation_euler.z=s*.28;return o
 def clothes(bd):
     parts=[]
     def ring(name,z,rx,ry,th,mat,tilt=0,cx=0,cy=0):
@@ -414,13 +413,13 @@ def clothes(bd):
         for sx in(-1,1):parts.append(tube([Vector((sx*.12,.10,SHOULDER_Z+.03)),Vector((sx*.13,-.10,SHOULDER_Z-.05)),Vector((sx*.15,-.13,LEG+TORSO*.45)),Vector((sx*.15,.0,LEG+TORSO*.3))],.016,TEAL,noink=False))
     # штанины: манжеты у щиколоток; кроссовки
     for s,n in((-1,'L'),(1,'R')):
-        x=s*.105
+        x=s*.085
         parts.append(shoe(s))
         for k in range(3):parts.append(capsule('lace',Vector((x,-.108-.03*k,.104-.007*k)),.0055,.054,WHITE,rot=(0,math.radians(90),0)))
     return parts
 bd=body();hd=head();fc=face(hd,EXPR);hr=hair(hd);cl=clothes(bd)
 hands=[]
-for s in(-1,1):hands+=hand(s,Vector((s*.308,-.02,HIP_Z+.02)))
+for s in(-1,1):hands+=hand(s,Vector((s*.248,-.03,HIP_Z+.02)))
 # ===== арматура =====
 bpy.ops.object.armature_add(enter_editmode=True,location=(0,0,0));arm=bpy.context.object;arm.name='rig';A=arm.data;A.edit_bones.remove(A.edit_bones[0])
 def bone(n,h,t,par=None):
@@ -428,8 +427,8 @@ def bone(n,h,t,par=None):
     if par:b.parent=A.edit_bones[par]
 bone('hips',(0,0,HIP_Z),(0,0,HIP_Z+.2));bone('spine',(0,0,HIP_Z+.2),(0,0,NECK_Z),'hips');bone('neck',(0,0,NECK_Z),(0,0,NECK_Z+.08),'spine');bone('head',(0,0,NECK_Z+.08),(0,0,HC.z+HR[2]),'neck')
 for s,n in((-1,'L'),(1,'R')):
-    bone('uarm'+n,(s*.285,0,SHOULDER_Z-.04),(s*.305,0,SHOULDER_Z-.33),'spine');bone('larm'+n,(s*.305,0,SHOULDER_Z-.33),(s*.305,-.02,HIP_Z+.03),'uarm'+n)
-    bone('thigh'+n,(s*.105,0,HIP_Z+.02),(s*.105,0,.40),'hips');bone('shin'+n,(s*.105,0,.40),(s*.105,0,.08),'thigh'+n)
+    bone('uarm'+n,(s*.262,0,SHOULDER_Z-.03),(s*.252,0,SHOULDER_Z-.33),'spine');bone('larm'+n,(s*.252,0,SHOULDER_Z-.33),(s*.248,-.03,HIP_Z+.03),'uarm'+n)
+    bone('thigh'+n,(s*.085,0,HIP_Z+.02),(s*.085,0,.40),'hips');bone('shin'+n,(s*.085,0,.40),(s*.085,0,.08),'thigh'+n)
 bpy.ops.object.mode_set(mode='OBJECT')
 def sel(objs,active):
     bpy.ops.object.select_all(action='DESELECT')
@@ -472,5 +471,5 @@ sc.render.resolution_x=RES;sc.render.resolution_y=RES;sc.view_settings.view_tran
 if OUTLINE:
     sc.render.use_freestyle=True;sc.render.line_thickness=1.3
     vl=sc.view_layers[0];vl.use_freestyle=True;ls=vl.freestyle_settings.linesets.new('ink');ls.select_silhouette=True;ls.select_border=True;ls.select_crease=False
-    ls.select_by_collection=True;ls.collection=coll;ls.collection_negation='EXCLUSIVE';ls.linestyle.color=srgb(0x1b2347);ls.linestyle.thickness=2.2
+    ls.select_by_collection=True;ls.collection=coll;ls.collection_negation='EXCLUSIVE';ls.linestyle.color=srgb(0x1b2347);ls.linestyle.thickness=3.0
 bpy.ops.render.render(write_still=True);print('done',OUT)
