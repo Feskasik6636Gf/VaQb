@@ -97,7 +97,9 @@ class MaterialBank:
                                 axis=pat.get("axis", "X"))
             elif t == "image":
                 fn = sh.image_over_fn(col, pat["image"])
-        m = sh.toon(f"{self.prefix}_{len(self.cache)}", col, shadow_tint=tint, base_socket_fn=fn)
+        ptype = pat["type"] if pat else None
+        role = {"image": "face", "strands": "hair"}.get(ptype, "skin" if tint is not None else "cloth")
+        m = sh.toon(f"{self.prefix}_{len(self.cache)}", col, shadow_tint=tint, base_socket_fn=fn, role=role)
         self.cache[key] = m
         return m
 
@@ -306,6 +308,10 @@ def build(spec_in: dict, location=(0, 0, 0), name=None, workdir=None) -> Charact
             if k in objs and objs[k].vertex_groups.get("head") is None:
                 meta[f"{k}_pose_fix"] = collide.resolve(ch, k, ["head"], margin_h=0.008,
                                                         pose_name=str(spec.get("pose")))
+    if style.LOOK != "v1" and spec.get("contact_shading", True):
+        # v2 look: bake soft contact shading (after posing and pose fixes) into a vertex attribute
+        from . import ao
+        meta["ao_seconds"] = ao.bake_contact(ch)
     return ch
 
 

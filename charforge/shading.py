@@ -58,6 +58,8 @@ def set_globals(light_dir=None, ambient=None, rim=None):
 
 
 def toon_group():
+    if style.LOOK != "v1":
+        return toon_group_v2()
     ng = bpy.data.node_groups.get(TOON)
     if ng:
         return ng
@@ -152,6 +154,170 @@ def toon_group():
     return ng
 
 
+TOON2 = "CF_Toon_v2"
+
+
+def _hsv(N, L, col_socket, sat=1.0, val=1.0):
+    h = N.new("ShaderNodeHueSaturation")
+    h.inputs["Saturation"].default_value = sat
+    h.inputs["Value"].default_value = val
+    L.new(col_socket, h.inputs["Color"])
+    return h.outputs["Color"]
+
+
+def _mul_rgb(N, L, a, b=None, b_val=None):
+    m = N.new("ShaderNodeMix"); m.data_type = "RGBA"; m.blend_type = "MULTIPLY"
+    m.inputs["Factor"].default_value = 1.0
+    L.new(a, m.inputs[6])
+    if b is not None:
+        L.new(b, m.inputs[7])
+    else:
+        m.inputs[7].default_value = b_val
+    return m.outputs[2]
+
+
+def _mix_rgb(N, L, fac, a, b):
+    m = N.new("ShaderNodeMix"); m.data_type = "RGBA"
+    L.new(fac, m.inputs["Factor"])
+    L.new(a, m.inputs[6])
+    L.new(b, m.inputs[7])
+    return m.outputs[2]
+
+
+def _math(N, L, op, a, b=None, b_val=None, clamp=False):
+    m = N.new("ShaderNodeMath"); m.operation = op; m.use_clamp = clamp
+    if isinstance(a, (int, float)):
+        m.inputs[0].default_value = a
+    else:
+        L.new(a, m.inputs[0])
+    if b is not None:
+        L.new(b, m.inputs[1])
+    elif b_val is not None:
+        m.inputs[1].default_value = b_val
+    return m.outputs[0]
+
+
+def _smooth(N, L, val, lo, hi):
+    r = N.new("ShaderNodeMapRange"); r.interpolation_type = "SMOOTHSTEP"
+    r.inputs["From Min"].default_value = lo
+    r.inputs["From Max"].default_value = hi
+    L.new(val, r.inputs["Value"])
+    return r.outputs["Result"]
+
+
+def toon_group_v2():
+    """Same drawn cel look as v1, plus: saturated hue-kept shadows, warm terminator band,
+    baked contact shading (vertex attribute `cf_ao`), soft highlight (hair), fabric micro-grain."""
+    ng = bpy.data.node_groups.get(TOON2)
+    if ng:
+        return ng
+    lk = style.LOOKS["v2"]
+    ng = bpy.data.node_groups.new(TOON2, "ShaderNodeTree")
+    _socket(ng, "Base", "INPUT", "NodeSocketColor", (0.8, 0.8, 0.8, 1))
+    _socket(ng, "ShadowTint", "INPUT", "NodeSocketColor", (*style.SHADOW_TINT, 1))
+    _socket(ng, "Rim", "INPUT", "NodeSocketFloat", 1.0)
+    _socket(ng, "Spec", "INPUT", "NodeSocketFloat", 0.0)
+    _socket(ng, "Grain", "INPUT", "NodeSocketFloat", 0.0)
+    _socket(ng, "Term", "INPUT", "NodeSocketFloat", lk["term_cloth"])
+    _socket(ng, "AO", "INPUT", "NodeSocketFloat", 1.0)
+    _socket(ng, "Shader", "OUTPUT", "NodeSocketShader")
+    N, L = ng.nodes, ng.links
+    gi = N.new("NodeGroupInput")
+    go = N.new("NodeGroupOutput")
+    glob = N.new("ShaderNodeGroup"); glob.node_tree = globals_group()
+    geo = N.new("ShaderNodeNewGeometry")
+    ldir = N.new("ShaderNodeVectorMath"); ldir.operation = "NORMALIZE"
+    L.new(glob.outputs["LightDir"], ldir.inputs[0])
+    dot = N.new("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"
+    L.new(geo.outputs["Normal"], dot.inputs[0]); L.new(ldir.outputs[0], dot.inputs[1])
+    ndl = dot.outputs["Value"]
+
+    # fabric micro-grain on the base colour (rest-pose coordinates -> sticks to the cloth)
+    tc = N.new("ShaderNodeTexCoord")
+    nz = N.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 140.0
+    nz.inputs["Detail"].default_value = 3.0
+    nz.inputs["Roughness"].default_value = 0.6
+    L.new(tc.outputs["Generated"], nz.inputs["Vector"])
+    g0 = _math(N, L, "SUBTRACT", nz.outputs["Fac"], b_val=0.5)
+    g1 = _math(N, L, "MULTIPLY", g0, gi.outputs["Grain"])
+    m_add = N.new("ShaderNodeMath"); m_add.operation = "MULTIPLY_ADD"
+    L.new(g1, m_add.inputs[0]); m_add.inputs[1].default_value = 2.0; m_add.inputs[2].default_value = 1.0
+    gcol = N.new("ShaderNodeCombineColor")
+    for i in range(3):
+        L.new(m_add.outputs[0], gcol.inputs[i])
+    base = _mul_rgb(N, L, gi.outputs["Base"], gcol.outputs[0])
+
+    # lit side: soft gradient + slight vibrance
+    grad = N.new("ShaderNodeMapRange")
+    grad.inputs["To Min"].default_value = 1.0 - style.LIGHT_GRADIENT
+    L.new(ndl, grad.inputs["Value"])
+    gg = N.new("ShaderNodeCombineColor")
+    for i in range(3):
+        L.new(grad.outputs["Result"], gg.inputs[i])
+    lit = _hsv(N, L, _mul_rgb(N, L, base, gg.outputs[0]), sat=lk["lit_sat"])
+    lit = _mul_rgb(N, L, lit, b_val=(*lk["key_tint"], 1))     # lit side takes the warm key colour
+    # shadow side: tint, then win back the saturation the cool multiply removes
+    shd = _hsv(N, L, _mul_rgb(N, L, base, gi.outputs["ShadowTint"]), sat=lk["shadow_sat"], val=lk["shadow_val"])
+
+    # baked contact shading: occl = (1 - ao) * alpha   (alpha = 0 when the attribute is absent)
+    at = N.new("ShaderNodeAttribute"); at.attribute_name = "cf_ao"
+    sep = N.new("ShaderNodeSeparateColor")
+    L.new(at.outputs["Color"], sep.inputs[0])
+    occl = _math(N, L, "MULTIPLY", _math(N, L, "SUBTRACT", 1.0, sep.outputs["Red"]), at.outputs["Alpha"])
+    occl = _math(N, L, "MULTIPLY", _smooth(N, L, occl, 0.18, 0.92), gi.outputs["AO"])
+
+    step = _smooth(N, L, ndl, style.SHADE_THRESHOLD - style.SHADE_SOFT, style.SHADE_THRESHOLD + style.SHADE_SOFT)
+    lightf = _math(N, L, "MULTIPLY", step, _math(N, L, "SUBTRACT", 1.0, _math(N, L, "MULTIPLY", occl,
+                                                                                b_val=lk["ao_shade"])))
+    cel = _mix_rgb(N, L, lightf, shd, lit)
+    dark = N.new("ShaderNodeCombineColor")
+    dk = _math(N, L, "SUBTRACT", 1.0, _math(N, L, "MULTIPLY", occl, b_val=lk["ao_dark"]))
+    for i in range(3):
+        L.new(dk, dark.inputs[i])
+    cel = _mul_rgb(N, L, cel, dark.outputs[0])
+
+    # terminator: narrow warm, saturated band where light turns to shadow
+    dist = _math(N, L, "ABSOLUTE", _math(N, L, "SUBTRACT", ndl, b_val=style.SHADE_THRESHOLD))
+    band = _math(N, L, "SUBTRACT", 1.0, _smooth(N, L, dist, 0.0, lk["term_width"]))
+    bandf = _math(N, L, "MULTIPLY", _math(N, L, "MULTIPLY", band, gi.outputs["Term"]), b_val=0.55)
+    warm = _hsv(N, L, _mul_rgb(N, L, base, b_val=(1.0, 0.80, 0.74, 1)), sat=1.35)
+    cel = _mix_rgb(N, L, bandf, cel, warm)
+
+    # soft highlight (hair, glossy bits): N.H with H = normalize(L + V)
+    hv = N.new("ShaderNodeVectorMath"); hv.operation = "ADD"
+    L.new(ldir.outputs[0], hv.inputs[0]); L.new(geo.outputs["Incoming"], hv.inputs[1])
+    hn = N.new("ShaderNodeVectorMath"); hn.operation = "NORMALIZE"
+    L.new(hv.outputs[0], hn.inputs[0])
+    ndh = N.new("ShaderNodeVectorMath"); ndh.operation = "DOT_PRODUCT"
+    L.new(geo.outputs["Normal"], ndh.inputs[0]); L.new(hn.outputs[0], ndh.inputs[1])
+    sp = _math(N, L, "MULTIPLY", _smooth(N, L, ndh.outputs["Value"], 0.80, 0.93), gi.outputs["Spec"])
+    sp = _math(N, L, "MULTIPLY", sp, lightf)
+    hi = _hsv(N, L, _mul_rgb(N, L, cel, b_val=(1.45, 1.42, 1.36, 1)), sat=0.9)
+    cel = _mix_rgb(N, L, sp, cel, hi)
+
+    # rim (as v1) + ambient
+    lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
+    rimf = _smooth(N, L, lw.outputs["Facing"], 0.72, 0.86)
+    rimf = _math(N, L, "MULTIPLY", _math(N, L, "MULTIPLY", _math(N, L, "MULTIPLY", rimf, lightf),
+                                         gi.outputs["Rim"]), glob.outputs["RimStrength"])
+    rimc = _mul_rgb(N, L, cel, b_val=(style.RIM_GAIN, style.RIM_GAIN, style.RIM_GAIN * 1.02, 1))
+    col = _mix_rgb(N, L, rimf, cel, rimc)
+    col = _mul_rgb(N, L, col, glob.outputs["Ambient"])
+
+    em = N.new("ShaderNodeEmission")
+    L.new(col, em.inputs["Color"])
+    dif = N.new("ShaderNodeBsdfDiffuse")
+    L.new(gi.outputs["Base"], dif.inputs["Color"])
+    lp = N.new("ShaderNodeLightPath")
+    mix = N.new("ShaderNodeMixShader")
+    L.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+    L.new(dif.outputs[0], mix.inputs[1])
+    L.new(em.outputs[0], mix.inputs[2])
+    L.new(mix.outputs[0], go.inputs["Shader"])
+    return ng
+
+
 def _new_mat(name):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -162,14 +328,21 @@ def _new_mat(name):
     return m, nt, out
 
 
-def toon(name, base, shadow_tint=None, rim=1.0, base_socket_fn=None):
-    """base: linear rgb. base_socket_fn(nt) -> output socket that replaces base colour."""
+def toon(name, base, shadow_tint=None, rim=1.0, base_socket_fn=None, role="cloth"):
+    """base: linear rgb. base_socket_fn(nt) -> output socket that replaces base colour.
+    role (v2 look only): skin | face | hair | cloth -> highlight / grain / terminator strength."""
     m, nt, out = _new_mat(name)
     g = nt.nodes.new("ShaderNodeGroup")
     g.node_tree = toon_group()
     g.inputs["Base"].default_value = (*base[:3], 1)
     g.inputs["ShadowTint"].default_value = (*(shadow_tint or style.SHADOW_TINT), 1)
     g.inputs["Rim"].default_value = rim
+    if "Spec" in g.inputs:
+        lk = style.LOOKS["v2"]
+        g.inputs["Spec"].default_value = lk["spec_hair"] if role == "hair" else 0.0
+        g.inputs["Grain"].default_value = lk["grain_cloth"] if role == "cloth" else 0.0
+        g.inputs["Term"].default_value = {"skin": lk["term_skin"], "face": lk["term_face"]}.get(role, lk["term_cloth"])
+        g.inputs["AO"].default_value = lk["ao_hair"] if role == "hair" else 1.0
     if base_socket_fn is not None:
         sock = base_socket_fn(nt)
         nt.links.new(sock, g.inputs["Base"])

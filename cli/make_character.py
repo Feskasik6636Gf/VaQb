@@ -8,6 +8,7 @@ options:
   --no-post        skip the film post-process
   --no-expr        skip the expression sheet
   --poses a,b,c    extra poses to QA (geometry only), default: rest
+  --look v1|v2     visual quality profile (default v1 = original look)
 
 Per character it writes  DIR/<name>/turnaround.png, closeup.png, expressions.png,
 qa_report.json, qa_report.md   and exits with code 1 if any character fails QA.
@@ -24,7 +25,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-from charforge import builder, post, qa, stage  # noqa: E402
+from charforge import builder, post, qa, stage, style  # noqa: E402
 from charforge.randomize import random_spec  # noqa: E402
 
 QUALITY = {
@@ -191,6 +192,8 @@ def main(argv):
             n_random = int(argv[i + 1]); i += 1
         elif a == "--seed":
             seed0 = int(argv[i + 1]); i += 1
+        elif a == "--look":
+            style.set_look(argv[i + 1]); i += 1
         else:
             d = builder.load_spec(a)
             specs += d if isinstance(d, list) else [d]

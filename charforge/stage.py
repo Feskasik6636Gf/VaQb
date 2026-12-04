@@ -58,6 +58,18 @@ def render_settings(samples=48, res=(1920, 1080), engine="CYCLES", denoise=True,
             sc.render.threads = threads
         cy.use_auto_tile = False
     sc.render.use_persistent_data = True
+    if style.LOOK != "v1" and engine == "CYCLES":
+        # v2: more samples, slightly tighter pixel filter (crisper ink lines), lower noise threshold,
+        # denoiser fed with albedo + normal so it keeps outlines and face lines sharp
+        cy = sc.cycles
+        cy.samples = int(round(samples * style.look("samples_mul", 1.0)))
+        cy.adaptive_threshold = style.look("adaptive", 0.03)
+        cy.filter_width = style.look("filter_width", 1.5)
+        try:
+            cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+            cy.denoising_prefilter = "ACCURATE"
+        except Exception:
+            pass
 
 
 def _mat_principled(name, col, rough=0.6, spec=0.3, emission=None, strength=1.0):
@@ -105,7 +117,7 @@ def studio(backdrop="#BFD3E6", floor=None, key_dir=(-0.45, -0.75, 0.6), ambient=
     """Cyclorama for turnarounds / QA / catalogue shots."""
     sc = bpy.context.scene
     bc = style.color(backdrop)
-    fc = style.color(floor) if floor else tuple(c * 0.92 for c in bc)
+    fc = style.color(floor) if floor else tuple(c * style.look("floor_k", 0.92) for c in bc)
     # cyclorama: floor + quarter-circle + wall, one smooth sheet
     W, D, Hh, r = 60.0, 30.0, 25.0, 4.0
     prof = [(0, -D)] + [(0, -D + D - r)]
@@ -143,12 +155,14 @@ def studio(backdrop="#BFD3E6", floor=None, key_dir=(-0.45, -0.75, 0.6), ambient=
 
     kd = normalize(np.array(key_dir))
     key_pos = kd * 6.0 + np.array([0, 0, 0.6])
-    area_light("Key", tuple(key_pos), (0, 0, 0.9), 520, 3.0, (1.0, 0.96, 0.9) if warm else (1, 1, 1))
+    ks = style.look("key_size", 3.0)
+    # v2: smaller key = tighter contact shadow under the feet (same power -> same exposure)
+    area_light("Key", tuple(key_pos), (0, 0, 0.9), 520, ks, (1.0, 0.96, 0.9) if warm else (1, 1, 1))
     area_light("Fill", (4.5, -3.5, 2.2), (0, 0, 0.8), 110, 4.0, (0.85, 0.9, 1.0))
     world = bpy.data.worlds.new("World")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs[0].default_value = (*bc, 1)
-    world.node_tree.nodes["Background"].inputs[1].default_value = 0.22
+    world.node_tree.nodes["Background"].inputs[1].default_value = style.look("world", 0.22)
     sc.world = world
     shading.set_globals(light_dir=tuple(kd), ambient=ambient)
 

@@ -12,6 +12,12 @@ DEFAULT = dict(bloom=0.22, bloom_threshold=0.80, bloom_radius=0.018, ca_px=1.1, 
                grain=0.012, warmth=0.035, lift=0.015, seed=7)
 
 
+# look v2: no lifted blacks (they read as "washed out"), bloom only on real highlights,
+# gentle vibrance + S-curve for depth. Used when style.LOOK == "v2" and no explicit overrides.
+V2 = dict(bloom=0.12, bloom_threshold=0.88, bloom_radius=0.014, ca_px=0.5, vignette=0.24,
+          grain=0.008, warmth=0.03, lift=0.0, vibrance=0.14, contrast=0.10, seed=7)
+
+
 def _blur(a, radius_px):
     im = Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
     return np.asarray(im.filter(ImageFilter.GaussianBlur(radius_px))).astype(np.float32) / 255
@@ -34,7 +40,8 @@ def _radial_scale(ch, s):
 
 
 def process(src, dst=None, **kw):
-    o = dict(DEFAULT, **kw)
+    from . import style
+    o = dict(V2 if style.LOOK == "v2" else DEFAULT, **kw)
     im = Image.open(src)
     alpha = None
     if im.mode == "RGBA":
@@ -61,6 +68,19 @@ def process(src, dst=None, **kw):
     warm = np.array([1.0, 0.45, -0.6], np.float32) * o["warmth"]
     a = a + warm * (lum - 0.5)
     a = o["lift"] + a * (1 - o["lift"])
+
+    # vibrance: boost low-saturation pixels more than already-vivid ones (keeps the palette, removes pallor)
+    if o.get("vibrance", 0) > 0:
+        mx, mn = a.max(-1, keepdims=True), a.min(-1, keepdims=True)
+        sat = (mx - mn) / np.maximum(mx, 1e-4)
+        lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
+        k = 1 + o["vibrance"] * (1 - sat)
+        a = lum[..., None] + (a - lum[..., None]) * k
+    # gentle S-curve around mid grey: more depth without crushing the ink lines
+    if o.get("contrast", 0) > 0:
+        c = np.clip(a, 0, 1)
+        s_ = c * c * (3 - 2 * c)
+        a = a + (s_ - c) * o["contrast"]
 
     # vignette
     if o["vignette"] > 0:

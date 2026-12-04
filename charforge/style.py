@@ -68,6 +68,33 @@ SHADOW_TINT = (0.70, 0.72, 0.88)   # multiplied with base -> cool shadow
 RIM_GAIN = 1.16
 LIGHT_GRADIENT = 0.07
 
+# Visual quality profile. "v1" = original look (default, unchanged). "v2" = improved materials, light,
+# contact shading and render settings (no geometry / palette changes). Switch with set_look().
+LOOK = "v1"
+LOOKS = {
+    "v2": dict(
+        lit_sat=1.08, shadow_sat=1.22, shadow_val=0.97,     # richer colour, no grey-ish shadows
+        term_skin=0.8, term_face=0.4, term_cloth=0.35, term_width=0.075,  # warm band at the light/shadow edge
+        ao_shade=0.5, ao_dark=0.12, ao_distance_h=0.30,     # baked contact shading (hair on face, collars...)
+        ao_hair=0.5, key_tint=(1.0, 0.975, 0.94),           # hair: half AO (no blotches); warm key light
+        spec_hair=0.55, grain_cloth=0.035,                  # soft hair highlight, fabric micro-variation
+        samples_mul=2.0, filter_width=1.25, adaptive=0.012, # cleaner edges / less noise
+        key_size=1.8, world=0.18, floor_k=0.86,             # crisper ground contact, less wash-out
+    ),
+}
+
+
+def set_look(name):
+    global LOOK
+    if name not in ("v1",) + tuple(LOOKS):
+        raise ValueError(f"unknown look {name}")
+    LOOK = name
+
+
+def look(key, default=None):
+    return LOOKS.get(LOOK, {}).get(key, default)
+
+
 EYE_COLOR = "#2A1530"
 MOUTH_DARK = "#7A1F2B"
 TONGUE = "#E8707C"

@@ -14,6 +14,11 @@ from charforge import builder, post, stage  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 q = "preview"
+if "--look" in argv:
+    from charforge import style
+    i = argv.index("--look")
+    style.set_look(argv[i + 1])
+    del argv[i:i + 2]
 if "--quality" in argv:
     i = argv.index("--quality")
     q = argv[i + 1]
