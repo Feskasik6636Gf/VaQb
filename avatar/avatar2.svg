@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<defs>
+<radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#34406e"/><stop offset="1" stop-color="#0f1226"/></radialGradient>
+<radialGradient id="skin" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#fffaf4"/><stop offset="0.7" stop-color="#f6e6d8"/><stop offset="1" stop-color="#dcc3b0"/></radialGradient>
+<linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa13d"/><stop offset="0.6" stop-color="#ff7a00"/><stop offset="1" stop-color="#d45a00"/></linearGradient>
+<linearGradient id="cuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a30"/><stop offset="1" stop-color="#e06500"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g stroke="#161a3d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<!-- hoodie -->
+<path d="M120 800 Q130 580 285 515 L515 515 Q670 580 680 800 Z" fill="url(#hood)"/>
+<path d="M300 515 Q400 600 500 515 Q400 560 300 515Z" fill="#c45500"/>
+<!-- neck -->
+<rect x="360" y="440" width="80" height="85" fill="#e9d3c0"/>
+<!-- drawstrings -->
+<path d="M365 575 L358 700" stroke="#fff4e8" stroke-width="16" fill="none"/>
+<path d="M435 575 L442 700" stroke="#fff4e8" stroke-width="16" fill="none"/>
+<!-- head -->
+<circle cx="400" cy="320" r="165" fill="url(#skin)"/>
+<!-- beanie -->
+<path d="M240 290 Q235 120 400 112 Q565 120 560 290 Z" fill="url(#hood)"/>
+<rect x="228" y="255" width="344" height="72" rx="34" fill="url(#cuff)"/>
+<g stroke-width="5" opacity="0.45" fill="none"><path d="M280 262 V320 M320 258 V322 M360 256 V324 M400 255 V325 M440 256 V324 M480 258 V322 M520 262 V320"/></g>
+<!-- hair fringe -->
+<path d="M262 328 L282 358 L312 336 L340 364 L372 338 L400 360 L432 336 L462 366 L492 338 L520 358 L540 328 Z" fill="#a8541b"/>
+</g>
+<!-- face -->
+<g fill="#161a3d" stroke="none">
+<ellipse cx="338" cy="420" rx="11" ry="15"/>
+<ellipse cx="462" cy="420" rx="11" ry="15"/>
+<circle cx="334" cy="414" r="4" fill="#fff"/><circle cx="458" cy="414" r="4" fill="#fff"/>
+</g>
+<g stroke="#161a3d" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M312 385 Q338 372 364 384"/>
+<path d="M436 380 Q462 362 488 372"/>
+<path d="M375 475 Q400 490 425 472"/>
+</g>
+<g stroke="#ff7a7a" stroke-width="5" stroke-linecap="round" opacity="0.8"><path d="M292 450 l10 -8 M306 452 l10 -8 M498 452 l10 -8 M512 450 l10 -8"/></g>
+<!-- question bubble -->
+<g transform="translate(590 150)">
+<circle r="62" fill="#161a3d" stroke="#ff7a00" stroke-width="8"/>
+<text y="30" font-family="Arial Black, Impact, sans-serif" font-size="90" font-weight="900" text-anchor="middle" fill="#ff9a30">?</text>
+</g>
+</svg>
