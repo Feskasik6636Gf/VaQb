@@ -1,0 +1,8 @@
+# source video (214 MB, competitor reference — analysis lives in docs/, frames in reference/sheets)
+reference/raw/
+reference/frames/
+__pycache__/
+*.pyc
+out/
+renders/
+*.blend1

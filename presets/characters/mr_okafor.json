@@ -1,0 +1,39 @@
+{
+ "name": "Mr Okafor",
+ "skin": "bronze",
+ "body": {
+  "build": "round",
+  "height_heads": 4.3
+ },
+ "face": {
+  "age_lines": true,
+  "facial_hair": "mustache"
+ },
+ "hair": {
+  "style": "balding",
+  "color": "grey"
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "sky",
+   "tie": true,
+   "tie_color": "maroon"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "brown"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "brown"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "color": "brown"
+  }
+ ],
+ "pose": "point"
+}

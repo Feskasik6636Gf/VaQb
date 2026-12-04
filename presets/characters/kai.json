@@ -1,0 +1,26 @@
+{
+ "name": "Kai",
+ "hair": {
+  "style": "spiky",
+  "color": "blue_dye"
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "black",
+   "accent": "red"
+  },
+  "bottom": {
+   "type": "joggers",
+   "color": "grey"
+  }
+ },
+ "accessories": [
+  {
+   "type": "headphones",
+   "color": "red",
+   "around_neck": true
+  }
+ ],
+ "pose": "sing"
+}

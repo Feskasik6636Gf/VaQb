@@ -1,0 +1,43 @@
+{
+ "name": "Juno",
+ "body": {
+  "build": "child",
+  "height_heads": 3.4
+ },
+ "face": {
+  "freckles": true,
+  "eye_size": 1.1
+ },
+ "hair": {
+  "style": "ponytail",
+  "color": "black",
+  "tie_color": "pink"
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "lilac",
+   "accent": "white"
+  },
+  "bottom": {
+   "type": "shorts",
+   "color": "teal"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "pink"
+  }
+ },
+ "accessories": [
+  {
+   "type": "beanie",
+   "color": "coral"
+  },
+  {
+   "type": "backpack",
+   "color": "yellow",
+   "color2": "orange"
+  }
+ ],
+ "pose": "wave"
+}

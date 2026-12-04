@@ -1,0 +1,21 @@
+{
+ "name": "Lena",
+ "hair": {
+  "style": "bob",
+  "color": "black"
+ },
+ "face": {
+  "lashes": true
+ },
+ "outfit": {
+  "top": {
+   "type": "tshirt",
+   "color": "coral"
+  },
+  "bottom": {
+   "type": "wide_pants",
+   "color": "denim"
+  }
+ },
+ "pose": "phone"
+}

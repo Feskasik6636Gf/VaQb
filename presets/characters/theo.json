@@ -1,0 +1,39 @@
+{
+ "name": "Theo",
+ "body": {
+  "build": "broad",
+  "height_heads": 4.1
+ },
+ "face": {
+  "nose": "hook"
+ },
+ "hair": {
+  "style": "quiff",
+  "color": "blonde"
+ },
+ "outfit": {
+  "top": {
+   "type": "tshirt",
+   "color": "white",
+   "pattern": {
+    "type": "stripes",
+    "color2": "navy",
+    "freq": 8
+   }
+  },
+  "outer": {
+   "type": "jacket",
+   "color": "maroon",
+   "color2": "cream"
+  },
+  "bottom": {
+   "type": "jeans",
+   "color": "denim"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "white"
+  }
+ },
+ "pose": "hands_hips"
+}

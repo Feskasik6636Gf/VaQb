@@ -1,0 +1,36 @@
+{
+ "name": "Ivy",
+ "body": {
+  "build": "slim",
+  "height_heads": 3.75
+ },
+ "face": {
+  "lashes": true,
+  "eye_color": "#4A2A5A"
+ },
+ "hair": {
+  "style": "long_wavy",
+  "color": "auburn"
+ },
+ "outfit": {
+  "top": {
+   "type": "sweater",
+   "color": "mustard"
+  },
+  "bottom": {
+   "type": "skirt",
+   "color": "navy"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "white"
+  }
+ },
+ "accessories": [
+  {
+   "type": "hair_clip",
+   "color": "mint"
+  }
+ ],
+ "pose": "idle"
+}

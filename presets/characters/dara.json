@@ -1,0 +1,29 @@
+{
+ "name": "Dara",
+ "hair": {
+  "style": "curly",
+  "color": "brown"
+ },
+ "skin": "deep",
+ "outfit": {
+  "top": {
+   "type": "polo",
+   "color": "yellow"
+  },
+  "bottom": {
+   "type": "shorts",
+   "color": "olive"
+  }
+ },
+ "accessories": [
+  {
+   "type": "cap",
+   "color": "navy"
+  },
+  {
+   "type": "watch",
+   "color": "black"
+  }
+ ],
+ "pose": "walk"
+}
