@@ -185,7 +185,7 @@ def build(tex_dir):
     sphere("yarn", (-3.3, 0.25, 1.4), 0.1, mat("#E26D9A", 0.9, name="yarn"), seg=14)
     sphere("yarn", (-3.5, 0.24, 1.6), 0.09, mat("#3FB6A8", 0.9, name="yarn2"), seg=14)
     return {
-        "name": "dining", "tone": {"exposure": 0.0, "contrast": 1.08, "sat": 1.12}, "bounds": [xa, 0, D0, xb, H, D1],
+        "name": "dining", "mood": "evening", "tone": {"exposure": 0.0, "contrast": 1.08, "sat": 1.12}, "bounds": [xa, 0, D0, xb, H, D1],
         "sun": {"dir": [-0.28, -0.26, 0.92], "color": "#FF9F5A", "strength": 5.0, "angle": 3.0},
         "sky": {"color": "#7C6EA8", "strength": 0.3},
         "windows": [wi], "lamps": [], "outside": "evening",

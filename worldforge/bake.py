@@ -172,7 +172,18 @@ def denoise(raw, size):
 CLIP_MAX = 0.03      # max share of near-white texels in a lightmap (see tools/world_grade.py for the in-film check)
 
 
-def tonemap(exr, out_jpg, exposure=0.0, contrast=1.0, sat=1.0, size_out=None):
+def _tm(c, contrast, sat):
+    a, b_, c2, d, e = 2.51, 0.03, 2.43, 0.59, 0.14
+    t = np.clip((c * (a * c + b_)) / (c * (c2 * c + d) + e), 0, 1)
+    lum = (t * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
+    t = np.clip(lum + (t - lum) * sat, 0, 1)
+    t = np.clip(0.5 + (t - 0.5) * contrast, 0, 1)
+    return np.where(t <= 0.0031308, 12.92 * t, 1.055 * np.power(t, 1 / 2.4) - 0.055)
+
+
+def tonemap(exr, out_jpg, exposure=0.0, contrast=1.0, sat=1.0, size_out=None, target_med=None):
+    """target_med: auto exposure — the median texel brightness (sRGB) of the time of day (moods.py "lightmap_med").
+    A bright room is darkened and a moonlit one lifted to its level, so the film starts near its target."""
     from PIL import Image
     im = bpy.data.images.load(exr, check_existing=False)
     w, h = im.size
@@ -180,15 +191,17 @@ def tonemap(exr, out_jpg, exposure=0.0, contrast=1.0, sat=1.0, size_out=None):
     im.pixels.foreach_get(px)
     base = px.reshape(h, w, 4)[::-1, :, :3]
     used = (base.sum(-1) > 1e-4)                  # only real texels (not the empty atlas gaps)
+    if target_med and used.any():
+        sub, su = base[::4, ::4], used[::4, ::4]
+        lo, hi = -4.0, 4.0
+        for _ in range(18):
+            mid = (lo + hi) / 2
+            m = float(np.median((_tm(sub[su] * 2.0 ** mid, contrast, sat) * [0.2126, 0.7152, 0.0722]).sum(-1)))
+            lo, hi = (mid, hi) if m < target_med else (lo, mid)
+        print(f"[bake] auto exposure: median {target_med:.2f} -> exposure {mid:+.2f} (room file said {exposure:+.2f})")
+        exposure = mid
     for _ in range(8):
-        c = base * (2.0 ** exposure)
-        # filmic (ACES fitted, Narkowicz) — soft highlights like the reference renders
-        a, b_, c2, d, e = 2.51, 0.03, 2.43, 0.59, 0.14
-        t = np.clip((c * (a * c + b_)) / (c * (c2 * c + d) + e), 0, 1)
-        lum = (t * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
-        t = np.clip(lum + (t - lum) * sat, 0, 1)
-        t = np.clip(0.5 + (t - 0.5) * contrast, 0, 1)
-        srgb = np.where(t <= 0.0031308, 12.92 * t, 1.055 * np.power(t, 1 / 2.4) - 0.055)
+        srgb = _tm(base * (2.0 ** exposure), contrast, sat)     # filmic (ACES fitted) — soft highlights, never pure white
         # clip guard: a washed-out lightmap (too many near-white texels) loses colour in the film — darken until it fits
         hot = float(((srgb * [0.2126, 0.7152, 0.0722]).sum(-1) > 0.92)[used].mean()) if used.any() else 0.0
         if hot <= CLIP_MAX:

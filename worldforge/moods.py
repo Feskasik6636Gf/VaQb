@@ -10,27 +10,32 @@ import math
 
 MOODS = {
     "day": {
+        "lightmap_med": 0.36,      # auto exposure of the bake (median texel, sRGB)
         "outside": "day",
-        "target": {"med": (0.38, 0.50), "sat": (0.36, 0.55), "warm": (-0.04, 0.08)},
+        "target": {"med": (0.38, 0.50), "sat": (0.34, 0.55), "warm": (-0.06, 0.12)},
     },
     "morning": {
+        "lightmap_med": 0.34,      # auto exposure of the bake (median texel, sRGB)
         "sun": {"color": "#FFC48A", "elev": 18, "k": 0.9}, "sky": {"color": "#C9C2E8", "k": 0.7},
         "areas": 0.5, "points": 0.6, "outside": "morning",
         "target": {"med": (0.36, 0.48), "sat": (0.36, 0.55), "warm": (0.0, 0.09)},
     },
     "sunset": {
+        "lightmap_med": 0.22,      # auto exposure of the bake (median texel, sRGB)
         "sun": {"color": "#FF7A3A", "elev": 18, "elev_out": 7, "k": 1.2, "min": 6.5, "side": True},
         "sky": {"color": "#6E5FA8", "k": 0.5},     # cool violet shadows against the orange sun (warm/cool contrast)
         "areas": 0.12, "points": 0.9, "point_color": "#FFB46A", "outside": "evening", "emit": {"lamp": 0.15},
         "target": {"med": (0.24, 0.38), "sat": (0.52, 0.72), "warm": (0.09, 0.22)},
     },
     "evening": {
+        "lightmap_med": 0.27,      # auto exposure of the bake (median texel, sRGB)
         "sun": {"color": "#FF9F5A", "elev": 10, "k": 0.55}, "sky": {"color": "#5A62A0", "k": 0.4},
         "areas": 0.35, "area_color": "#FFC890", "points": 1.2, "point_color": "#FFC27A", "outside": "evening",
         "target": {"med": (0.28, 0.42), "sat": (0.45, 0.62), "warm": (0.04, 0.12)},
     },
     "night": {   # moonlight through the windows + warm practicals; ceiling lights off
-        "sun": {"color": "#7F9BFF", "elev": 35, "k": 0.0, "min": 4.0, "angle": 1.5}, "sky": {"color": "#2A3A86", "k": 1.3},
+        "lightmap_med": 0.13,      # auto exposure of the bake (median texel, sRGB)
+        "sun": {"color": "#7F9BFF", "elev": 35, "k": 0.0, "min": 7.0, "angle": 1.5}, "sky": {"color": "#2A3A86", "k": 3.0},
         "areas": 0.0, "points": 0.8, "point_color": "#FFB060", "outside": "night", "night_lamp": True,
         "emit": {"lamp": 0.0},          # ceiling panels are switched off at night (material name prefix -> emission scale)
         "target": {"med": (0.16, 0.30), "sat": (0.42, 0.65), "warm": (-0.18, -0.06)},
@@ -40,7 +45,10 @@ MOODS = {
 
 def apply(info, mood):
     """Re-light a room's info dict for `mood` (in place). Returns info."""
-    if mood in (None, "", "day"):
+    if mood in (None, ""):
+        info.setdefault("mood", "day")       # a room may declare its own time of day (dining: evening, stadium: night)
+        return info
+    if mood == "day":
         info["mood"] = "day"
         return info
     M = MOODS[mood]
