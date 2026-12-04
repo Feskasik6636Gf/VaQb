@@ -32,8 +32,8 @@
    "type": "glasses",
    "shape": "round",
    "color": "#2A2438",
-   "width": 0.19,
-   "height": 0.19
+   "width": 0.25,
+   "height": 0.23
   }
  ],
  "pose": "stand",

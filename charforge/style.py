@@ -37,7 +37,7 @@ BUILDS = {
              "leg_gap": 4.0, "arm_r": 1.25, "arm_len": 0.88, "hand_s": 0.92},
     # tall cartoon figure (~5 heads): long box torso, long straight tube arms, long wide-trouser legs
     "lanky": {"height_heads": 1.30, "head_egg": 0.4, "neck_r": 0.88, "neck_vis": 2.2, "torso_w": 1.35,
-              "torso_d": 1.05, "torso_h": 1.475, "waist_taper": 0.0, "arm_r": 1.47, "arm_len": 1.35,
+              "torso_d": 1.05, "torso_h": 1.36, "waist_taper": 0.0, "arm_r": 1.47, "arm_len": 1.24,
               "hand_s": 1.12, "leg_r": 1.43, "leg_gap": 1.67, "shoe_l": 0.9},
 }
 # non-multiplier shape settings per build (torso cross-section squareness: lower = boxier)

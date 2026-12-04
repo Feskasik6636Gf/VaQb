@@ -252,7 +252,8 @@ def build(spec_in: dict, location=(0, 0, 0), name=None, workdir=None) -> Charact
         if t in ("beanie", "cap"):
             continue
         if t == "glasses":
-            add("glasses", acc.glasses(b, ident, a), [(c, None, None)], ink_range=(0.8, 1.0))
+            add("glasses", acc.glasses(b, ident, a), [(c, None, None)], ink_range=(0.8, 1.0),
+                outline=not style.look("flat"))   # flat look: the dark frame is the line itself
         elif t == "headphones":
             add("headphones", acc.headphones(b, a, hair_md, around_neck=a.get("around_neck", False)), [(c, None, None)])
         elif t == "hair_clip":
