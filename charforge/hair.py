@@ -370,6 +370,41 @@ def build_hair(b: sk.Body, spec: dict, hat=None, shell=None, back_clear=None):
                     r = 0.085 * b.H * np.sin(np.clip(tw, 0, 1) * math.pi * 0.85 + 0.25) + 0.006 * b.H
                     parts.append(sweep(path, r, ring=14, flat=0.75, cap0="round", cap1=None, tip1=True, up_hint=(0, 1, 0)))
 
+    elif style_ == "feather":
+        # big flat swept "feathers" in layers (drawn-cartoon hair): fringe swept to one side,
+        # temple pieces flaring out, wide back blades, crown layer for volume
+        nape = spec.get("nape", -54)
+        sw = 1 if spec.get("sweep", "left") == "left" else -1
+        parts.append(cap(hf, _hl(32, -10, nape, k=1.1), s_out=s_cap))
+        # feathers are thick ribbons: under a hat they grow from just below its rim (no crown layer),
+        # otherwise their outer face would pierce the hat shell
+        top = (lambda az, el: min(el, hat.line(az) - 6)) if hat is not None else (lambda az, el: el)
+        n_before = len(parts)
+        for az in np.arange(100, 265, 26):
+            el_end = max(-30 - 24 * max(0.0, -math.cos(az * D2R)) ** 1.5, nape - 4)
+            add(az + J(6), top(az, 45 + J(5)), az + J(8), el_end + J(4), width=0.50, s=s_cap + 0.015, tip_out=0.08,
+                lift=0.03, thick=0.30)
+        for sgn in (-1, 1):
+            add(sgn * 50, top(sgn * 50, 55), sgn * (88 + J(4)), -16 + J(4), width=0.44, s=s_cap + 0.02, tip_out=0.15, lift=0.03,
+                sway=0.03 * sgn, thick=0.28)
+            add(sgn * 72, top(sgn * 72, 45), sgn * (102 + J(4)), -30 + J(4), width=0.38, s=s_cap + 0.015, tip_out=0.17, lift=0.02,
+                sway=0.02 * sgn, thick=0.28)
+        n = int(spec.get("fringe_n", 5))
+        for i, t in enumerate(np.linspace(-1, 1, n)):
+            az0 = -sw * 22 + t * 30
+            az1 = az0 + sw * (26 + 12 * abs(t)) + J(4)
+            if hat is None:
+                add(az0, 80, az1, 8 + 9 * abs(t) + J(4), width=0.52, s=s_cap + 0.03 + 0.008 * i,
+                    tip_out=0.11 + J(0.03), lift=0.06, thick=0.28, ease=0.9, sway=0.03 * sw)
+            else:                                        # short flat bangs peeking out under the cuff
+                el0 = hat.line(az0) - 8
+                add(az0, el0, az0 + (az1 - az0) * 0.5, el0 - 6 - 3 * abs(t), width=0.44, s=s_cap + 0.004 * i,
+                    tip_out=0.05, lift=0.0, thick=0.22, ease=0.9)
+        for az in np.linspace(-150, 150, 7) if hat is None else ():
+            add(az, 86, az * 1.05 + J(8), 54 + J(5), width=0.46, s=s_cap + 0.045, tip_out=0.10, lift=0.05, thick=0.30)
+        if hat is not None:              # wide round roots and ribbon thickness: tuck every vertex under the hat
+            for m in parts[n_before:]:
+                m.verts = hat.clamp(m.verts, hf)
     elif style_ == "zigzag":
         # smooth helmet with a saw-tooth fringe (flat-cartoon style)
         nape = spec.get("nape", -52)

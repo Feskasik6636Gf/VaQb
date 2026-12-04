@@ -91,7 +91,7 @@ class MaterialBank:
             if t == "stripes":
                 fn = sh.stripes_fn(col, pat["color2"], pat.get("freq", 7), pat.get("width", 0.5))
             elif t == "strands":
-                k = style.look("strands")
+                k = pat.get("strokes", style.look("strands"))
                 dark = pat["dark"] if k is None else tuple(c + (d - c) * k for c, d in zip(col, pat["dark"]))
                 fn = sh.strand_fn(col, dark, density=pat.get("density", 9.0), seed=pat.get("seed", 0.0))
             elif t == "ribs":
@@ -241,7 +241,10 @@ def build(spec_in: dict, location=(0, 0, 0), name=None, workdir=None) -> Charact
             hcol = style.color(hair_spec.get("color", "chestnut"))
             dark = style.shade_variant(hcol, dv=-0.38, ds=0.1)
             tie = style.color(hair_spec.get("tie_color", "red"))
-            add("hair", hair_md, [(hcol, {"type": "strands", "dark": dark, "density": 3.2, "seed": seed * 0.37}, None),
+            hpat = {"type": "strands", "dark": dark, "density": hair_spec.get("stroke_density", 3.2), "seed": seed * 0.37}
+            if "strokes" in hair_spec:            # how strongly the drawn strand lines show (0..1)
+                hpat["strokes"] = float(hair_spec["strokes"])
+            add("hair", hair_md, [(hcol, hpat, None),
                                   (tie, None, None)])
 
     # ---- other accessories ----

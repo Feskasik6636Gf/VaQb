@@ -1,40 +1,30 @@
 {
- "id": "flat_style_test_2",
+ "id": "flat_style_test_3",
  "jobs": [
   {
-   "name": "rex",
+   "name": "toby",
    "script": "cli/make_character.py",
-   "args": "presets/flat/rex.json --out OUT --look flat --quality final"
+   "args": "presets/flat/toby.json --out OUT --look flat --quality final"
   },
   {
-   "name": "maple",
+   "name": "sunny",
    "script": "cli/make_character.py",
-   "args": "presets/flat/maple.json --out OUT --look flat --quality final"
+   "args": "presets/flat/sunny.json --out OUT --look flat --quality final"
   },
   {
-   "name": "gus",
+   "name": "hale",
    "script": "cli/make_character.py",
-   "args": "presets/flat/gus.json --out OUT --look flat --quality final"
+   "args": "presets/flat/hale.json --out OUT --look flat --quality final"
   },
   {
-   "name": "bea",
+   "name": "finn",
    "script": "cli/make_character.py",
-   "args": "presets/flat/bea.json --out OUT --look flat --quality final"
-  },
-  {
-   "name": "nico",
-   "script": "cli/make_character.py",
-   "args": "presets/flat/nico.json --out OUT --look flat --quality final"
-  },
-  {
-   "name": "rex_wave",
-   "script": "cli/make_character.py",
-   "args": "presets/flat/rex_wave.json --out OUT --look flat --quality final"
+   "args": "presets/flat/finn.json --out OUT --look flat --quality final"
   },
   {
    "name": "lineup",
    "script": "cli/lineup.py",
-   "args": "OUT/lineup.png presets/flat/rex.json presets/flat/maple.json presets/flat/gus.json presets/flat/bea.json presets/flat/nico.json presets/flat/rex_wave.json --look flat --quality final"
+   "args": "OUT/lineup.png presets/flat/toby.json presets/flat/sunny.json presets/flat/hale.json presets/flat/finn.json --look flat --quality final"
   }
  ]
 }

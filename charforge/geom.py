@@ -138,15 +138,25 @@ def cap_fan(ring_idx, center_idx, flip=False):
 # Superellipsoid (torso, garments, shoes, pelvis)
 # --------------------------------------------------------------------------
 
+def _arc_us(nu, e_h, a, b):
+    """Angles giving (almost) equal arc length around a superellipse: boxy shapes otherwise get
+    huge faces on their flat sides (cuts / openings on those faces become ragged)."""
+    uu = np.linspace(-math.pi, math.pi, 4096, endpoint=False)
+    x, y = a * spow(np.cos(uu), e_h), b * spow(np.sin(uu), e_h)
+    d = np.hypot(np.diff(np.r_[x, x[0]]), np.diff(np.r_[y, y[0]]))
+    s = np.r_[0.0, np.cumsum(d)[:-1]]
+    return np.interp(np.linspace(0, s[-1] + d[-1], nu, endpoint=False), s, uu)
+
+
 def superellipsoid(a, b, c, e_v=0.4, e_h=0.5, nu=48, nv=28, taper=None, center=(0, 0, 0),
-                   zmin=None, zmax=None):
+                   zmin=None, zmax=None, arc_u=False):
     """Closed superellipsoid. taper(zn) -> (sx, sy) multipliers, zn in [-1,1].
 
     e_v / e_h are vertical / horizontal exponents (0.1 boxy ... 1 round).
     zmin/zmax clamp the shape by flattening (keeps it closed).
     """
     vs = np.linspace(-math.pi / 2, math.pi / 2, nv + 1)[1:-1]
-    us = np.linspace(-math.pi, math.pi, nu, endpoint=False)
+    us = _arc_us(nu, e_h, a, b) if arc_u else np.linspace(-math.pi, math.pi, nu, endpoint=False)
     V, U = np.meshgrid(vs, us, indexing="ij")
     cv, sv = np.cos(V), np.sin(V)
     x = a * spow(cv, e_v) * spow(np.cos(U), e_h)

@@ -1,0 +1,47 @@
+{
+ "name": "Hale",
+ "seed": 23,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "side_part",
+  "color": "#9E9AA0",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "#F4F1EA",
+   "tie": true,
+   "tie_color": "#2F6FD6"
+  },
+  "outer": {
+   "type": "jacket",
+   "color": "#9A5A2A"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#7A4522"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#4A2E1C"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "shape": "square",
+   "color": "#7A3E1E",
+   "width": 0.24,
+   "height": 0.18
+  }
+ ],
+ "pose": "stand",
+ "expression": "angry"
+}

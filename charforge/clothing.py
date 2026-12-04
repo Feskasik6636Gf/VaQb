@@ -44,8 +44,9 @@ class Shell:
         self.taper = taper
 
     def mesh(self, nu=64, nv=40):
+        # boxy (non-default) cross-sections: equal-arc sampling so the flat front gets real faces
         return superellipsoid(self.a, self.b, self.c, self.e_v, self.e_h, nu=nu, nv=nv,
-                              taper=self.taper, center=self.ctr)
+                              taper=self.taper, center=self.ctr, arc_u=self.e_h < 0.45)
 
     def front_y(self, x, z):
         return superellipsoid_front_y(x, z - self.ctr[2], self.a, self.b, self.c, self.e_v, self.e_h, self.taper)
@@ -167,6 +168,22 @@ def hood_back(b, shell: Shell, mat=0):
     v = m.verts
     zn = np.clip((zt - v[:, 2]) / (zt - zb), 0, 1)
     v[:, 0] *= 1 - 0.35 * zn ** 3
+    m.set_material(mat)
+    return sk.weights_torso(m, b)
+
+
+def lapels(b, shell: Shell, ow, mat=0):
+    """Blazer lapels (flat-cartoon look): two tapered flaps folded back along the open front."""
+    H = b.H
+    zt, zb = shell.top - 0.03 * H, shell.top - 0.42 * H
+    parts = []
+    for sgn in (-1, 1):
+        c = [(sgn * (ow - 0.004 * H), zt), (sgn * (ow + 0.12 * H), zt - 0.03 * H),
+             (sgn * (ow + 0.004 * H), zb), (sgn * (ow - 0.004 * H), zb)]
+        if sgn > 0:
+            c = [c[1], c[0], c[3], c[2]]
+        parts.append(surface_patch(c, shell.front_y, 0.016 * H, nu=8, nv=14, front=True))
+    m = join(*parts)
     m.set_material(mat)
     return sk.weights_torso(m, b)
 
@@ -338,8 +355,11 @@ def top_garment(b: sk.Body, spec: dict, layer=0):
     elif collar == "jacket":
         # back collar roll + lapel strips along the opening
         hm, _ = hood(b, shell, mat=1)
-        hm.verts = (hm.verts - [0, 0, shell.top]) * [1, 1, 0.55] + [0, 0, shell.top]
+        flat = bool(style.look("flat"))
+        hm.verts = (hm.verts - [0, 0, shell.top]) * [1, 1, 0.32 if flat else 0.55] + [0, 0, shell.top]
         torso_parts.append(hm)
+        if flat and spec.get("lapels", True):
+            torso_parts.append(lapels(b, shell, spec.get("open_width", 0.11) * H, mat=0))
     if o.get("pocket"):
         pm = 0
         if style.look("flat"):      # flat look: the pocket reads as a lighter panel

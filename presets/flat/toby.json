@@ -1,0 +1,38 @@
+{
+ "name": "Toby",
+ "seed": 21,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "feather",
+  "color": "#E2B85A",
+  "strokes": 0.8,
+  "volume": 1.2
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "#F3F0EA"
+  },
+  "outer": {
+   "type": "vest",
+   "color": "#E03A3A"
+  },
+  "bottom": {
+   "type": "jeans",
+   "color": "#2E4C8F"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F4F1EC"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "joy"
+}

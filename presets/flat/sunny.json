@@ -1,0 +1,40 @@
+{
+ "name": "Sunny",
+ "seed": 22,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "zigzag",
+  "color": "#E8C25A",
+  "strokes": 0.8,
+  "teeth": 6,
+  "depth": 14
+ },
+ "outfit": {
+  "top": {
+   "type": "tshirt",
+   "color": "#F0C44C",
+   "pattern": {
+    "type": "stripes",
+    "color2": "#2F4A9A",
+    "freq": 9
+   }
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#3A3C4A"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F4F1EC"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "happy"
+}
