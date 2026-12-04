@@ -18,6 +18,11 @@ V2 = dict(bloom=0.12, bloom_threshold=0.88, bloom_radius=0.014, ca_px=0.5, vigne
           grain=0.008, warmth=0.03, lift=0.0, vibrance=0.14, contrast=0.10, seed=7)
 
 
+# flat look: clean vector image, no film effects
+FLAT = dict(bloom=0.0, bloom_threshold=0.9, bloom_radius=0.01, ca_px=0.0, vignette=0.0,
+            grain=0.0, warmth=0.0, lift=0.0, vibrance=0.04, contrast=0.0, seed=7)
+
+
 def _blur(a, radius_px):
     im = Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
     return np.asarray(im.filter(ImageFilter.GaussianBlur(radius_px))).astype(np.float32) / 255
@@ -41,7 +46,7 @@ def _radial_scale(ch, s):
 
 def process(src, dst=None, **kw):
     from . import style
-    o = dict(V2 if style.LOOK != "v1" else DEFAULT, **kw)
+    o = dict(FLAT if style.LOOK == "flat" else V2 if style.LOOK != "v1" else DEFAULT, **kw)
     im = Image.open(src)
     alpha = None
     if im.mode == "RGBA":

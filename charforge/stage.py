@@ -116,6 +116,9 @@ def area_light(name, loc, target, power, size, color=(1, 1, 1), shape="DISK"):
 def studio(backdrop="#BFD3E6", floor=None, key_dir=(-0.45, -0.75, 0.6), ambient=(1, 1, 1), warm=True):
     """Cyclorama for turnarounds / QA / catalogue shots."""
     sc = bpy.context.scene
+    if style.look("flat"):
+        backdrop = style.look("backdrop", backdrop)
+        key_dir = style.look("light_dir", key_dir)
     bc = style.color(backdrop)
     fc = style.color(floor) if floor else tuple(c * style.look("floor_k", 0.92) for c in bc)
     # cyclorama: floor + quarter-circle + wall, one smooth sheet
@@ -151,6 +154,15 @@ def studio(backdrop="#BFD3E6", floor=None, key_dir=(-0.45, -0.75, 0.6), ambient=
     mix.inputs[6].default_value = (*fc, 1)
     mix.inputs[7].default_value = (*bc, 1)
     nt.links.new(mix.outputs[2], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    if style.look("flat"):
+        # flat look: the backdrop is a drawn, evenly coloured card (no gradient, no cast shadows)
+        m = bpy.data.materials.new("cyclo_flat"); m.use_nodes = True
+        nt = m.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*bc, 1)
+        o = nt.nodes.new("ShaderNodeOutputMaterial")
+        nt.links.new(em.outputs[0], o.inputs["Surface"])
     _mesh("Cyclorama", verts, faces, m)
 
     kd = normalize(np.array(key_dir))
@@ -202,6 +214,15 @@ def frame_camera(cam, bbox_min, bbox_max, yaw_deg=0.0, pitch_deg=4.0, margin=1.1
     yaw, pitch = math.radians(yaw_deg), math.radians(pitch_deg)
     dirv = np.array([math.sin(yaw) * math.cos(pitch), -math.cos(yaw) * math.cos(pitch), math.sin(pitch)])
     loc = c + dirv * dist
+    if style.look("lens_k"):          # flatter perspective, same framing
+        k = style.look("lens_k")
+        lens *= k
+        fov_v = 2 * math.atan(36 / aspect / 2 / lens)
+        fov_h = 2 * math.atan(36 / 2 / lens)
+        need_v = size[2] / 2 * margin / math.tan(fov_v / 2)
+        need_h = rad * margin / math.tan(fov_h / 2)
+        dist = max(need_v, need_h) + rad
+        loc = c + dirv * dist
     cam.data.lens = lens
     cam.data.sensor_fit = "HORIZONTAL"
     cam.location = tuple(loc)

@@ -155,6 +155,22 @@ def hood(b, shell: Shell, mat=0, inner_mat=None):
     return m, ends
 
 
+def hood_back(b, shell: Shell, mat=0):
+    """The hood lying flat on the upper back (flat-cartoon look): a tapered panel under the collar roll."""
+    H = b.H
+    nr = b.d["neck_r"]
+    zt, zb = shell.top - 0.02 * H, shell.top - 0.46 * H
+    wt, wb = nr + 0.17 * H, 0.10 * H
+    c = [(-wt, zt), (wt, zt), (wb, zb), (-wb, zb)]
+    m = surface_patch(c, shell.back_y, 0.014 * H, nu=14, nv=12, front=False)
+    # round the lower end into a U
+    v = m.verts
+    zn = np.clip((zt - v[:, 2]) / (zt - zb), 0, 1)
+    v[:, 0] *= 1 - 0.35 * zn ** 3
+    m.set_material(mat)
+    return sk.weights_torso(m, b)
+
+
 def drawstrings(b, shell: Shell, starts, length=0.36, mat=2, tip_mat=2):
     H = b.H
     parts = []
@@ -175,12 +191,14 @@ def drawstrings(b, shell: Shell, starts, length=0.36, mat=2, tip_mat=2):
     return m
 
 
-def kangaroo_pocket(b, shell: Shell, mat=0):
+def kangaroo_pocket(b, shell: Shell, mat=0, rect=False):
     H = b.H
     tw = shell.a * 2
-    zt = shell.hem + (shell.top - shell.hem) * 0.42
+    zt = shell.hem + (shell.top - shell.hem) * (0.38 if rect else 0.42)
     zb = shell.hem + 0.10 * H
     c = [(-tw * 0.27, zt), (tw * 0.27, zt), (tw * 0.36, zb), (-tw * 0.36, zb)]
+    if rect:   # flat-cartoon pocket: wide rectangle
+        c = [(-tw * 0.31, zt), (tw * 0.31, zt), (tw * 0.33, zb), (-tw * 0.33, zb)]
     m = surface_patch(c, shell.front_y, 0.010 * H, nu=12, nv=8)
     m.set_material(mat)
     return sk.weights_torso(m, b)
@@ -312,6 +330,8 @@ def top_garment(b: sk.Body, spec: dict, layer=0):
     elif collar == "hood" and o.get("hood", True):
         hm, ends = hood(b, shell, mat=0)
         torso_parts.append(hm)
+        if spec.get("hood_back", bool(style.look("flat"))):
+            torso_parts.append(hood_back(b, shell, mat=0))
         torso_parts.append(drawstrings(b, shell, ends, mat=2, tip_mat=2))
     elif collar == "shirt":
         torso_parts.append(shirt_collar(b, shell, mat=0 if t != "polo" else 0))
@@ -321,7 +341,11 @@ def top_garment(b: sk.Body, spec: dict, layer=0):
         hm.verts = (hm.verts - [0, 0, shell.top]) * [1, 1, 0.55] + [0, 0, shell.top]
         torso_parts.append(hm)
     if o.get("pocket"):
-        torso_parts.append(kangaroo_pocket(b, shell, mat=0))
+        pm = 0
+        if style.look("flat"):      # flat look: the pocket reads as a lighter panel
+            mats.append((tuple(min(1.0, c * 1.25) for c in col), None, None))
+            pm = len(mats) - 1
+        torso_parts.append(kangaroo_pocket(b, shell, mat=pm, rect=bool(style.look("flat"))))
     if o.get("placket"):
         torso_parts.append(placket(b, shell, n_buttons=o.get("n_buttons", 4), mat_btn=2, ink=3,
                                    z_top=shell.top - (0.12 if t == "polo" else 0.10) * H))

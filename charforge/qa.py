@@ -14,6 +14,8 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
+from . import style
+
 SYMMETRIC_TAGS = {"head", "neck", "torso", "hat", "glasses", "headphones", "backpack", "necklace"}
 PAIR_TAGS = [("arm.L", "arm.R"), ("hand.L", "hand.R"), ("leg.L", "leg.R"), ("shoe.L", "shoe.R")]
 ASYM_ALLOWED = {"hair", "hair_clip", "scarf", "watch", "prop", "top_shirt", "top_polo"}
@@ -444,7 +446,11 @@ def run(ch, pose_name=""):
     height = allv[:, 2].max()
     hh = d["head_h"]
     ratio = height / hh
-    res.append(_r("proportion_height_heads", "body", "pass" if 3.2 <= ratio <= 4.5 else "fail", ratio, "3.2..4.5"))
+    # allowed range follows the style universe (head heights; H-based range / head_h factor, + tolerance)
+    lo_h, hi_h = style.PROPORTIONS["height_heads"][1:]
+    lo_r, hi_r = min(3.2, lo_h / 1.12 - 0.1), max(4.5, hi_h / 0.95 + 0.1)
+    res.append(_r("proportion_height_heads", "body", "pass" if lo_r <= ratio <= hi_r else "fail", ratio,
+                  f"{lo_r:.1f}..{hi_r:.1f}"))
     tg = rest.get("top") or rest.get("torso")
     if tg is not None:
         tw_ = tg.w.get("chest", 0) + tg.w.get("spine", 0) + tg.w.get("hips", 0)

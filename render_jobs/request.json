@@ -1,6 +1,40 @@
 {
-  "id": "ivy_quality_test_2_smooth",
-  "jobs": [
-    {"name": "ivy_v2s", "script": "cli/make_character.py", "args": "presets/characters/ivy.json --out OUT --look v2s --quality final"}
-  ]
+ "id": "flat_style_test_1",
+ "jobs": [
+  {
+   "name": "rex",
+   "script": "cli/make_character.py",
+   "args": "presets/flat/rex.json --out OUT --look flat --quality final"
+  },
+  {
+   "name": "maple",
+   "script": "cli/make_character.py",
+   "args": "presets/flat/maple.json --out OUT --look flat --quality final"
+  },
+  {
+   "name": "gus",
+   "script": "cli/make_character.py",
+   "args": "presets/flat/gus.json --out OUT --look flat --quality final"
+  },
+  {
+   "name": "bea",
+   "script": "cli/make_character.py",
+   "args": "presets/flat/bea.json --out OUT --look flat --quality final"
+  },
+  {
+   "name": "nico",
+   "script": "cli/make_character.py",
+   "args": "presets/flat/nico.json --out OUT --look flat --quality final"
+  },
+  {
+   "name": "rex_wave",
+   "script": "cli/make_character.py",
+   "args": "presets/flat/rex_wave.json --out OUT --look flat --quality final"
+  },
+  {
+   "name": "lineup",
+   "script": "cli/lineup.py",
+   "args": "OUT/lineup.png presets/flat/rex.json presets/flat/maple.json presets/flat/gus.json presets/flat/bea.json presets/flat/nico.json presets/flat/rex_wave.json --look flat --quality final"
+  }
+ ]
 }

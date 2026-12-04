@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 from . import skeleton as sk
+from . import style
 from .geom import (MeshData, ellipsoid, join, normalize, rot_y, rot_x, rot_z, smoothstep,
                    superellipsoid, sweep)
 
@@ -90,11 +91,27 @@ def bare_torso(b: sk.Body):
 #   origin at wrist, length axis -Z, back of hand +X (outward), thumb toward -Y.
 # ---------------------------------------------------------------------------
 
-def _crease_lines(s, centers, ink_idx):
+def _hug(pts, palm):
+    """Project crease points onto the palm ellipsoid (a, b, c, cz, egg) so long creases never float."""
+    a, b_, c, cz, egg = palm
+    q = np.array(pts, float)
+    for _ in range(4):
+        zn = (q[:, 2] - cz) / c
+        k = 1 - egg * np.clip(-zn, 0, 1) ** 2
+        r = np.sqrt((q[:, 0] / (a * k)) ** 2 + (q[:, 1] / (b_ * k)) ** 2 + zn ** 2)
+        q[:, 0] /= r / 0.995; q[:, 1] /= r / 0.995
+        q[:, 2] = cz + (q[:, 2] - cz) / r * 0.995
+    return q
+
+
+def _crease_lines(s, centers, ink_idx, palm=None):
     out = []
     for (x, y, z), ln in centers:
         p = np.array([[x, y - ln / 2, z], [x, y + ln / 2, z]])
-        m = sweep(np.linspace(p[0], p[1], 6), 0.012 * s * 1.0, ring=8, cap0="round", cap1="round", cap_rings=2)
+        path = np.linspace(p[0], p[1], 6)
+        if palm is not None:
+            path = _hug(path, palm)
+        m = sweep(path, 0.012 * s * 1.0, ring=8, cap0="round", cap1="round", cap_rings=2)
         m.set_material(ink_idx)
         out.append(m)
     return out
@@ -107,8 +124,10 @@ def hand_shape(shape, s, skin_idx=0, ink_idx=1):
         thumb = sweep(np.array([[-0.05 * s, -0.25 * s, -0.25 * s], [-0.08 * s, -0.40 * s, -0.45 * s]]),
                       0.12 * s, ring=16, cap_rings=4)
         parts += [palm, thumb]
+        # flat look: creases follow the palm surface (bigger cartoon hands); other looks keep the old geometry
+        hug = (0.34 * s, 0.44 * s, 0.50 * s, -0.48 * s, -0.15) if style.look("flat") else None
         parts += _crease_lines(s, [((-0.18 * s, -0.05 * s, -0.86 * s), 0.16 * s),
-                                   ((-0.22 * s, 0.10 * s, -0.80 * s), 0.13 * s)], ink_idx)
+                                   ((-0.22 * s, 0.10 * s, -0.80 * s), 0.13 * s)], ink_idx, palm=hug)
     elif shape in ("fist", "point", "thumbs_up", "peace"):
         fist = ellipsoid(0.40 * s, 0.44 * s, 0.44 * s, nu=32, nv=24, center=(0, 0, -0.44 * s))
         parts.append(fist)

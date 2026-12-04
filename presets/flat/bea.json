@@ -1,0 +1,39 @@
+{
+ "name": "Bea",
+ "seed": 14,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true,
+  "lashes": true,
+  "eye_color": "#3E9C6A"
+ },
+ "hair": {
+  "style": "bob",
+  "color": "#E4B348"
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "#8A55C9",
+   "accent": "#F2ECF8"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#EEE6DA"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#C9B6EE"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": {
+  "preset": "happy",
+  "mouth": "open_smile",
+  "mouth_w": 0.15
+ }
+}

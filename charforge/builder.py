@@ -91,7 +91,9 @@ class MaterialBank:
             if t == "stripes":
                 fn = sh.stripes_fn(col, pat["color2"], pat.get("freq", 7), pat.get("width", 0.5))
             elif t == "strands":
-                fn = sh.strand_fn(col, pat["dark"], density=pat.get("density", 9.0), seed=pat.get("seed", 0.0))
+                k = style.look("strands")
+                dark = pat["dark"] if k is None else tuple(c + (d - c) * k for c, d in zip(col, pat["dark"]))
+                fn = sh.strand_fn(col, dark, density=pat.get("density", 9.0), seed=pat.get("seed", 0.0))
             elif t == "ribs":
                 fn = sh.ribs_fn(col, tuple(c * pat.get("dark", 0.8) for c in col), count=pat.get("count", 36.0),
                                 axis=pat.get("axis", "X"))
@@ -125,6 +127,7 @@ def build(spec_in: dict, location=(0, 0, 0), name=None, workdir=None) -> Charact
 
     def add(part_name, md, mats, outline=True, thicken=0.0, ink_range=(0.62, 1.0)):
         materials = [mb.get(m) for m in mats]
+        ink_range = style.look("ink_range") or ink_range
         o = mesh_object(md, f"{name}_{part_name}", materials, rig, ol if outline else 0.0, thicken=thicken,
                         ink_seed=seed * 31 + len(objs), collection=coll, ink_range=ink_range, tag=part_name)
         objs[part_name] = o
@@ -291,7 +294,15 @@ def build(spec_in: dict, location=(0, 0, 0), name=None, workdir=None) -> Charact
     shoes_o = [o for k, o in objs.items() if k.startswith("shoe.")]
     if shoes_o and spec.get("ground_snap", True):
         ch_tmp = Character(spec, b, rig, {k: o for k, o in objs.items() if k.startswith("shoe.")}, coll, {})
+        # thick-ink looks: measure the sole itself, not the outline hull under it
+        hide = [o.modifiers["Outline"] for o in shoes_o if "Outline" in o.modifiers] \
+            if spec.get("snap_ignore_outline", bool(style.look("flat"))) else []
+        for m in hide:
+            m.show_viewport = False
+        bpy.context.view_layer.update()
         mn, _ = ch_tmp.bbox()
+        for m in hide:
+            m.show_viewport = True
         rl = list(bones.get("root_loc", [0, 0, 0]))
         rl[2] -= float(mn[2])
         bones["root_loc"] = rl
@@ -308,7 +319,7 @@ def build(spec_in: dict, location=(0, 0, 0), name=None, workdir=None) -> Charact
             if k in objs and objs[k].vertex_groups.get("head") is None:
                 meta[f"{k}_pose_fix"] = collide.resolve(ch, k, ["head"], margin_h=0.008,
                                                         pose_name=str(spec.get("pose")))
-    if style.LOOK != "v1" and spec.get("contact_shading", True):
+    if style.look("ao_distance_h") and spec.get("contact_shading", True):
         # v2 look: bake soft contact shading (after posing and pose fixes) into a vertex attribute
         from . import ao
         meta["ao_seconds"] = ao.bake_contact(ch)

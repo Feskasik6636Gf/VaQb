@@ -7,21 +7,21 @@ HEAD_D = 0.42  # metres, base head diameter (H)
 
 # Proportions in head units (H) : (default, min, max)
 PROPORTIONS = {
-    "height_heads": (3.85, 3.3, 4.4),
+    "height_heads": (3.85, 3.3, 5.2),
     "head_w": (1.00, 0.9, 1.1),
     "head_h": (1.04, 0.95, 1.12),
     "head_egg": (0.10, 0.0, 0.2),
     "neck_r": (0.085, 0.07, 0.10),
-    "neck_vis": (0.09, 0.05, 0.16),
-    "torso_w": (0.68, 0.56, 0.90),
+    "neck_vis": (0.09, 0.05, 0.24),
+    "torso_w": (0.68, 0.56, 1.00),
     "torso_d": (0.44, 0.36, 0.56),
-    "torso_h": (1.22, 1.0, 1.45),
+    "torso_h": (1.22, 1.0, 1.90),
     "waist_taper": (0.06, -0.06, 0.16),
-    "arm_r": (0.095, 0.075, 0.125),
-    "arm_len": (1.20, 1.0, 1.4),
+    "arm_r": (0.095, 0.075, 0.16),
+    "arm_len": (1.20, 1.0, 1.8),
     "hand_s": (0.25, 0.21, 0.29),
-    "leg_r": (0.105, 0.085, 0.14),
-    "leg_gap": (0.03, 0.0, 0.08),
+    "leg_r": (0.105, 0.085, 0.17),
+    "leg_gap": (0.03, 0.0, 0.12),
     "shoe_l": (0.40, 0.34, 0.48),
 }
 
@@ -32,7 +32,17 @@ BUILDS = {
     "broad": {"torso_w": 1.14, "torso_d": 1.1, "arm_r": 1.12, "leg_r": 1.1},
     "round": {"torso_w": 1.12, "torso_d": 1.28, "waist_taper": -1.0, "arm_r": 1.08, "leg_r": 1.12},
     "child": {"height_heads": 0.88, "torso_h": 0.84, "arm_len": 0.84, "torso_w": 0.9},
+    # flat-cartoon figure: lightbulb head, visible neck, boxy top, separated straight legs
+    "toon": {"height_heads": 1.0, "head_egg": 0.4, "head_h": 1.08, "neck_vis": 1.6, "torso_w": 1.3, "torso_d": 1.05, "leg_r": 0.8, "torso_h": 0.86,
+             "leg_gap": 4.0, "arm_r": 1.25, "arm_len": 0.88, "hand_s": 0.92},
+    # tall cartoon figure (~5 heads): long box torso, long straight tube arms, long wide-trouser legs
+    "lanky": {"height_heads": 1.30, "head_egg": 0.4, "neck_r": 0.88, "neck_vis": 2.2, "torso_w": 1.35,
+              "torso_d": 1.05, "torso_h": 1.475, "waist_taper": 0.0, "arm_r": 1.47, "arm_len": 1.35,
+              "hand_s": 1.12, "leg_r": 1.43, "leg_gap": 1.67, "shoe_l": 0.9},
 }
+# non-multiplier shape settings per build (torso cross-section squareness: lower = boxier)
+BUILD_SHAPES = {"lanky": {"torso_eh": 0.34}}
+STYLE_ONLY_BUILDS = ("toon", "lanky")     # not used by the random generator (keeps old seeds identical)
 
 OUTLINE = "#1C1838"
 OUTLINE_WIDTH = 0.017  # in H units, world space
@@ -87,6 +97,18 @@ LOOKS = {
 # "v2s" = v2 + render-time surface smoothing (Subdivision modifier, render only, level 1).
 # Base mesh / rig / weights are untouched; QA and collision fixes keep working on the base mesh.
 LOOKS["v2s"] = dict(LOOKS["v2"], subdiv=1)
+
+
+# "flat" = clean vector-cartoon look (flat warm backdrop, two-tone same-hue cel, white gloss line along
+# the lit edge, thick even ink, no film effects). Independent from v1/v2: existing characters unchanged.
+LOOKS["flat"] = dict(
+    flat=True, backdrop="#D9C4A5", light_dir=(-0.55, -0.72, 0.42),
+    shade_thr=0.04, shade_thr_skin=0.04, gloss_white=1.0, gloss_dark=True, shade_soft=0.012, shadow_val=0.84, shadow_sat=1.06, shadow_tint_k=0.35,
+    gloss=0.78, gloss_band=(0.17, 0.31), gloss_soft=0.03, gloss_dir=(-0.70, -0.25, 0.65),
+    outline_k=1.8, ink_range=(0.93, 1.0), outline_col="#1E1B38",
+    strands=0.25, blush="hatch", lens_k=1.8, subdiv=1,
+    samples_mul=1.5, filter_width=1.2, adaptive=0.012,
+)
 
 
 def set_look(name):

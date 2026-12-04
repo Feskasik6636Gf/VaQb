@@ -8,6 +8,12 @@ Axes: +X = character's left, -Y = forward, +Z = up.
 
 POSES = {
     "rest": dict(bones={}, hands=("relaxed", "relaxed")),
+    # flat-cartoon catalogue stance: arms hang close to the body, feet turned out
+    "stand": dict(bones={
+        "upper_arm.L": [0, 7, 0], "upper_arm.R": [0, -7, 0],
+        "forearm.L": [-4, 0, 0], "forearm.R": [-4, 0, 0],
+        "thigh.L": [0, 0, 55], "thigh.R": [0, 0, -55],
+    }, hands=("relaxed", "relaxed")),
     "idle": dict(bones={
         "head": [3, 0, 4], "neck": [2, 0, 0],
         "upper_arm.L": [2, -3, 0], "forearm.L": [-10, 0, 0], "hand.L": [0, 0, 6],

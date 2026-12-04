@@ -11,7 +11,7 @@ BOTTOMS = ["pants", "jeans", "wide_pants", "joggers", "shorts", "skirt"]
 SHOES = ["sneaker", "boot"]
 HAIR = ["messy", "side_part", "swept", "quiff", "spiky", "curtains", "long", "long_wavy", "bob", "ponytail",
         "bun", "pigtails", "buzz", "balding", "curly", "bald"]
-BUILDS = list(style.BUILDS)
+BUILDS = [b for b in style.BUILDS if b not in style.STYLE_ONLY_BUILDS]
 POSES = ["idle", "wave", "point", "cheer", "think", "shrug", "hands_hips", "walk", "sad", "phone", "sing"]
 CLOTH = ["blue", "sky", "navy", "red", "coral", "green", "mint", "yellow", "mustard", "orange", "purple", "lilac",
          "pink", "black", "charcoal", "grey", "white", "cream", "teal", "maroon", "olive"]

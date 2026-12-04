@@ -370,6 +370,34 @@ def build_hair(b: sk.Body, spec: dict, hat=None, shell=None, back_clear=None):
                     r = 0.085 * b.H * np.sin(np.clip(tw, 0, 1) * math.pi * 0.85 + 0.25) + 0.006 * b.H
                     parts.append(sweep(path, r, ring=14, flat=0.75, cap0="round", cap1=None, tip1=True, up_hint=(0, 1, 0)))
 
+    elif style_ == "zigzag":
+        # smooth helmet with a saw-tooth fringe (flat-cartoon style)
+        nape = spec.get("nape", -52)
+        side = spec.get("side", -6)
+        fringe = spec.get("fringe", 30)
+        teeth, span, depth = spec.get("teeth", 5), spec.get("span", 62), spec.get("depth", 15)
+        back = _hl(side, side, nape, k=1.1)
+
+        def base(az):
+            a = abs(az)
+            if a <= span:
+                return fringe
+            if a <= span + 16:                          # temple: drops almost vertically to the side line
+                return fringe + (side - fringe) * smoothstep(span, span + 16, a)
+            return back(az)
+
+        def low(az):
+            el = base(az)
+            if abs(az) < span:
+                fr = ((az + span) / (2 * span) * teeth) % 1.0
+                v = 1 - abs(2 * fr - 1)                       # 0 at the notch, 1 at the tooth tip
+                win = smoothstep(span, span * 0.75, abs(az))
+                el -= depth * v * win
+            return el
+
+        def s_fn(az, el):
+            return s_cap + 0.03 * vol + 0.04 * vol * smoothstep(10, 70, el)
+        parts.append(cap(hf, low, s_out=s_cap, n_az=180, n_el=22, s_fn=s_fn, edge_taper=False))
     elif style_ == "buzz":
         parts.append(cap(hf, _hl(40, -8, spec.get("nape", -55), k=1.1), s_out=1.028))
     elif style_ == "balding":
@@ -390,6 +418,11 @@ def build_hair(b: sk.Body, spec: dict, hat=None, shell=None, back_clear=None):
     else:
         raise ValueError(f"unknown hairstyle {style_}")
 
+    if spec.get("bun") and style_ not in ("bun", "bald"):     # top knot on any style
+        from .geom import ellipsoid
+        c = hf.point(spec.get("bun_az", 0), spec.get("bun_el", 78), s_cap + 0.16)
+        r = 0.17 * b.H * spec.get("bun_size", 1.0)
+        parts.append(ellipsoid(r, r * 0.95, r * 0.9, nu=28, nv=20, center=c))
     md = join(*parts)
     md.set_material(0)
     # tie / scrunchie accents keep material 1

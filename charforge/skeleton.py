@@ -63,6 +63,11 @@ def make_body(body_spec: dict) -> Body:
     H = style.HEAD_D * float(body_spec.get("head_scale", 1.0))
     p = resolve_proportions(body_spec)
     b = Body(H=H, p=p)
+    shape = dict(style.BUILD_SHAPES.get(body_spec.get("build", "average"), {}))
+    if "torso_eh" in body_spec:
+        shape["torso_eh"] = body_spec["torso_eh"]
+    if "torso_eh" in shape:                       # per-character cross-section (instance attr, class default kept)
+        b.TORSO_EH = float(shape["torso_eh"])
     d = b.d
     d["head_w"] = p["head_w"] * H
     d["head_h"] = p["head_h"] * H
@@ -78,7 +83,7 @@ def make_body(body_spec: dict) -> Body:
     d["shoe_l"] = p["shoe_l"] * H
     d["shoe_w"] = max(0.19 * H, d["leg_r"] * 2.0)
     d["shoe_h"] = 0.13 * H
-    d["outline"] = style.OUTLINE_WIDTH * H
+    d["outline"] = style.OUTLINE_WIDTH * H * style.look("outline_k", 1.0)
 
     total = p["height_heads"] * H
     ankle_z = 0.10 * H

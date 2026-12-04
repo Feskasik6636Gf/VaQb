@@ -69,11 +69,11 @@ def arc_pts(cx, cz, rx, rz, a0, a1, n=24):
 
 def draw_face(identity: dict, expr: dict) -> Image.Image:
     """identity: eye_size, eye_spacing, eye_height, eye_color, lashes, freckles, nose,
-    brow_thick, mouth_height, age_lines, facial_hair(+hair_color)
+    brow_thick, mouth_height, age_lines, facial_hair(+hair_color), line_k (ink width), mouth_scale
     expr: one of style.EXPRESSIONS entries (+ overrides)."""
     cv = Canvas()
     ink = _rgb(style.OUTLINE)
-    lw = 0.030                                     # base ink width (radius units)
+    lw = 0.030 * identity.get("line_k", 1.0)       # base ink width (radius units)
     es = identity.get("eye_size", 1.0)
     ex = 0.27 * identity.get("eye_spacing", 1.0)
     ez = -0.27 + identity.get("eye_height", 0.0)
@@ -163,7 +163,7 @@ def draw_face(identity: dict, expr: dict) -> Image.Image:
 
     # mouth
     mz = -0.62 + identity.get("mouth_height", 0.0)
-    mw = expr.get("mouth_w", 0.1) * 1.25
+    mw = expr.get("mouth_w", 0.1) * 1.25 * identity.get("mouth_scale", 1.0)
     mouth = expr.get("mouth", "line")
     dark, tongue = _rgb(style.MOUTH_DARK), _rgb(style.TONGUE)
     if mouth == "line":
@@ -240,15 +240,19 @@ def draw_face(identity: dict, expr: dict) -> Image.Image:
     # expression FX
     fx = expr.get("fx", [])
     if "blush" in fx or identity.get("blush"):
+        hatch_only = style.look("blush") == "hatch"
         bl = Canvas()
-        for side in (-1, 1):
+        for side in (-1, 1) if not hatch_only else ():
             bl.ellipse(side * 0.38, -0.44, 0.09, 0.05, fill=_rgb(style.BLUSH, 120))
         bl.img = bl.img.filter(ImageFilter.GaussianBlur(6 * SS))
         cv.img.alpha_composite(bl.img)
         for side in (-1, 1):
             for k in range(3):
                 x = side * 0.38 + (k - 1) * 0.035
-                cv.stroke([(x - 0.012, -0.465), (x + 0.012, -0.415)], lw * 0.45, _rgb("#D85A70"))
+                if hatch_only:
+                    cv.stroke([(x - 0.014, -0.47), (x + 0.014, -0.41)], lw * 0.55, _rgb("#E9877F"))
+                else:
+                    cv.stroke([(x - 0.012, -0.465), (x + 0.012, -0.415)], lw * 0.45, _rgb("#D85A70"))
     if "sweat" in fx:
         _drop(cv, 0.50, 0.08, 0.06, _rgb(style.SWEAT), ink, lw)
     if "tear_drop" in fx:

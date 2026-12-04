@@ -58,6 +58,8 @@ def set_globals(light_dir=None, ambient=None, rim=None):
 
 
 def toon_group():
+    if style.LOOK == "flat":
+        return toon_group_flat()
     if style.LOOK != "v1":
         return toon_group_v2()
     ng = bpy.data.node_groups.get(TOON)
@@ -197,6 +199,12 @@ def _math(N, L, op, a, b=None, b_val=None, clamp=False):
     return m.outputs[0]
 
 
+def _madd(N, L, a, mul, add):
+    m = N.new("ShaderNodeMath"); m.operation = "MULTIPLY_ADD"
+    L.new(a, m.inputs[0]); m.inputs[1].default_value = mul; m.inputs[2].default_value = add
+    return m.outputs[0]
+
+
 def _smooth(N, L, val, lo, hi):
     r = N.new("ShaderNodeMapRange"); r.interpolation_type = "SMOOTHSTEP"
     r.inputs["From Min"].default_value = lo
@@ -318,6 +326,79 @@ def toon_group_v2():
     return ng
 
 
+TOONF = "CF_Toon_flat"
+
+
+def toon_group_flat():
+    """Vector-cartoon cel: two flat tones of the same hue (shadow = darker, slightly richer),
+    a thin white gloss line running parallel to the lit silhouette (arms, legs, head, hair), no rim/AO/grain."""
+    ng = bpy.data.node_groups.get(TOONF)
+    if ng:
+        return ng
+    lk = style.LOOKS["flat"]
+    ng = bpy.data.node_groups.new(TOONF, "ShaderNodeTree")
+    _socket(ng, "Base", "INPUT", "NodeSocketColor", (0.8, 0.8, 0.8, 1))
+    _socket(ng, "ShadowTint", "INPUT", "NodeSocketColor", (*style.SHADOW_TINT, 1))
+    _socket(ng, "Rim", "INPUT", "NodeSocketFloat", 1.0)
+    _socket(ng, "Gloss", "INPUT", "NodeSocketFloat", lk["gloss"])
+    _socket(ng, "Thr", "INPUT", "NodeSocketFloat", lk["shade_thr"])
+    _socket(ng, "Shader", "OUTPUT", "NodeSocketShader")
+    N, L = ng.nodes, ng.links
+    gi = N.new("NodeGroupInput")
+    go = N.new("NodeGroupOutput")
+    glob = N.new("ShaderNodeGroup"); glob.node_tree = globals_group()
+    geo = N.new("ShaderNodeNewGeometry")
+    ldir = N.new("ShaderNodeVectorMath"); ldir.operation = "NORMALIZE"
+    L.new(glob.outputs["LightDir"], ldir.inputs[0])
+    dot = N.new("ShaderNodeVectorMath"); dot.operation = "DOT_PRODUCT"
+    L.new(geo.outputs["Normal"], dot.inputs[0]); L.new(ldir.outputs[0], dot.inputs[1])
+    # cel step around a per-material threshold (skin keeps a smaller shadow crescent than cloth)
+    rel = _math(N, L, "SUBTRACT", dot.outputs["Value"], gi.outputs["Thr"])
+    step = _smooth(N, L, rel, -lk["shade_soft"], lk["shade_soft"])
+
+    base = gi.outputs["Base"]
+    tint = N.new("ShaderNodeMix"); tint.data_type = "RGBA"
+    tint.inputs["Factor"].default_value = lk["shadow_tint_k"]
+    tint.inputs[6].default_value = (1, 1, 1, 1)
+    L.new(gi.outputs["ShadowTint"], tint.inputs[7])
+    shd = _hsv(N, L, _mul_rgb(N, L, base, tint.outputs[2]), sat=lk["shadow_sat"], val=lk["shadow_val"])
+    cel = _mix_rgb(N, L, step, shd, base)
+
+    # gloss line: band of the facing ratio (parallel to the silhouette), only on the upper-left lit side
+    lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
+    f = lw.outputs["Facing"]
+    a0, a1 = lk["gloss_band"]; w = lk["gloss_soft"]
+    band = _math(N, L, "MULTIPLY", _smooth(N, L, f, a0, a0 + w),
+                 _math(N, L, "SUBTRACT", 1.0, _smooth(N, L, f, a1, a1 + w)))
+    gd = N.new("ShaderNodeVectorMath"); gd.operation = "NORMALIZE"
+    gd.inputs[0].default_value = lk["gloss_dir"]
+    side = N.new("ShaderNodeVectorMath"); side.operation = "DOT_PRODUCT"
+    L.new(geo.outputs["Normal"], side.inputs[0]); L.new(gd.outputs[0], side.inputs[1])
+    sidef = _smooth(N, L, side.outputs["Value"], 0.20, 0.50)
+    gl = _math(N, L, "MULTIPLY", _math(N, L, "MULTIPLY", band, sidef), _math(N, L, "MULTIPLY", step, gi.outputs["Gloss"]))
+    white = N.new("ShaderNodeRGB"); white.outputs[0].default_value = (1, 1, 1, 1)
+    glc = N.new("ShaderNodeMix"); glc.data_type = "RGBA"; glc.inputs["Factor"].default_value = lk.get("gloss_white", 0.72)
+    L.new(base, glc.inputs[6]); L.new(white.outputs[0], glc.inputs[7])     # pale tint of the base, not pure white
+    # dark cloth gets a subtle sheen, light surfaces the full pale line
+    lum = N.new("ShaderNodeRGBToBW"); L.new(base, lum.inputs[0])
+    if lk.get("gloss_dark", True):
+        gl = _math(N, L, "MULTIPLY", gl, _math(N, L, "MINIMUM", _madd(N, L, lum.outputs[0], 2.5, 0.25), b_val=1.0))
+    col = _mix_rgb(N, L, gl, cel, glc.outputs[2])
+    col = _mul_rgb(N, L, col, glob.outputs["Ambient"])
+
+    em = N.new("ShaderNodeEmission")
+    L.new(col, em.inputs["Color"])
+    dif = N.new("ShaderNodeBsdfDiffuse")
+    L.new(base, dif.inputs["Color"])
+    lp = N.new("ShaderNodeLightPath")
+    mix = N.new("ShaderNodeMixShader")
+    L.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+    L.new(dif.outputs[0], mix.inputs[1])
+    L.new(em.outputs[0], mix.inputs[2])
+    L.new(mix.outputs[0], go.inputs["Shader"])
+    return ng
+
+
 def _new_mat(name):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -343,6 +424,9 @@ def toon(name, base, shadow_tint=None, rim=1.0, base_socket_fn=None, role="cloth
         g.inputs["Grain"].default_value = lk["grain_cloth"] if role == "cloth" else 0.0
         g.inputs["Term"].default_value = {"skin": lk["term_skin"], "face": lk["term_face"]}.get(role, lk["term_cloth"])
         g.inputs["AO"].default_value = lk["ao_hair"] if role == "hair" else 1.0
+    if "Gloss" in g.inputs:
+        g.inputs["Gloss"].default_value = style.look("gloss", 0.7) * (0.8 if role == "hair" else 1.0)
+        g.inputs["Thr"].default_value = style.look("shade_thr_skin" if role in ("skin", "face") else "shade_thr", 0.1)
     if base_socket_fn is not None:
         sock = base_socket_fn(nt)
         nt.links.new(sock, g.inputs["Base"])
@@ -355,7 +439,7 @@ def outline_material(name="CF_Outline", col=None):
     m = bpy.data.materials.get(name)
     if m:
         return m
-    col = col or style.color(style.OUTLINE)
+    col = col or style.color(style.look("outline_col") or style.OUTLINE)
     m, nt, out = _new_mat(name)
     N, L = nt.nodes, nt.links
     em = N.new("ShaderNodeEmission")
