@@ -1,6 +1,31 @@
 {
- "id": "worlds_v4_1",
+ "id": "worlds_v5_moods",
  "jobs": [
+  {
+   "name": "bedroom",
+   "script": "cli/build_world.py",
+   "args": "bedroom OUT --size 4096 --spp 48"
+  },
+  {
+   "name": "classroom",
+   "script": "cli/build_world.py",
+   "args": "classroom OUT --size 4096 --spp 48"
+  },
+  {
+   "name": "corridor",
+   "script": "cli/build_world.py",
+   "args": "corridor OUT --size 4096 --spp 48"
+  },
+  {
+   "name": "market",
+   "script": "cli/build_world.py",
+   "args": "market OUT --size 4096 --spp 48"
+  },
+  {
+   "name": "stadium",
+   "script": "cli/build_world.py",
+   "args": "stadium OUT --size 4096 --spp 48"
+  },
   {
    "name": "office",
    "script": "cli/build_world.py",
@@ -22,14 +47,39 @@
    "args": "hall OUT --size 4096 --spp 48"
   },
   {
-   "name": "corridor",
+   "name": "bedroom_night",
    "script": "cli/build_world.py",
-   "args": "corridor OUT --size 4096 --spp 48"
+   "args": "bedroom OUT --size 4096 --spp 48 --mood night"
   },
   {
-   "name": "market",
+   "name": "bedroom_sunset",
    "script": "cli/build_world.py",
-   "args": "market OUT --size 4096 --spp 48"
+   "args": "bedroom OUT --size 4096 --spp 48 --mood sunset"
+  },
+  {
+   "name": "bedroom_morning",
+   "script": "cli/build_world.py",
+   "args": "bedroom OUT --size 4096 --spp 48 --mood morning"
+  },
+  {
+   "name": "market_sunset",
+   "script": "cli/build_world.py",
+   "args": "market OUT --size 4096 --spp 48 --mood sunset"
+  },
+  {
+   "name": "office_night",
+   "script": "cli/build_world.py",
+   "args": "office OUT --size 4096 --spp 48 --mood night"
+  },
+  {
+   "name": "corridor_evening",
+   "script": "cli/build_world.py",
+   "args": "corridor OUT --size 4096 --spp 48 --mood evening"
+  },
+  {
+   "name": "classroom_morning",
+   "script": "cli/build_world.py",
+   "args": "classroom OUT --size 4096 --spp 48 --mood morning"
   }
  ]
 }

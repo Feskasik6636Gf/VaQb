@@ -38,7 +38,7 @@ def screen_mat(tex_dir, k):
 
 
 def desk(x, z, rnd, k, tex_dir):
-    top = mat("#F4F1EA", 0.45, name="desk_white")
+    top = mat("#E6DED0", 0.45, name="desk_white")
     leg = mat("#8C95B5", 0.4, metal=0.4, name="desk_leg")
     divc = ["#3FB6A8", "#F2B233", "#E26D9A"][k % 3]
     objs = [box("desk", (0, 0.74, 0), (2.2, 0.05, 1.0), top, bevel=0.01)]
@@ -138,7 +138,7 @@ def walls_decor(tex_dir, rnd, interview):
     C.door((xa, 0, -0.6), facing="x", w=1.0, color="#9AA4BA", frame="#E4E8EE")
     # right wall: cabinets + framed pictures + clock
     xb = W / 2
-    cab = mat("#E9E6E0", 0.5, name="cabinet")
+    cab = mat("#D6CDBF", 0.5, name="cabinet")
     for k in range(3):
         z = -6.2 + k * 1.0
         box("cabinet", (xb - 0.25, 0.6, z), (0.5, 1.2, 0.96), cab, bevel=0.01)
@@ -176,9 +176,9 @@ def walls_decor(tex_dir, rnd, interview):
 def build(tex_dir, interview=False):
     K.reset()
     rnd = random.Random(9)
-    wall = mat("#EEE8DF", 0.85, var=0.03, var_scale=1.5, name="wall")
-    floor = K.tiles_mat("#C4BDB3", "#BAB3A9", "#A59E94", size=0.5, name="floor", rough=0.8)
-    ceil = mat("#F4F6FA", 0.9, name="ceiling")
+    wall = mat("#DDC9AE", 0.85, var=0.04, var_scale=1.5, name="wall")
+    floor = K.tiles_mat("#7F8BA3", "#75819A", "#5F6A80", size=0.5, name="floor", rough=0.9)   # carpet tiles: a light floor filled the frame with milky white
+    ceil = mat("#E4E0D8", 0.9, name="ceiling")
     xa, xb = C.shell(W, D0, D1, H, wall, floor, ceil, windows=WINS)
     box("stripe", (0, 0.06, D0 + 0.01), (W, 0.12, 0.02), mat("#5C6B8A", 0.6, name="skirt"), bevel=0)
     for s in (-1, 1):
@@ -205,9 +205,9 @@ def build(tex_dir, interview=False):
         for z in (-5.5, -2.0, 1.0):
             lamps.append(C.ceiling_panel(x, H, z, w=1.14, d=0.54, emit=4.0))
     return {
-        "name": "office_interview" if interview else "office", "tone": {"exposure": -0.3, "contrast": 1.1, "sat": 1.15}, "bounds": [xa, 0, D0, xb, H, D1],
-        "sun": {"dir": [0.35, -0.42, 0.84], "color": "#FFD6A6", "strength": 6.5, "angle": 2.5},
-        "sky": {"color": "#C6D8EE", "strength": 0.9},
+        "name": "office_interview" if interview else "office", "tone": {"exposure": -0.55, "contrast": 1.1, "sat": 1.15}, "bounds": [xa, 0, D0, xb, H, D1],
+        "sun": {"dir": [0.35, -0.42, 0.84], "color": "#FFD6A6", "strength": 5.0, "angle": 2.5},
+        "sky": {"color": "#C6D8EE", "strength": 0.7},
         "windows": wins, "lamps": [], "outside": "day",
-        "areas": [{"p": [l[0], H - 0.15, l[2]], "target": [l[0], 0, l[2]], "size": [1.1, 0.5], "w": 45, "color": "#F4F6FF"} for l in lamps],
+        "areas": [{"p": [l[0], H - 0.15, l[2]], "target": [l[0], 0, l[2]], "size": [1.1, 0.5], "w": 24, "color": "#F4F6FF"} for l in lamps],
     }

@@ -17,6 +17,12 @@ def setup(info, samples=128):
     sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Base Contrast"
+    for m in bpy.data.materials:      # time of day: e.g. ceiling panels off at night (moods.py "emit")
+        for pre, k in info.get("emit_scale", {}).items():
+            if m.name == pre or m.name.startswith(pre + "."):
+                b = m.node_tree.nodes.get("Principled BSDF") if m.use_nodes else None
+                if b:
+                    b.inputs["Emission Strength"].default_value *= k
     w = bpy.data.worlds.new("sky") if not bpy.data.worlds else bpy.data.worlds[0]
     sc.world = w
     w.use_nodes = True

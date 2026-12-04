@@ -1,5 +1,5 @@
 """Camera render of a worldforge location (look check before baking).
-  blender -b --factory-startup -P cli/world_preview.py -- classroom out.png [samples] [x,y,z lx,ly,lz fov | auto front|corner]"""
+  blender -b --factory-startup -P cli/world_preview.py -- classroom out.png [samples] [x,y,z lx,ly,lz fov | auto front|corner] [--mood night]"""
 import importlib
 import os
 import sys
@@ -9,13 +9,16 @@ while not os.path.exists(os.path.join(ROOT, "worldforge", "__init__.py")) and os
     ROOT = os.path.dirname(ROOT)       # works from cli/ (repo) and from worldforge/cli/ (skill)
 sys.path.insert(0, ROOT)
 import bpy  # noqa
-from worldforge import light  # noqa
+from worldforge import light, moods  # noqa
 
 argv = sys.argv[sys.argv.index("--") + 1:]
+mood = None
+if "--mood" in argv:
+    i = argv.index("--mood"); mood = argv[i + 1]; del argv[i:i + 2]
 room, out = argv[0], os.path.abspath(argv[1])
 spp = int(argv[2]) if len(argv) > 2 else 64
 room_mod = importlib.import_module(f"worldforge.rooms.{room}")
-info = room_mod.build(os.path.join(os.path.dirname(out), "tex_" + room))
+info = moods.apply(room_mod.build(os.path.join(os.path.dirname(out), "tex_" + room)), mood)
 from worldforge import kit as K  # noqa
 K.stamp_object_coords([o for o in bpy.context.scene.objects if o.type == 'MESH'])
 light.setup(info, spp)
