@@ -81,7 +81,7 @@ class Bodies(unittest.TestCase):
             # proportions stay inside the style range
             total = b.d["head_top"]
             self.assertGreater(total / b.H, 3.2, build)
-            self.assertLess(total / b.H, 4.6, build)
+            self.assertLess(total / b.H, style.PROPORTIONS["height_heads"][2] + 0.2, build)
 
     def test_hands(self):
         b = sk.make_body({})
