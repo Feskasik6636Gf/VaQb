@@ -1,0 +1,44 @@
+{
+ "name": "Nico",
+ "seed": 15,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "zigzag",
+  "color": "#23202A",
+  "teeth": 6,
+  "depth": 12
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "#2E9A74",
+   "accent": "#EEF5F0"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#34343E"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F4F1EC"
+  }
+ },
+ "accessories": [
+  {
+   "type": "beanie",
+   "color": "#3A72D6"
+  }
+ ],
+ "pose": "stand",
+ "expression": {
+  "preset": "nervous",
+  "mouth": "frown",
+  "fx": []
+ }
+}

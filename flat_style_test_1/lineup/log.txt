@@ -1,0 +1,6 @@
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Time: 03:14.37 (Saving: 00:00.50)
+
+wrote out/lineup/lineup.png
+
+Blender quit

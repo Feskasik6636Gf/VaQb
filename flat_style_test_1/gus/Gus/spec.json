@@ -1,0 +1,45 @@
+{
+ "name": "Gus",
+ "seed": 13,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "buzz",
+  "color": "#C3C2C8"
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "#56667F",
+   "accent": "#EEE8DE"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#2C2E3A"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#6B4428"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "shape": "round",
+   "color": "#2A2438",
+   "width": 0.19,
+   "height": 0.19
+  }
+ ],
+ "pose": "stand",
+ "expression": {
+  "preset": "happy",
+  "brow_angle": -24,
+  "mouth": "smile"
+ }
+}

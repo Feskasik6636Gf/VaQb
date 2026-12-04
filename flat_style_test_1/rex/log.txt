@@ -1,0 +1,39 @@
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Time: 00:20.25 (Saving: 00:00.08)
+
+Time: 00:18.59 (Saving: 00:00.08)
+
+Time: 00:16.65 (Saving: 00:00.08)
+
+Time: 00:18.72 (Saving: 00:00.08)
+
+Time: 00:18.20 (Saving: 00:00.08)
+
+Time: 00:16.93 (Saving: 00:00.05)
+
+Time: 00:05.64 (Saving: 00:00.02)
+
+Time: 00:04.57 (Saving: 00:00.02)
+
+Time: 00:04.57 (Saving: 00:00.02)
+
+Time: 00:04.59 (Saving: 00:00.02)
+
+Time: 00:04.59 (Saving: 00:00.02)
+
+Time: 00:04.59 (Saving: 00:00.02)
+
+Time: 00:04.62 (Saving: 00:00.02)
+
+Time: 00:04.59 (Saving: 00:00.02)
+
+Time: 00:04.59 (Saving: 00:00.02)
+
+Time: 00:04.58 (Saving: 00:00.02)
+
+Time: 00:04.59 (Saving: 00:00.02)
+
+Time: 00:04.60 (Saving: 00:00.02)
+
+== Rex: PASS  137 pass / 0 warn / 0 fail  (178s)
+TOTAL: 1/1 characters passed QA
