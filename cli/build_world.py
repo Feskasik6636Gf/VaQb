@@ -32,8 +32,9 @@ tone = {"exposure": -0.2, "contrast": 1.1, "sat": 1.12, **info.get("tone", {})} 
 for k in ("exposure", "contrast", "sat"):
     if opt["--" + k] is not None:
         tone[k] = opt["--" + k]
-info["tone"] = tone
 jpg = bake.tonemap(dn, os.path.join(work, "lightmap.jpg"), tone["exposure"], tone["contrast"], tone["sat"], opt["--out-size"] or None)
+tone["exposure"] = round(bake.tonemap.used, 3)     # the clip guard may have darkened it
+info["tone"] = tone
 bpy.context.window.scene = bpy.data.scenes["Scene"] if bpy.context.window else None
 bake.export(objs, jpg, out, info)
 print("WORLD_OK", out)

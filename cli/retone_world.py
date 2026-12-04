@@ -21,6 +21,6 @@ wj = os.path.join(root, room, "world.json")      # remember the tone with the lo
 if os.path.exists(wj):
     import json
     info = json.load(open(wj))
-    info["tone"] = {"exposure": opt["--exposure"], "contrast": opt["--contrast"], "sat": opt["--sat"]}
+    info["tone"] = {"exposure": round(bake.tonemap.used, 3), "contrast": opt["--contrast"], "sat": opt["--sat"]}
     json.dump(info, open(wj, "w"), indent=1)
 print("RETONE_OK")

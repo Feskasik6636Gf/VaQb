@@ -169,20 +169,33 @@ def denoise(raw, size):
     return out
 
 
+CLIP_MAX = 0.03      # max share of near-white texels in a lightmap (see tools/world_grade.py for the in-film check)
+
+
 def tonemap(exr, out_jpg, exposure=0.0, contrast=1.0, sat=1.0, size_out=None):
     from PIL import Image
     im = bpy.data.images.load(exr, check_existing=False)
     w, h = im.size
     px = np.empty(w * h * 4, dtype=np.float32)
     im.pixels.foreach_get(px)
-    c = px.reshape(h, w, 4)[::-1, :, :3] * (2.0 ** exposure)
-    # filmic (ACES fitted, Narkowicz) — soft highlights like the reference renders
-    a, b_, c2, d, e = 2.51, 0.03, 2.43, 0.59, 0.14
-    t = np.clip((c * (a * c + b_)) / (c * (c2 * c + d) + e), 0, 1)
-    lum = (t * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
-    t = np.clip(lum + (t - lum) * sat, 0, 1)
-    t = np.clip(0.5 + (t - 0.5) * contrast, 0, 1)
-    srgb = np.where(t <= 0.0031308, 12.92 * t, 1.055 * np.power(t, 1 / 2.4) - 0.055)
+    base = px.reshape(h, w, 4)[::-1, :, :3]
+    used = (base.sum(-1) > 1e-4)                  # only real texels (not the empty atlas gaps)
+    for _ in range(8):
+        c = base * (2.0 ** exposure)
+        # filmic (ACES fitted, Narkowicz) — soft highlights like the reference renders
+        a, b_, c2, d, e = 2.51, 0.03, 2.43, 0.59, 0.14
+        t = np.clip((c * (a * c + b_)) / (c * (c2 * c + d) + e), 0, 1)
+        lum = (t * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
+        t = np.clip(lum + (t - lum) * sat, 0, 1)
+        t = np.clip(0.5 + (t - 0.5) * contrast, 0, 1)
+        srgb = np.where(t <= 0.0031308, 12.92 * t, 1.055 * np.power(t, 1 / 2.4) - 0.055)
+        # clip guard: a washed-out lightmap (too many near-white texels) loses colour in the film — darken until it fits
+        hot = float(((srgb * [0.2126, 0.7152, 0.0722]).sum(-1) > 0.92)[used].mean()) if used.any() else 0.0
+        if hot <= CLIP_MAX:
+            break
+        print(f"[bake] clip guard: {hot * 100:.1f}% texels near white at exposure {exposure:+.2f} -> {exposure - 0.15:+.2f}")
+        exposure -= 0.15
+    tonemap.used = exposure
     img = Image.fromarray((srgb * 255 + 0.5).astype(np.uint8))
     if size_out and size_out != w:
         img = img.resize((size_out, size_out), Image.LANCZOS)
