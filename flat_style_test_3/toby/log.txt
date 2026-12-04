@@ -1,0 +1,41 @@
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Time: 00:17.27 (Saving: 00:00.07)
+
+Time: 00:15.43 (Saving: 00:00.07)
+
+Time: 00:13.80 (Saving: 00:00.07)
+
+Time: 00:15.60 (Saving: 00:00.07)
+
+Time: 00:15.03 (Saving: 00:00.07)
+
+Time: 00:14.41 (Saving: 00:00.04)
+
+Time: 00:04.77 (Saving: 00:00.02)
+
+Time: 00:03.86 (Saving: 00:00.02)
+
+Time: 00:03.89 (Saving: 00:00.02)
+
+Time: 00:03.91 (Saving: 00:00.02)
+
+Time: 00:03.90 (Saving: 00:00.02)
+
+Time: 00:03.89 (Saving: 00:00.02)
+
+Time: 00:03.88 (Saving: 00:00.02)
+
+Time: 00:03.88 (Saving: 00:00.02)
+
+Time: 00:03.84 (Saving: 00:00.02)
+
+Time: 00:03.86 (Saving: 00:00.02)
+
+Time: 00:03.87 (Saving: 00:00.01)
+
+Time: 00:03.83 (Saving: 00:00.02)
+
+== Toby: FAIL  149 pass / 0 warn / 2 fail  (150s)
+    FAIL symmetry outer 0.0015 <= 0.0013 
+    FAIL symmetry outer 0.0015 <= 0.0013 
+TOTAL: 0/1 characters passed QA
