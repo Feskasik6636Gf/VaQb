@@ -1,0 +1,33 @@
+{
+ "name": "Rex_wave",
+ "seed": 11,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "messy",
+  "color": "chestnut"
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "#DE3340",
+   "accent": "#F4F0EA"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#2B2730"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#D9303A"
+  }
+ },
+ "accessories": [],
+ "pose": "wave",
+ "expression": "joy"
+}
