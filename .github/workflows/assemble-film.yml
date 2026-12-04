@@ -1,0 +1,37 @@
+name: assemble-film
+on:
+  push:
+    branches: [ccr-7ec83a39-5m3iyk]
+    paths: ['.github/workflows/assemble-film.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: part-*
+          merge-multiple: true
+          run-id: 47412161060
+          github-token: ${{ github.token }}
+      - name: Concat + audio
+        run: |
+          ls parts | sort -V > /tmp/l.txt
+          wc -l /tmp/l.txt
+          sed 's#^#file '"'"'parts/#; s#$#'"'"'#' /tmp/l.txt > list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -i film/audio/mix.mp3 -c:v copy -c:a aac -b:a 192k -shortest film_full.mp4
+          ffmpeg -y -i film_full.mp4 -vf scale=1280:720 -c:v libx264 -preset veryfast -b:v 380k -maxrate 450k -bufsize 900k -c:a aac -b:a 48k -ac 1 film_phone.mp4
+          ls -la film_full.mp4 film_phone.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film
+          path: |
+            film_full.mp4
+            film_phone.mp4
+          retention-days: 14
