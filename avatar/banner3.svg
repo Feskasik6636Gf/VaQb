@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<defs>
+<radialGradient id="bg" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#f9cb45"/><stop offset="0.3" stop-color="#f39a2f"/><stop offset="0.65" stop-color="#e95b29"/><stop offset="1" stop-color="#df3d22"/></radialGradient>
+<filter id="blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="sh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#3a0c00" flood-opacity="0.6"/></filter>
+</defs>
+<rect width="2560" height="1440" fill="url(#bg)"/>
+<g fill="#f7b236" opacity="0.38" filter="url(#blur)"><path d="M1280 720L4464 1039L4209 2008Z"/><path d="M1280 720L3668 2850L2893 3484Z"/><path d="M1280 720L1960 3847L961 3904Z"/><path d="M1280 720L-8 3649L-850 3108Z"/><path d="M1280 720L-1484 2333L-1847 1400Z"/><path d="M1280 720L-1904 401L-1649 -568Z"/><path d="M1280 720L-1108 -1410L-333 -2044Z"/><path d="M1280 720L600 -2407L1599 -2464Z"/><path d="M1280 720L2568 -2209L3410 -1668Z"/><path d="M1280 720L4044 -893L4407 40Z"/></g>
+<g font-family="Inter, DejaVu Sans, sans-serif" font-weight="900" font-size="440" text-anchor="middle" stroke="#1b0c06" stroke-width="34" stroke-linejoin="round" paint-order="stroke" filter="url(#sh)">
+<text x="1280" y="885" transform="translate(1280 0) scale(0.92 1) translate(-1280 0)"><tspan fill="#ffffff">WHO</tspan><tspan fill="#ffd21f">?</tspan></text>
+</g>
+</svg>
