@@ -4,6 +4,9 @@ on:
     branches: [ccr-7ec83a39-5m3iyk]
     paths: ['.github/workflows/render-film.yml', 'film/src/**']
   workflow_dispatch:
+concurrency:
+  group: render-film
+  cancel-in-progress: true
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -58,7 +61,7 @@ jobs:
         with: {path: parts, pattern: part-*, merge-multiple: true}
       - name: Concat + audio
         run: |
-          ls parts | sort > /tmp/l.txt
+          ls parts | sort -V > /tmp/l.txt
           sed 's#^#file '"'"'parts/#; s#$#'"'"'#' /tmp/l.txt > list.txt
           cat list.txt | head -3
           ffmpeg -y -f concat -safe 0 -i list.txt -i film/audio/mix.mp3 -c:v copy -c:a aac -b:a 192k -shortest film_full.mp4
