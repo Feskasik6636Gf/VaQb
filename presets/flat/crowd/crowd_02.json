@@ -1,0 +1,39 @@
+{
+ "name": "Crowd 2",
+ "seed": 101,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "zigzag",
+  "color": "#1F1C24",
+  "strokes": 0.8,
+  "teeth": 6,
+  "depth": 14
+ },
+ "outfit": {
+  "top": {
+   "type": "polo",
+   "color": "#2F6FD6"
+  },
+  "outer": {
+   "type": "jacket",
+   "color": "#E03A3A"
+  },
+  "bottom": {
+   "type": "jeans",
+   "color": "#24396E"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#F4F1EC"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

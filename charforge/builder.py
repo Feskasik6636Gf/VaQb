@@ -102,6 +102,9 @@ class MaterialBank:
         ptype = pat["type"] if pat else None
         role = {"image": "face", "strands": "hair"}.get(ptype, "skin" if tint is not None else "cloth")
         m = sh.toon(f"{self.prefix}_{len(self.cache)}", col, shadow_tint=tint, base_socket_fn=fn, role=role)
+        m["cf_spec"] = json.dumps({"color": list(col[:3]), "tint": list(tint) if tint else None, "role": role,
+                                   "pattern": {k: (list(v) if isinstance(v, tuple) else v) for k, v in (pat or {}).items()
+                                               if k != "image"} or None})
         self.cache[key] = m
         return m
 
@@ -312,7 +315,8 @@ def build(spec_in: dict, location=(0, 0, 0), name=None, workdir=None) -> Charact
         bones["root_loc"] = rl
         sk.apply_pose(rig, bones)
     rig.location = location
-    meta = {"expression": expr_name, "pose": spec.get("pose"), "workdir": workdir,
+    meta = {"expression": expr_name, "pose": spec.get("pose"), "workdir": workdir, "materials": mb.cache,
+            "mat_specs": {m.name: k for k, m in mb.cache.items()},
             "face_image": bimg, "face_path": path, "identity": ident}
     ch = Character(spec, b, rig, objs, coll, meta)
     if spec.get("pose_fix", True):

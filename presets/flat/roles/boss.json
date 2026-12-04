@@ -1,0 +1,39 @@
+{
+ "name": "Boss",
+ "seed": 34,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "side_part",
+  "color": "#2A1E18",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "#F4F1EA",
+   "tie": true,
+   "tie_color": "#D9534F"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#2C3142"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#1E1E22"
+  },
+  "outer": {
+   "type": "jacket",
+   "color": "#3D4459"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

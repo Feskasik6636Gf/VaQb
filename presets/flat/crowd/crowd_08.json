@@ -1,0 +1,46 @@
+{
+ "name": "Crowd 8",
+ "seed": 107,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "ponytail",
+  "color": "#C4652E",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "tshirt",
+   "color": "#2BB3B0",
+   "pattern": {
+    "type": "stripes",
+    "color2": "#E03A3A",
+    "freq": 6
+   }
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#3E3A46"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#4A2E1C"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "shape": "round",
+   "color": "#7A3E1E",
+   "width": 0.24,
+   "height": 0.18
+  }
+ ],
+ "pose": "stand",
+ "expression": "neutral"
+}

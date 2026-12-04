@@ -1,0 +1,33 @@
+{
+ "name": "Crowd 9",
+ "seed": 108,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "bun",
+  "color": "#E8C25A",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "hoodie",
+   "color": "#2BB3B0"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#5A6070"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#4A2E1C"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

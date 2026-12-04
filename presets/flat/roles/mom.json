@@ -1,0 +1,33 @@
+{
+ "name": "Mom",
+ "seed": 32,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "bob",
+  "color": "#3B2418",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "sweater",
+   "color": "#8F5FB8"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#3A3550"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#4A3030"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

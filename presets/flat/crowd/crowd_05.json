@@ -1,0 +1,43 @@
+{
+ "name": "Crowd 5",
+ "seed": 104,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": false
+ },
+ "hair": {
+  "style": "long",
+  "color": "#9E9AA0",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "#2BB3B0",
+   "tie": true,
+   "tie_color": "#2F6FD6"
+  },
+  "bottom": {
+   "type": "shorts",
+   "color": "#C9A46A"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#E03A3A"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "shape": "square",
+   "color": "#7A3E1E",
+   "width": 0.24,
+   "height": 0.18
+  }
+ ],
+ "pose": "stand",
+ "expression": "neutral"
+}

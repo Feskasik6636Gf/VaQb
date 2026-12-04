@@ -1,0 +1,47 @@
+{
+ "name": "Crowd 6",
+ "seed": 105,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "bun",
+  "color": "#8A4A2A",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "#2F6FD6",
+   "tie": true,
+   "tie_color": "#E03A3A"
+  },
+  "outer": {
+   "type": "jacket",
+   "color": "#2E4C8F"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#5A6070"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#2F2C38"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "shape": "round",
+   "color": "#7A3E1E",
+   "width": 0.24,
+   "height": 0.18
+  }
+ ],
+ "pose": "stand",
+ "expression": "neutral"
+}

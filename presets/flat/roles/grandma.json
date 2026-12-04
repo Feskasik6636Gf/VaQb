@@ -1,0 +1,41 @@
+{
+ "name": "Grandma",
+ "seed": 35,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "bun",
+  "color": "#C9C2BA",
+  "strokes": 0.5
+ },
+ "outfit": {
+  "top": {
+   "type": "sweater",
+   "color": "#C96F86"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#4D4560"
+  },
+  "shoes": {
+   "type": "boot",
+   "color": "#5A3B3B"
+  }
+ },
+ "accessories": [
+  {
+   "type": "glasses",
+   "shape": "round",
+   "color": "#7A3E1E",
+   "width": 0.24,
+   "height": 0.18
+  }
+ ],
+ "pose": "stand",
+ "expression": "neutral"
+}

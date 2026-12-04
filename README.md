@@ -33,6 +33,15 @@ python3 -m unittest discover -s tests
 На выходе для каждого персонажа (`out/<name>/`): `turnaround.png` (5 ракурсов), `closeup.png`,
 `expressions.png`, `qa_report.md` / `qa_report.json`, `spec.json`. Код возврата 1, если QA нашёл брак.
 
+## Экспорт для веба / скила what-if-world
+```bash
+# модель GLB со скелетом + лица по 15 эмоциям + char.json (материалы, контур) для Three.js
+blender -b --factory-startup -P cli/export_web.py -- out/web presets/flat/toby.json --subdiv 0
+python3 cli/make_crowd.py 12 7          # массовка в flat-облике → presets/flat/crowd/
+```
+Готовый скил с 29 персонажами и генератором новых: `deliverables/what-if-world.skill` (персонажи — `references/CHARACTERS.md` внутри).
+Роли для скила (мама, учитель, босс, бабушка…) — `presets/flat/roles/`.
+
 ## Пример результата
 
 Лист ракурсов (выход `make_character.py`, QA: PASS — [отчёт](docs/img/ivy_qa_report.md)):

@@ -1,0 +1,35 @@
+{
+ "name": "Crowd 12",
+ "seed": 111,
+ "body": {
+  "build": "lanky"
+ },
+ "skin": "porcelain",
+ "face": {
+  "blush": true
+ },
+ "hair": {
+  "style": "side_part",
+  "color": "#D8D4CE",
+  "strokes": 0.6
+ },
+ "outfit": {
+  "top": {
+   "type": "shirt",
+   "color": "#E03A3A",
+   "tie": true,
+   "tie_color": "#1F2A44"
+  },
+  "bottom": {
+   "type": "pants",
+   "color": "#5A6070"
+  },
+  "shoes": {
+   "type": "sneaker",
+   "color": "#2F2C38"
+  }
+ },
+ "accessories": [],
+ "pose": "stand",
+ "expression": "neutral"
+}

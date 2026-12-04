@@ -9,6 +9,8 @@ Axes: +X = character's left, -Y = forward, +Z = up.
 POSES = {
     "rest": dict(bones={}, hands=("relaxed", "relaxed")),
     # flat-cartoon catalogue stance: arms hang close to the body, feet turned out
+    # bind pose for web export (no bone rotations): poses are applied by the web player
+    "rest": dict(bones={}, hands=("relaxed", "relaxed")),
     "stand": dict(bones={
         "upper_arm.L": [0, 7, 0], "upper_arm.R": [0, -7, 0],
         "forearm.L": [-4, 0, 0], "forearm.R": [-4, 0, 0],
