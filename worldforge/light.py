@@ -31,15 +31,47 @@ def setup(info, samples=128):
     sun.data.angle = math.radians(s.get("angle", 3))
     sun.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(sun)
-    for wnd in info.get("windows", []):     # portals: sky light comes in through the windows (less noise)
+    if s.get("strength", 0) <= 0:
+        sun.data.energy = 0.0
+    for wnd in norm_windows(info.get("windows", [])):     # portals: sky light comes in through the windows (less noise)
         pl = bpy.data.objects.new("portal", bpy.data.lights.new("portal", "AREA"))
         pl.data.cycles.is_portal = True
         pl.data.shape = "RECTANGLE"
+        n = Vector(wnd["n"])
+        horiz = abs(n.x) > 0.5
         pl.data.size = wnd["w"]
-        pl.data.size_y = wnd["y1"] - wnd["y0"]
-        pl.location = P(wnd["x"] + 0.12, (wnd["y0"] + wnd["y1"]) / 2, wnd["z"])
-        pl.rotation_euler = Vector((-1, 0, 0)).to_track_quat("-Z", "Y").to_euler()   # facing into the room (-x)
+        pl.data.size_y = wnd["h"]
+        c = Vector(wnd["c"]) - n * 0.12
+        pl.location = P(*c)
+        d = Vector(P(*n))
+        pl.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
         sc.collection.objects.link(pl)
+    for q in info.get("points", []):
+        o = bpy.data.objects.new("pt", bpy.data.lights.new("pt", "POINT"))
+        o.data.energy = q["w"]
+        o.data.color = srgb(q.get("color", "#FFE2B8"))[:3]
+        o.data.shadow_soft_size = q.get("r", 0.1)
+        o.location = P(*q["p"])
+        sc.collection.objects.link(o)
+    for q in info.get("spots", []):
+        o = bpy.data.objects.new("spot", bpy.data.lights.new("spot", "SPOT"))
+        o.data.energy = q["w"]
+        o.data.color = srgb(q.get("color", "#F4F6FF"))[:3]
+        o.data.spot_size = math.radians(q.get("angle", 50))
+        o.data.spot_blend = 0.4
+        o.data.shadow_soft_size = q.get("r", 0.5)
+        o.location = P(*q["p"])
+        o.rotation_euler = (Vector(P(*q["target"])) - Vector(P(*q["p"]))).to_track_quat("-Z", "Y").to_euler()
+        sc.collection.objects.link(o)
+    for q in info.get("areas", []):
+        o = bpy.data.objects.new("area", bpy.data.lights.new("area", "AREA"))
+        o.data.shape = "RECTANGLE"
+        o.data.size, o.data.size_y = q.get("size", [1, 1])
+        o.data.energy = q["w"]
+        o.data.color = srgb(q.get("color", "#FFF1DC"))[:3]
+        o.location = P(*q["p"])
+        o.rotation_euler = (Vector(P(*q["target"])) - Vector(P(*q["p"]))).to_track_quat("-Z", "Y").to_euler()
+        sc.collection.objects.link(o)
     for (x, y, z) in info.get("lamps", []):
         a = bpy.data.objects.new("lamp", bpy.data.lights.new("lamp", "AREA"))
         a.data.shape = "RECTANGLE"
@@ -49,6 +81,17 @@ def setup(info, samples=128):
         a.location = P(x, y, z)
         sc.collection.objects.link(a)       # area lights point down (-Z) by default
     return sun
+
+
+def norm_windows(ws):
+    """Windows as {c: centre, n: inward normal, w, h}; the old classroom form {x, z, w, y0, y1} is a right-wall window."""
+    out = []
+    for w in ws:
+        if "c" in w:
+            out.append(w)
+        else:
+            out.append({"c": [w["x"], (w["y0"] + w["y1"]) / 2, w["z"]], "n": [-1, 0, 0], "w": w["w"], "h": w["y1"] - w["y0"]})
+    return out
 
 
 def camera(pos, look, fov_v=46, w=1280, h=720):

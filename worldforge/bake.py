@@ -65,10 +65,13 @@ def prepare(info):
         me.uv_layers["UVMap"].active_render = True
     objs = [o for o in objs if len(o.data.polygons)]
     K.stamp_object_coords(objs)
+    dens = {**LOW_DENSITY, **info.get("low_density", {})}     # per-room: e.g. {"ground": 0.5, "house": 0.6}
     for o in objs:
         me = o.data
         at = me.attributes.new("wf_dens", "FLOAT", "FACE")
-        at.data.foreach_set("value", [LOW_DENSITY.get(o.name.rsplit("_", 1)[0], 1.0)] * len(me.polygons))
+        base = o.name.rsplit("_", 1)[0]
+        k = next((v for kk, v in dens.items() if base == kk or base.startswith(kk + "_")), 1.0)   # "house" covers house_win ...
+        at.data.foreach_set("value", [k] * len(me.polygons))
     print(f"[bake] {len(objs)} objects, removed {n_del} outside faces")
     _select(objs)
     bpy.ops.object.join()
