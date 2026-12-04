@@ -33,6 +33,16 @@ python3 -m unittest discover -s tests
 На выходе для каждого персонажа (`out/<name>/`): `turnaround.png` (5 ракурсов), `closeup.png`,
 `expressions.png`, `qa_report.md` / `qa_report.json`, `spec.json`. Код возврата 1, если QA нашёл брак.
 
+## Пример результата
+
+Лист ракурсов (выход `make_character.py`, QA: PASS — [отчёт](docs/img/ivy_qa_report.md)):
+
+![turnaround](docs/img/ivy_turnaround.png)
+
+Лист эмоций (лицо меняется без пересборки модели):
+
+![expressions](docs/img/juno_expressions.png)
+
 ## Что внутри
 
 - **Тела:** 5 телосложений, рост 3.3–4.4 головы, 7 тонов кожи, 7 форм кисти.
