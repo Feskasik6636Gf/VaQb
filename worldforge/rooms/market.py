@@ -187,9 +187,9 @@ def cafe(p, rnd):
 def build(tex_dir):
     K.reset()
     rnd = random.Random(11)
-    ground = K.tiles_mat("#D8CFC2", "#CEC4B5", "#A89E90", size=0.5, name="ground")
+    ground = K.tiles_mat("#C4B8A6", "#B8AC99", "#958A7A", size=0.5, name="ground")
     box("ground", (0, -0.05, (Z0 + Z1) / 2), (X1 - X0, 0.1, Z1 - Z0), ground, bevel=0)
-    box("ground_walk", (0, 0.06, -8.9), (X1 - X0, 0.12, 2.4), mat("#C9C2B6", 0.8, var=0.05, var_scale=3, name="ground_walk"), bevel=0)
+    box("ground_walk", (0, 0.06, -8.9), (X1 - X0, 0.12, 2.4), mat("#B5AC9D", 0.8, var=0.05, var_scale=3, name="ground_walk"), bevel=0)
     box("ground_curb", (0, 0.07, -7.66), (X1 - X0, 0.14, 0.12), mat("#B0A898", 0.7, name="curb"), bevel=0.01)
     cols = ["#E9B28A", "#9FB7D9", "#E8D6A8", "#C49BC8", "#9FD1B8", "#E99A8A"]
     for i, x in enumerate([-9, -5.5, -2, 1.5, 5, 8.5]):
@@ -220,6 +220,12 @@ def build(tex_dir):
         box("planter", (x, 0.35, -7.95), (0.9, 0.46, 0.4), mat("#C9714B", 0.6, name="planter"), bevel=0.02)
         for q in range(6):
             sphere("bush", (x - 0.35 + q * 0.14, 0.62, -7.95), 0.12, mat("#4F9E5A", 0.6, var=0.1, var_scale=8, name="leaf"), seg=12)
+    # street details on the open ground (flat: people can walk over them)
+    cyl("ground_manhole", (2.6, 0.006, 1.2), 0.38, 0.012, mat("#5C5A58", 0.6, name="manhole"), seg=32, bevel=0)
+    cyl("ground_manhole_ring", (2.6, 0.01, 1.2), 0.3, 0.012, mat("#6E6B68", 0.6, name="manhole2"), seg=32, bevel=0)
+    for k in range(7):
+        x, z = rnd.uniform(-9, 9), rnd.uniform(-6.5, 4.5)
+        box("ground_leaf", (x, 0.004, z), (0.08, 0.004, 0.05), mat(["#E0A03C", "#C9714B"][k % 2], 0.8, name="leaf_dry"), bevel=0, rot=rnd.uniform(0, 3))
     # bench by the tree
     wood = mat("#8C5E3C", 0.5, var=0.08, var_scale=3, name="bench_wood")
     for k in range(3):
@@ -227,7 +233,7 @@ def build(tex_dir):
     for sx in (-0.7, 0.7):
         box("bench_leg", (-7.0 + sx, 0.22, -6.3), (0.05, 0.44, 0.34), mat("#3A3D46", 0.4, metal=0.5), bevel=0.006)
     return {
-        "name": "market", "bounds": [X0, 0, Z0, X1, TOP, Z1],
+        "name": "market", "tone": {"exposure": -0.6, "contrast": 1.15, "sat": 1.25}, "bounds": [X0, 0, Z0, X1, TOP, Z1],
         "sun": {"dir": [0.5, -0.66, -0.56], "color": "#FFE4BC", "strength": 4.2, "angle": 2.0},
         "sky": {"color": "#BCD6F0", "strength": 1.1},
         "windows": [], "lamps": [], "outside": "none",

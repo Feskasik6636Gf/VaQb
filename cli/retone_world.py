@@ -3,7 +3,9 @@
 import os
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.abspath(__file__))
+while not os.path.exists(os.path.join(ROOT, "worldforge", "__init__.py")) and os.path.dirname(ROOT) != ROOT:
+    ROOT = os.path.dirname(ROOT)       # works from cli/ (repo) and from worldforge/cli/ (skill)
 sys.path.insert(0, ROOT)
 from worldforge import bake  # noqa
 
@@ -15,4 +17,10 @@ for k in list(opt):
 root, room = os.path.abspath(argv[0]), argv[1]
 dn = os.path.join(root, "_work_" + room, "lightmap_dn.exr")
 bake.tonemap(dn, os.path.join(root, room, "lightmap.jpg"), opt["--exposure"], opt["--contrast"], opt["--sat"], opt["--out-size"] or None)
+wj = os.path.join(root, room, "world.json")      # remember the tone with the location
+if os.path.exists(wj):
+    import json
+    info = json.load(open(wj))
+    info["tone"] = {"exposure": opt["--exposure"], "contrast": opt["--contrast"], "sat": opt["--sat"]}
+    json.dump(info, open(wj, "w"), indent=1)
 print("RETONE_OK")

@@ -144,7 +144,7 @@ def build(tex_dir):
         spots.append({"p": [x, 12.8, -13.2], "target": [x * 0.2, 0, -2.0], "w": 50000, "color": "#F4F6FF", "angle": 70, "r": 1.0})
         spots.append({"p": [x * 0.8, 14, 12], "target": [0, 1.5, -9], "w": 18000, "color": "#FFF2DE", "angle": 60, "r": 1.0})
     return {
-        "name": "stadium", "bounds": [X0, 0, Z0, X1, TOP, Z1],
+        "name": "stadium", "tone": {"exposure": -0.1, "contrast": 1.1, "sat": 1.15}, "bounds": [X0, 0, Z0, X1, TOP, Z1],
         "sun": {"dir": [0, -1, 0], "color": "#FFFFFF", "strength": 0},
         "sky": {"color": "#1C2347", "strength": 0.25},
         "windows": [], "lamps": [], "outside": "none",

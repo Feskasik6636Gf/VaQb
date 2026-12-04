@@ -177,7 +177,11 @@ def tri(name, pts, m):
     """Single triangle through 3 skill points (flags, pennants). Two-sided in Cycles."""
     import bpy
     me = bpy.data.meshes.new(name)
-    me.from_pydata([K.P(*q) for q in pts], [], [(0, 1, 2)])
+    # two faces (front + back): the baked model is drawn one-sided in the film
+    from mathutils import Vector
+    a, b, c = (Vector(K.P(*q)) for q in pts)
+    n = (b - a).cross(c - a).normalized() * 0.003          # back face 3 mm behind: no coplanar faces in the bake
+    me.from_pydata([a, b, c, a - n, b - n, c - n], [], [(0, 1, 2), (3, 5, 4)])
     me.uv_layers.new(name="UVMap")
     return K._obj(name, me, m)
 

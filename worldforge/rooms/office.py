@@ -205,7 +205,7 @@ def build(tex_dir, interview=False):
         for z in (-5.5, -2.0, 1.0):
             lamps.append(C.ceiling_panel(x, H, z, w=1.14, d=0.54, emit=4.0))
     return {
-        "name": "office_interview" if interview else "office", "bounds": [xa, 0, D0, xb, H, D1],
+        "name": "office_interview" if interview else "office", "tone": {"exposure": -0.3, "contrast": 1.1, "sat": 1.15}, "bounds": [xa, 0, D0, xb, H, D1],
         "sun": {"dir": [0.35, -0.42, 0.84], "color": "#FFD6A6", "strength": 6.5, "angle": 2.5},
         "sky": {"color": "#C6D8EE", "strength": 0.9},
         "windows": wins, "lamps": [], "outside": "day",

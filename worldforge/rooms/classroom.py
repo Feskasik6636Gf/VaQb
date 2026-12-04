@@ -393,7 +393,7 @@ def build(tex_dir):
     for x, z, c in [(-3.9, -3.25, "#3F7FD9"), (0.6, -1.35, "#E8574A"), (2.8, -3.25, "#46B37B"), (-1.6, 0.55, "#9B6BD3"), (4.0, 0.55, "#F2B233"), (-3.0, 0.55, "#3FB6A8")]:
         backpack(x, z, c, rnd.uniform(-0.6, 0.6))
     return {
-        "name": "classroom", "bounds": [-W / 2, 0, D0, W / 2, H, D1],
+        "name": "classroom", "tone": {"exposure": -0.1, "contrast": 1.08, "sat": 1.1}, "bounds": [-W / 2, 0, D0, W / 2, H, D1],
         "sun": {"dir": [-0.84, -0.33, -0.43], "color": "#FFC07A", "strength": 9.0, "angle": 2.5},
         "sky": {"color": "#B9CCE6", "strength": 0.55}, "lamp_w": 9,
         "lamps": lamps, "windows": [{"x": W / 2, "z": z, "w": WIN_W, "y0": SILL, "y1": WIN_TOP} for z in WIN_Z],

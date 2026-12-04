@@ -191,7 +191,7 @@ def build(tex_dir):
     C.clock((-3.2, 2.55, Z1 + 0.01), r=0.2)
     sky, sky_s = C.sky_tint("day")
     return {
-        "name": "corridor", "bounds": [-XH, 0, D0, XH, H, D1],
+        "name": "corridor", "tone": {"exposure": -0.35, "contrast": 1.12, "sat": 1.18}, "bounds": [-XH, 0, D0, XH, H, D1],
         "sun": {"dir": [0.22, -0.4, 0.89], "color": "#FFC98E", "strength": 8.0, "angle": 2.5},
         "sky": {"color": sky, "strength": sky_s},
         "windows": [wi], "lamps": [], "outside": "day",

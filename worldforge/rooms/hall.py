@@ -164,7 +164,7 @@ def build(tex_dir):
             box("piano_stool", (0, 0.25, 0.9), (0.6, 0.5, 0.35), pm, bevel=0.02)]
     K.group(objs, (-8.8, 0, -11.2), math.pi / 2)
     return {
-        "name": "hall", "bounds": [xa, 0, D0, xb, H, D1],
+        "name": "hall", "tone": {"exposure": -0.3, "contrast": 1.1, "sat": 1.15}, "bounds": [xa, 0, D0, xb, H, D1],
         "sun": {"dir": [0.78, -0.5, 0.36], "color": "#FFCF96", "strength": 7.0, "angle": 2.5},
         "sky": {"color": "#C9DAEE", "strength": 0.75},
         "windows": wins, "lamps": [], "outside": "day",

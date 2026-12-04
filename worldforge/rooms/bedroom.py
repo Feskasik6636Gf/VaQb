@@ -159,7 +159,7 @@ def build(tex_dir):
     C.clock((3.4, 3.0, D0 + 0.02), r=0.18)
     box("ceiling_lamp", (0, H - 0.06, -2.5), (0.6, 0.08, 0.6), mat("#FFF4DE", 0.3, emit=3.0, name="lamp"), bevel=0.03, seg=3)
     return {
-        "name": "bedroom", "bounds": [xa, 0, D0, xb, H, D1],
+        "name": "bedroom", "tone": {"exposure": -0.15, "contrast": 1.1, "sat": 1.12}, "bounds": [xa, 0, D0, xb, H, D1],
         "sun": {"dir": [-0.35, -0.42, 0.84], "color": "#FFC48A", "strength": 7.5, "angle": 2.5},
         "sky": {"color": "#F2D2BC", "strength": 0.9},
         "windows": [wi], "lamps": [], "outside": "morning",
