@@ -1,0 +1,18 @@
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Time: 00:10.27 (Saving: 00:00.09)
+
+[bake] 301 objects, removed 58 outside faces
+Info: Baking map saved to internal image, save it externally or pack it
+[bake] 4096px x 48spp: 594s
+[bake] denoise 10s
+[bake] auto exposure: median 0.27 -> exposure -1.49 (room file said +0.00)
+INFO Draco mesh compression is available, use library at /home/runner/blender/4.2/python/lib/python3.11/site-packages/libextern_draco.so
+15:09:27 | INFO: Starting glTF 2.0 export
+15:09:27 | INFO: Extracting primitive: floor
+15:09:27 | INFO: Primitives created: 1
+15:09:27 | INFO: Finished glTF 2.0 export in 0.014175653457641602 s
+
+[bake] /home/runner/work/VaQb/VaQb/out/dining/dining/model.glb: 0.86 MB, 18831 faces
+WORLD_OK /home/runner/work/VaQb/VaQb/out/dining/dining
+
+Blender quit

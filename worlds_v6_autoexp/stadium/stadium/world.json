@@ -1,0 +1,109 @@
+{
+ "name": "stadium",
+ "mood": "night",
+ "lightmap_med": 0.24,
+ "tone": {
+  "exposure": 0.144,
+  "contrast": 1.1,
+  "sat": 1.15
+ },
+ "bounds": [
+  -18.0,
+  0,
+  -21.0,
+  18.0,
+  20.0,
+  10.0
+ ],
+ "sun": {
+  "dir": [
+   0,
+   -1,
+   0
+  ],
+  "color": "#FFFFFF",
+  "strength": 0
+ },
+ "sky": {
+  "color": "#1C2347",
+  "strength": 0.25
+ },
+ "windows": [],
+ "lamps": [],
+ "outside": "none",
+ "backdrop": {
+  "kind": "night",
+  "z": -24.0
+ },
+ "spots": [
+  {
+   "p": [
+    -13,
+    12.8,
+    -13.2
+   ],
+   "target": [
+    -2.6,
+    0,
+    -2.0
+   ],
+   "w": 50000,
+   "color": "#F4F6FF",
+   "angle": 70,
+   "r": 1.0
+  },
+  {
+   "p": [
+    -10.4,
+    14,
+    12
+   ],
+   "target": [
+    0,
+    1.5,
+    -9
+   ],
+   "w": 18000,
+   "color": "#FFF2DE",
+   "angle": 60,
+   "r": 1.0
+  },
+  {
+   "p": [
+    13,
+    12.8,
+    -13.2
+   ],
+   "target": [
+    2.6,
+    0,
+    -2.0
+   ],
+   "w": 50000,
+   "color": "#F4F6FF",
+   "angle": 70,
+   "r": 1.0
+  },
+  {
+   "p": [
+    10.4,
+    14,
+    12
+   ],
+   "target": [
+    0,
+    1.5,
+    -9
+   ],
+   "w": 18000,
+   "color": "#FFF2DE",
+   "angle": 60,
+   "r": 1.0
+  }
+ ],
+ "low_density": {
+  "grass": 0.3,
+  "far": 0.6,
+  "stand": 0.7
+ }
+}

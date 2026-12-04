@@ -1,0 +1,23 @@
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 01:46:41)
+Time: 00:24.22 (Saving: 00:00.16)
+
+[bake] 801 objects, removed 11 outside faces
+Info: Baking map saved to internal image, save it externally or pack it
+[bake] 4096px x 48spp: 423s
+[bake] denoise 24s
+[bake] auto exposure: median 0.24 -> exposure +0.89 (room file said -0.10)
+[bake] clip guard: 10.6% texels near white at exposure +0.89 -> +0.74
+[bake] clip guard: 8.7% texels near white at exposure +0.74 -> +0.59
+[bake] clip guard: 7.2% texels near white at exposure +0.59 -> +0.44
+[bake] clip guard: 6.2% texels near white at exposure +0.44 -> +0.29
+[bake] clip guard: 4.6% texels near white at exposure +0.29 -> +0.14
+INFO Draco mesh compression is available, use library at /home/runner/blender/4.2/python/lib/python3.11/site-packages/libextern_draco.so
+15:07:03 | INFO: Starting glTF 2.0 export
+15:07:03 | INFO: Extracting primitive: grass
+15:07:03 | INFO: Primitives created: 1
+15:07:03 | INFO: Finished glTF 2.0 export in 0.043878793716430664 s
+
+[bake] /home/runner/work/VaQb/VaQb/out/stadium/stadium/model.glb: 2.20 MB, 39972 faces
+WORLD_OK /home/runner/work/VaQb/VaQb/out/stadium/stadium
+
+Blender quit
