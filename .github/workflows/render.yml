@@ -1,13 +1,9 @@
 name: render-shoes
 on:
+  push:
+    branches: ['claude/**']
+    paths: ['shoes/render.cfg']
   workflow_dispatch:
-    inputs:
-      step:      { description: 'рендерить каждый N-й кадр (2 = 15 к/с, дубли до 30)', default: '2' }
-      samples:   { description: 'сэмплы EEVEE', default: '8' }
-      width:     { description: 'ширина', default: '1920' }
-      height:    { description: 'высота', default: '1080' }
-      only:      { description: 'только эти планы (через запятую), пусто = все', default: '' }
-      chunk:     { description: 'кадров в куске', default: '150' }
 env:
   BLENDER_VER: 5.0.1
 jobs:
@@ -15,15 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      step: ${{ steps.m.outputs.step }}
+      samples: ${{ steps.m.outputs.samples }}
+      width: ${{ steps.m.outputs.width }}
+      height: ${{ steps.m.outputs.height }}
     steps:
       - uses: actions/checkout@v4
       - id: m
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT
-          import json, os
+          import json
+          cfg = json.load(open('shoes/render.cfg'))
           tl = json.load(open('shoes/timeline.json'))
-          only = [x for x in os.environ.get('ONLY','').split(',') if x]
-          step = int('${{ inputs.step }}'); ch = int('${{ inputs.chunk }}')
+          only = [x for x in cfg.get('only','').split(',') if x]
+          step = cfg['step']; ch = cfg['chunk']
           inc = []
           for s in tl:
               if only and s['id'] not in only: continue
@@ -31,9 +32,8 @@ jobs:
               for a in range(0, n, ch):
                   inc.append(dict(shot=s['id'], f0=a, f1=min(a+ch, n)-1))
           print('matrix=' + json.dumps({'include': inc}))
+          for k in ('step','samples','width','height'): print(f'{k}={cfg[k]}')
           PY
-        env:
-          ONLY: ${{ inputs.only }}
   render:
     needs: plan
     runs-on: ubuntu-latest
@@ -60,10 +60,10 @@ jobs:
       - name: render
         run: |
           cd shoes && python3 assets/chars.py 2>/dev/null || (pip install -q pillow numpy && python3 assets/chars.py)
-          F0=${{ matrix.f0 }}; F1=${{ matrix.f1 }}; STEP=${{ inputs.step }}
+          F0=${{ matrix.f0 }}; F1=${{ matrix.f1 }}; STEP=${{ needs.plan.outputs.step }}
           mkdir -p ../frames
           for try in 1 2 3 4 5; do
-            ~/blender/blender -b -P blender/render.py -- ${{ matrix.shot }} $F0 $F1 ../frames ${{ inputs.width }} ${{ inputs.height }} ${{ inputs.samples }} $STEP >/dev/null 2>&1 || true
+            ~/blender/blender -b -P blender/render.py -- ${{ matrix.shot }} $F0 $F1 ../frames ${{ needs.plan.outputs.width }} ${{ needs.plan.outputs.height }} ${{ needs.plan.outputs.samples }} $STEP >/dev/null 2>&1 || true
             N=$(ls ../frames | grep -c '^${{ matrix.shot }}_' || true); NEED=$(( (F1 - F0) / STEP + 1 ))
             [ "$N" -ge "$NEED" ] && break
           done
@@ -75,7 +75,7 @@ jobs:
           retention-days: 5
           compression-level: 0
   assemble:
-    needs: render
+    needs: [plan, render]
     if: ${{ always() && needs.render.result != 'cancelled' }}
     runs-on: ubuntu-latest
     steps:
@@ -83,6 +83,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: allframes, pattern: 'frames-*', merge-multiple: true }
       - run: sudo apt-get update -q && sudo apt-get install -y -q fonts-montserrat ffmpeg
-      - run: cd shoes && STEP=${{ inputs.step }} python3 assemble.py ../allframes voice.mp3 ../shoes_final.mp4
+      - run: cd shoes && STEP=${{ needs.plan.outputs.step }} python3 assemble.py ../allframes voice.mp3 ../shoes_final.mp4
       - uses: actions/upload-artifact@v4
         with: { name: shoes_final, path: shoes_final.mp4, retention-days: 14 }
