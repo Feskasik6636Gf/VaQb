@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir -p ~/blender && cd ~/blender
           curl -sfL https://download.blender.org/release/Blender5.0/blender-${BLENDER_VER}-linux-x64.tar.xz | tar xJ --strip-components=1
-          ./5.0/python/bin/python3.11 -m ensurepip -q && ./5.0/python/bin/python3.11 -m pip install -q pillow
+          ./5.0/python/bin/python3.11 -m ensurepip && ./5.0/python/bin/python3.11 -m pip install -q pillow
       - name: libs
         run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libxkbcommon0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libgl1-mesa-dri fonts-dejavu-core
       - name: render
