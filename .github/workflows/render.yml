@@ -1,0 +1,88 @@
+name: render-shoes
+on:
+  workflow_dispatch:
+    inputs:
+      step:      { description: 'рендерить каждый N-й кадр (2 = 15 к/с, дубли до 30)', default: '2' }
+      samples:   { description: 'сэмплы EEVEE', default: '8' }
+      width:     { description: 'ширина', default: '1920' }
+      height:    { description: 'высота', default: '1080' }
+      only:      { description: 'только эти планы (через запятую), пусто = все', default: '' }
+      chunk:     { description: 'кадров в куске', default: '150' }
+env:
+  BLENDER_VER: 5.0.1
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json, os
+          tl = json.load(open('shoes/timeline.json'))
+          only = [x for x in os.environ.get('ONLY','').split(',') if x]
+          step = int('${{ inputs.step }}'); ch = int('${{ inputs.chunk }}')
+          inc = []
+          for s in tl:
+              if only and s['id'] not in only: continue
+              n = s['frames']
+              for a in range(0, n, ch):
+                  inc.append(dict(shot=s['id'], f0=a, f1=min(a+ch, n)-1))
+          print('matrix=' + json.dumps({'include': inc}))
+          PY
+        env:
+          ONLY: ${{ inputs.only }}
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: bc
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VER }}-v2
+      - name: Blender
+        if: steps.bc.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender && cd ~/blender
+          curl -sfL https://download.blender.org/release/Blender5.0/blender-${BLENDER_VER}-linux-x64.tar.xz | tar xJ --strip-components=1
+          ./5.0/python/bin/python3.11 -m ensurepip -q && ./5.0/python/bin/python3.11 -m pip install -q pillow
+      - name: libs
+        run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libxkbcommon0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libgl1-mesa-dri fonts-dejavu-core
+      - name: render
+        run: |
+          cd shoes && python3 assets/chars.py 2>/dev/null || (pip install -q pillow numpy && python3 assets/chars.py)
+          F0=${{ matrix.f0 }}; F1=${{ matrix.f1 }}; STEP=${{ inputs.step }}
+          mkdir -p ../frames
+          for try in 1 2 3 4 5; do
+            ~/blender/blender -b -P blender/render.py -- ${{ matrix.shot }} $F0 $F1 ../frames ${{ inputs.width }} ${{ inputs.height }} ${{ inputs.samples }} $STEP >/dev/null 2>&1 || true
+            N=$(ls ../frames | grep -c '^${{ matrix.shot }}_' || true); NEED=$(( (F1 - F0) / STEP + 1 ))
+            [ "$N" -ge "$NEED" ] && break
+          done
+          ls ../frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shot }}-${{ matrix.f0 }}
+          path: frames/
+          retention-days: 5
+          compression-level: 0
+  assemble:
+    needs: render
+    if: ${{ always() && needs.render.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: allframes, pattern: 'frames-*', merge-multiple: true }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q fonts-montserrat ffmpeg
+      - run: cd shoes && STEP=${{ inputs.step }} python3 assemble.py ../allframes voice.mp3 ../shoes_final.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: shoes_final, path: shoes_final.mp4, retention-days: 14 }
