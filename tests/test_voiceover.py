@@ -38,6 +38,11 @@ class T(unittest.TestCase):
         tags = set(re.findall(r"\[([^\]]+)\]", " ".join(chunks)))
         self.assertGreaterEqual(len(tags), 8)
 
+    def test_russian_quoted_lines_are_not_headings(self):
+        for l in ('«Основание?»', '«Вы? Что вам нужно?»', '"Why?"', 'Мебельная…'):
+            self.assertFalse(annotate.is_heading(l), l)
+        self.assertTrue(annotate.is_heading('Ball cart dead stop'))
+
     def test_plain_has_no_tags(self):
         _, chunks = pipeline.prepare(RAW, "plain")
         self.assertNotRegex(" ".join(chunks), r"[\[\]]")

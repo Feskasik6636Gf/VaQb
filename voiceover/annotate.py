@@ -37,7 +37,7 @@ def split_sentences(text: str):
 
 def is_heading(line: str) -> bool:
     s = line.strip()
-    return bool(s) and not re.search(r"[.!?\"”]$", s) and len(s.split()) <= 6
+    return bool(s) and not re.search(r"[.!?…\"”»“]$", s) and len(s.split()) <= 6
 
 
 def is_title(line: str) -> bool:
