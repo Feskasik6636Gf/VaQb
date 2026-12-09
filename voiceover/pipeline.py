@@ -3,13 +3,18 @@ from . import annotate
 from .engines import get_engine
 
 
-def prepare(raw, mode="expressive", director="auto", limit=1200):
+def prepare(raw, mode="expressive", director="auto", limit=1200, directions=None):
     """-> (sentences, chunks). Проверяет, что текст не изменился."""
     sents = annotate.parse_script(raw)
     if mode == "plain":
         chunks = annotate.plain_chunks(sents, limit)
     else:
         dirs, used = None, "heuristic"
+        if directions:  # готовая режиссура (JSON [{i, emotion, pause_before}])
+            import json
+            from .director_llm import parse_directions
+            dirs, used = parse_directions(open(directions, encoding="utf-8").read(), len(sents)), "file"
+            director = "none"
         if director in ("auto", "llm"):
             try:
                 from .director_llm import llm_directions
@@ -33,10 +38,10 @@ def concat(parts, out):
     os.unlink(lst)
 
 
-def synthesize(raw, out, engine="fish", voice="Sawyer", mode="expressive", director="auto", model="auto", progress=print):
+def synthesize(raw, out, engine="fish", voice="Sawyer", mode="expressive", director="auto", model="auto", progress=print, directions=None):
     eng = get_engine(engine, **({"model": model} if engine == "fish" else {}))
     vid = eng.resolve_voice(voice)
-    _, chunks = prepare(raw, mode if eng.supports_directions else "plain", director)
+    _, chunks = prepare(raw, mode if eng.supports_directions else "plain", director, directions=directions)
     with tempfile.TemporaryDirectory() as d:
         parts = []
         for i, c in enumerate(chunks):
