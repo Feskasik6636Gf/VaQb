@@ -1,0 +1,87 @@
+[
+{
+"i": 0,
+"emotion": "bold, intriguing, confident",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "conversational, wry, explaining",
+"pause_before": false
+},
+{
+"i": 2,
+"emotion": "dry, matter-of-fact",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "wry, ironic",
+"pause_before": false
+},
+{
+"i": 4,
+"emotion": "building, conspiratorial, vivid",
+"pause_before": true
+},
+{
+"i": 5,
+"emotion": "brisk, dramatic",
+"pause_before": true
+},
+{
+"i": 6,
+"emotion": "incredulous, angry",
+"pause_before": false
+},
+{
+"i": 7,
+"emotion": "calm, confident",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "building, intrigued",
+"pause_before": true
+},
+{
+"i": 9,
+"emotion": "heavy, slow",
+"pause_before": false
+},
+{
+"i": 10,
+"emotion": "hopeful, rising",
+"pause_before": false
+},
+{
+"i": 11,
+"emotion": "triumphant, rhythmic, energetic",
+"pause_before": false
+},
+{
+"i": 12,
+"emotion": "thoughtful, explaining",
+"pause_before": true
+},
+{
+"i": 13,
+"emotion": "wry, ironic",
+"pause_before": false
+},
+{
+"i": 14,
+"emotion": "confident, vivid",
+"pause_before": true
+},
+{
+"i": 15,
+"emotion": "punchy, emphatic",
+"pause_before": false
+},
+{
+"i": 16,
+"emotion": "amused, triumphant, flowing",
+"pause_before": false
+}
+]
