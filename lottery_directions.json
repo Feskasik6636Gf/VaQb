@@ -1,0 +1,62 @@
+[
+{
+"i": 0,
+"emotion": "sly, conspiratorial, mischievous",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "casual, resigned, shrugging",
+"pause_before": false
+},
+{
+"i": 2,
+"emotion": "quick, tense, greedy",
+"pause_before": true
+},
+{
+"i": 3,
+"emotion": "sneaky, quiet, satisfied",
+"pause_before": false
+},
+{
+"i": 4,
+"emotion": "dreamy, amused, fast",
+"pause_before": true
+},
+{
+"i": 5,
+"emotion": "hopeful, building, cheerful",
+"pause_before": false
+},
+{
+"i": 6,
+"emotion": "warm, sweet, slightly ominous",
+"pause_before": false
+},
+{
+"i": 7,
+"emotion": "tense, quiet",
+"pause_before": true
+},
+{
+"i": 8,
+"emotion": "slow, building suspense",
+"pause_before": false
+},
+{
+"i": 9,
+"emotion": "sharp, dramatic reveal",
+"pause_before": false
+},
+{
+"i": 10,
+"emotion": "wry, conversational, explaining",
+"pause_before": true
+},
+{
+"i": 11,
+"emotion": "matter-of-fact, ironic",
+"pause_before": false
+}
+]
