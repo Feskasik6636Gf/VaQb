@@ -1,0 +1,47 @@
+[
+{
+"i": 0,
+"emotion": "bold, intriguing, storyteller",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "epic, grave, building",
+"pause_before": true
+},
+{
+"i": 2,
+"emotion": "vivid, dramatic, tense",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "sudden, still, hushed",
+"pause_before": false
+},
+{
+"i": 4,
+"emotion": "awestruck, slow, tense",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "conspiratorial, hushed, sly",
+"pause_before": true
+},
+{
+"i": 6,
+"emotion": "wry, conversational, explaining",
+"pause_before": true
+},
+{
+"i": 7,
+"emotion": "sly, amused, deadpan",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "smug, calm, final",
+"pause_before": false
+}
+]
