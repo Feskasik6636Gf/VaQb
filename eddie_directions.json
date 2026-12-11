@@ -1,0 +1,77 @@
+[
+{
+"i": 0,
+"emotion": "bold, intriguing, confident",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "vivid, immersive, tense",
+"pause_before": true
+},
+{
+"i": 2,
+"emotion": "calm, quiet, coolly polite",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "fast, intense, adrenaline",
+"pause_before": true
+},
+{
+"i": 4,
+"emotion": "sudden, stunned, deflated",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "puzzled, curious",
+"pause_before": true
+},
+{
+"i": 6,
+"emotion": "incredulous, emphatic",
+"pause_before": false
+},
+{
+"i": 7,
+"emotion": "humorous, wry",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "amazed, building",
+"pause_before": false
+},
+{
+"i": 9,
+"emotion": "quiet, mysterious, slow",
+"pause_before": true
+},
+{
+"i": 10,
+"emotion": "conversational, friendly, explaining",
+"pause_before": true
+},
+{
+"i": 11,
+"emotion": "light, quick, explaining",
+"pause_before": false
+},
+{
+"i": 12,
+"emotion": "thoughtful, slowing down",
+"pause_before": false
+},
+{
+"i": 13,
+"emotion": "calm, deliberate, revealing",
+"pause_before": true
+},
+{
+"i": 14,
+"emotion": "slow, confident, final",
+"pause_before": false
+}
+]
