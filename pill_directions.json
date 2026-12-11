@@ -1,0 +1,52 @@
+[
+{
+"i": 0,
+"emotion": "curious, intriguing, hooking",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "conversational, playful, curious",
+"pause_before": false
+},
+{
+"i": 2,
+"emotion": "amused, incredulous",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "explaining, matter-of-fact, building",
+"pause_before": false
+},
+{
+"i": 4,
+"emotion": "puzzled, emphatic, curious",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "vivid, imaginative, conversational",
+"pause_before": true
+},
+{
+"i": 6,
+"emotion": "playful, dramatic, loud",
+"pause_before": false
+},
+{
+"i": 7,
+"emotion": "sudden, energetic, dramatic",
+"pause_before": true
+},
+{
+"i": 8,
+"emotion": "comic, forceful, fast",
+"pause_before": false
+},
+{
+"i": 9,
+"emotion": "calm, wry, revealing",
+"pause_before": false
+}
+]
