@@ -1,0 +1,52 @@
+[
+{
+"i": 0,
+"emotion": "bold, intriguing, sly",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "conversational, wry, explaining",
+"pause_before": true
+},
+{
+"i": 2,
+"emotion": "ironic, rhythmic, building",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "amused, vivid",
+"pause_before": false
+},
+{
+"i": 4,
+"emotion": "sly, hushed, narrative",
+"pause_before": true
+},
+{
+"i": 5,
+"emotion": "hesitant, dry, comic",
+"pause_before": false
+},
+{
+"i": 6,
+"emotion": "ominous, building, slow",
+"pause_before": true
+},
+{
+"i": 7,
+"emotion": "sudden, quiet, menacing",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "tense, dramatic, building",
+"pause_before": false
+},
+{
+"i": 9,
+"emotion": "slow, deadpan, triumphant",
+"pause_before": true
+}
+]
