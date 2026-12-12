@@ -1,0 +1,57 @@
+[
+{
+"i": 0,
+"emotion": "bold, ominous, darkly humorous",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "vivid, dramatic, graphic",
+"pause_before": true
+},
+{
+"i": 2,
+"emotion": "wry, sardonic",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "building, sinister, intrigued",
+"pause_before": true
+},
+{
+"i": 4,
+"emotion": "slow, methodical, tense",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "vivid, grim, awestruck",
+"pause_before": false
+},
+{
+"i": 6,
+"emotion": "defiant, fast, energetic",
+"pause_before": true
+},
+{
+"i": 7,
+"emotion": "vivid, intense, dramatic",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "calm, shifting, wry",
+"pause_before": true
+},
+{
+"i": 9,
+"emotion": "sudden, punchy, emphatic",
+"pause_before": true
+},
+{
+"i": 10,
+"emotion": "powerful, slow, awestruck",
+"pause_before": false
+}
+]
