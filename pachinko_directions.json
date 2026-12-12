@@ -1,0 +1,57 @@
+[
+{
+"i": 0,
+"emotion": "bold, intriguing, puzzled",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "vivid, loud, energetic",
+"pause_before": true
+},
+{
+"i": 2,
+"emotion": "wry, deadpan",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "playful, building, bewildered",
+"pause_before": true
+},
+{
+"i": 4,
+"emotion": "deadpan, incredulous",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "quiet, curious, conspiratorial",
+"pause_before": true
+},
+{
+"i": 6,
+"emotion": "hushed, sneaky",
+"pause_before": false
+},
+{
+"i": 7,
+"emotion": "wry, conversational, revealing",
+"pause_before": true
+},
+{
+"i": 8,
+"emotion": "matter-of-fact, explaining",
+"pause_before": false
+},
+{
+"i": 9,
+"emotion": "clipped, emphatic",
+"pause_before": false
+},
+{
+"i": 10,
+"emotion": "amused, deadpan, triumphant",
+"pause_before": false
+}
+]
