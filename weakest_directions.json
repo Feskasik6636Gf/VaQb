@@ -1,0 +1,827 @@
+[
+{
+"i": 0,
+"emotion": "calm, intimate, quietly unsettling",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "calm, close",
+"pause_before": false
+},
+{
+"i": 2,
+"emotion": "quiet, helpless",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "quiet, helpless",
+"pause_before": false
+},
+{
+"i": 4,
+"emotion": "strained, effortful",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "weak, slow, vivid",
+"pause_before": false
+},
+{
+"i": 6,
+"emotion": "matter-of-fact, firm",
+"pause_before": true
+},
+{
+"i": 7,
+"emotion": "serious, deliberate",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "grave, awed, measured",
+"pause_before": true
+},
+{
+"i": 9,
+"emotion": "grave, slow",
+"pause_before": false
+},
+{
+"i": 10,
+"emotion": "grave, slow",
+"pause_before": false
+},
+{
+"i": 11,
+"emotion": "serious, explanatory",
+"pause_before": false
+},
+{
+"i": 12,
+"emotion": "dry, grave, relief",
+"pause_before": false
+},
+{
+"i": 13,
+"emotion": "quiet, tense",
+"pause_before": true
+},
+{
+"i": 14,
+"emotion": "slow, ominous",
+"pause_before": false
+},
+{
+"i": 15,
+"emotion": "heavy, struggling",
+"pause_before": true
+},
+{
+"i": 16,
+"emotion": "wry, soft",
+"pause_before": false
+},
+{
+"i": 17,
+"emotion": "light, conversational",
+"pause_before": false
+},
+{
+"i": 18,
+"emotion": "heavy, grave, vivid",
+"pause_before": false
+},
+{
+"i": 19,
+"emotion": "strained, effortful",
+"pause_before": false
+},
+{
+"i": 20,
+"emotion": "defeated, quiet",
+"pause_before": false
+},
+{
+"i": 21,
+"emotion": "thoughtful, dry, analytical",
+"pause_before": true
+},
+{
+"i": 22,
+"emotion": "deliberate, analytical",
+"pause_before": false
+},
+{
+"i": 23,
+"emotion": "deliberate",
+"pause_before": false
+},
+{
+"i": 24,
+"emotion": "quiet, stark",
+"pause_before": false
+},
+{
+"i": 25,
+"emotion": "resolved, small",
+"pause_before": false
+},
+{
+"i": 26,
+"emotion": "curious, informative, light",
+"pause_before": true
+},
+{
+"i": 27,
+"emotion": "wry, fond",
+"pause_before": false
+},
+{
+"i": 28,
+"emotion": "quiet, ominous",
+"pause_before": false
+},
+{
+"i": 29,
+"emotion": "strained, vivid, defeated",
+"pause_before": false
+},
+{
+"i": 30,
+"emotion": "dread, quiet",
+"pause_before": true
+},
+{
+"i": 31,
+"emotion": "hushed, horrified",
+"pause_before": false
+},
+{
+"i": 32,
+"emotion": "grim, wry, dark",
+"pause_before": false
+},
+{
+"i": 33,
+"emotion": "relieved, brief",
+"pause_before": true
+},
+{
+"i": 34,
+"emotion": "quiet, flat",
+"pause_before": false
+},
+{
+"i": 35,
+"emotion": "weary, vivid",
+"pause_before": false
+},
+{
+"i": 36,
+"emotion": "neutral, matter-of-fact",
+"pause_before": true
+},
+{
+"i": 37,
+"emotion": "flat",
+"pause_before": false
+},
+{
+"i": 38,
+"emotion": "helpless, quiet",
+"pause_before": false
+},
+{
+"i": 39,
+"emotion": "flat, heavy",
+"pause_before": false
+},
+{
+"i": 40,
+"emotion": "wry, tired, parched",
+"pause_before": true
+},
+{
+"i": 41,
+"emotion": "flat",
+"pause_before": false
+},
+{
+"i": 42,
+"emotion": "deadpan, stark",
+"pause_before": false
+},
+{
+"i": 43,
+"emotion": "grim, wry",
+"pause_before": false
+},
+{
+"i": 44,
+"emotion": "reflective, revealing",
+"pause_before": true
+},
+{
+"i": 45,
+"emotion": "conversational, gentle",
+"pause_before": false
+},
+{
+"i": 46,
+"emotion": "quiet, firm",
+"pause_before": false
+},
+{
+"i": 47,
+"emotion": "slow, emphatic, revealing",
+"pause_before": false
+},
+{
+"i": 48,
+"emotion": "expansive, explanatory, documentary",
+"pause_before": false
+},
+{
+"i": 49,
+"emotion": "quiet, emphatic, slow",
+"pause_before": false
+},
+{
+"i": 50,
+"emotion": "quiet, gentle",
+"pause_before": true
+},
+{
+"i": 51,
+"emotion": "soft",
+"pause_before": false
+},
+{
+"i": 52,
+"emotion": "strained, difficult, soft",
+"pause_before": false
+},
+{
+"i": 53,
+"emotion": "explaining, methodical",
+"pause_before": false
+},
+{
+"i": 54,
+"emotion": "breathy, fragile",
+"pause_before": false
+},
+{
+"i": 55,
+"emotion": "soft, intimate",
+"pause_before": false
+},
+{
+"i": 56,
+"emotion": "gentle, tender",
+"pause_before": true
+},
+{
+"i": 57,
+"emotion": "gentle, building tension",
+"pause_before": false
+},
+{
+"i": 58,
+"emotion": "tense, dread",
+"pause_before": true
+},
+{
+"i": 59,
+"emotion": "calm, deceptive",
+"pause_before": false
+},
+{
+"i": 60,
+"emotion": "explaining, building, intense",
+"pause_before": false
+},
+{
+"i": 61,
+"emotion": "grave, slow",
+"pause_before": false
+},
+{
+"i": 62,
+"emotion": "hushed, panic rising",
+"pause_before": false
+},
+{
+"i": 63,
+"emotion": "tense, urgent, explanatory",
+"pause_before": false
+},
+{
+"i": 64,
+"emotion": "grim, quiet",
+"pause_before": false
+},
+{
+"i": 65,
+"emotion": "weak, wry, sad",
+"pause_before": false
+},
+{
+"i": 66,
+"emotion": "matter-of-fact",
+"pause_before": false
+},
+{
+"i": 67,
+"emotion": "grave, quiet",
+"pause_before": false
+},
+{
+"i": 68,
+"emotion": "tired, quiet",
+"pause_before": true
+},
+{
+"i": 69,
+"emotion": "clinical, flat",
+"pause_before": false
+},
+{
+"i": 70,
+"emotion": "quiet, puzzled",
+"pause_before": false
+},
+{
+"i": 71,
+"emotion": "quiet, puzzled",
+"pause_before": false
+},
+{
+"i": 72,
+"emotion": "heavy, sad",
+"pause_before": false
+},
+{
+"i": 73,
+"emotion": "explaining, gentle, somber",
+"pause_before": false
+},
+{
+"i": 74,
+"emotion": "reflective, wistful",
+"pause_before": false
+},
+{
+"i": 75,
+"emotion": "wistful, quiet, awed",
+"pause_before": false
+},
+{
+"i": 76,
+"emotion": "quiet, somber",
+"pause_before": true
+},
+{
+"i": 77,
+"emotion": "quiet, somber",
+"pause_before": false
+},
+{
+"i": 78,
+"emotion": "reflective, slow, dawning",
+"pause_before": true
+},
+{
+"i": 79,
+"emotion": "gentle, ironic",
+"pause_before": false
+},
+{
+"i": 80,
+"emotion": "listing, light, wry",
+"pause_before": false
+},
+{
+"i": 81,
+"emotion": "firm, turning",
+"pause_before": false
+},
+{
+"i": 82,
+"emotion": "slow, emphatic, tender",
+"pause_before": false
+},
+{
+"i": 83,
+"emotion": "slow, tender",
+"pause_before": false
+},
+{
+"i": 84,
+"emotion": "slow",
+"pause_before": false
+},
+{
+"i": 85,
+"emotion": "slow",
+"pause_before": false
+},
+{
+"i": 86,
+"emotion": "hushed",
+"pause_before": false
+},
+{
+"i": 87,
+"emotion": "slow",
+"pause_before": false
+},
+{
+"i": 88,
+"emotion": "slow, quiet, gentle",
+"pause_before": false
+},
+{
+"i": 89,
+"emotion": "dry, bittersweet, humorous",
+"pause_before": true
+},
+{
+"i": 90,
+"emotion": "weak, helpless",
+"pause_before": false
+},
+{
+"i": 91,
+"emotion": "weary",
+"pause_before": false
+},
+{
+"i": 92,
+"emotion": "weary, frustrated, patient",
+"pause_before": false
+},
+{
+"i": 93,
+"emotion": "dry, wry, comic and sad",
+"pause_before": false
+},
+{
+"i": 94,
+"emotion": "grief, quiet, strained",
+"pause_before": false
+},
+{
+"i": 95,
+"emotion": "calmer, turning, steady",
+"pause_before": true
+},
+{
+"i": 96,
+"emotion": "matter-of-fact, descriptive",
+"pause_before": false
+},
+{
+"i": 97,
+"emotion": "tense, vivid, building",
+"pause_before": false
+},
+{
+"i": 98,
+"emotion": "vivid, quick",
+"pause_before": false
+},
+{
+"i": 99,
+"emotion": "vivid, quick",
+"pause_before": false
+},
+{
+"i": 100,
+"emotion": "vivid, wry",
+"pause_before": false
+},
+{
+"i": 101,
+"emotion": "vivid, wry, comic",
+"pause_before": false
+},
+{
+"i": 102,
+"emotion": "thoughtful, awed, revealing",
+"pause_before": true
+},
+{
+"i": 103,
+"emotion": "serious, measured, striking",
+"pause_before": false
+},
+{
+"i": 104,
+"emotion": "clipped, hard",
+"pause_before": false
+},
+{
+"i": 105,
+"emotion": "clipped, hard",
+"pause_before": false
+},
+{
+"i": 106,
+"emotion": "clipped, hard",
+"pause_before": false
+},
+{
+"i": 107,
+"emotion": "clipped, wry",
+"pause_before": false
+},
+{
+"i": 108,
+"emotion": "clipped",
+"pause_before": false
+},
+{
+"i": 109,
+"emotion": "slow, grave, building",
+"pause_before": false
+},
+{
+"i": 110,
+"emotion": "quiet, thoughtful, gentle",
+"pause_before": true
+},
+{
+"i": 111,
+"emotion": "reflective, soft",
+"pause_before": false
+},
+{
+"i": 112,
+"emotion": "quiet, firm",
+"pause_before": false
+},
+{
+"i": 113,
+"emotion": "slow, emphatic, sad",
+"pause_before": false
+},
+{
+"i": 114,
+"emotion": "wry, soft",
+"pause_before": true
+},
+{
+"i": 115,
+"emotion": "dry, irritated, quiet",
+"pause_before": false
+},
+{
+"i": 116,
+"emotion": "irritated, dry",
+"pause_before": false
+},
+{
+"i": 117,
+"emotion": "vivid, restrained anger",
+"pause_before": false
+},
+{
+"i": 118,
+"emotion": "thoughtful, measured",
+"pause_before": true
+},
+{
+"i": 119,
+"emotion": "slow, listing",
+"pause_before": false
+},
+{
+"i": 120,
+"emotion": "sad, quiet",
+"pause_before": false
+},
+{
+"i": 121,
+"emotion": "firm, warm, hopeful",
+"pause_before": true
+},
+{
+"i": 122,
+"emotion": "gentle, firm",
+"pause_before": false
+},
+{
+"i": 123,
+"emotion": "proud, steady, warm",
+"pause_before": false
+},
+{
+"i": 124,
+"emotion": "resolute, determined",
+"pause_before": true
+},
+{
+"i": 125,
+"emotion": "slow, emphatic",
+"pause_before": false
+},
+{
+"i": 126,
+"emotion": "vivid, sweeping, awed",
+"pause_before": false
+},
+{
+"i": 127,
+"emotion": "sweeping",
+"pause_before": false
+},
+{
+"i": 128,
+"emotion": "grand, awestruck",
+"pause_before": false
+},
+{
+"i": 129,
+"emotion": "firm, bold",
+"pause_before": false
+},
+{
+"i": 130,
+"emotion": "wry, admiring",
+"pause_before": false
+},
+{
+"i": 131,
+"emotion": "determined, quiet, hopeful",
+"pause_before": true
+},
+{
+"i": 132,
+"emotion": "focused, concentrated",
+"pause_before": false
+},
+{
+"i": 133,
+"emotion": "patient, wry",
+"pause_before": false
+},
+{
+"i": 134,
+"emotion": "patient, dry",
+"pause_before": false
+},
+{
+"i": 135,
+"emotion": "brightening, quicker, warm",
+"pause_before": false
+},
+{
+"i": 136,
+"emotion": "light, proud",
+"pause_before": true
+},
+{
+"i": 137,
+"emotion": "warm, laughing",
+"pause_before": false
+},
+{
+"i": 138,
+"emotion": "amused, playful, laughing",
+"pause_before": false
+},
+{
+"i": 139,
+"emotion": "quiet, tender",
+"pause_before": true
+},
+{
+"i": 140,
+"emotion": "soft, sad",
+"pause_before": false
+},
+{
+"i": 141,
+"emotion": "tender, aching",
+"pause_before": false
+},
+{
+"i": 142,
+"emotion": "slow, tender, quiet",
+"pause_before": false
+},
+{
+"i": 143,
+"emotion": "reflective, gentle",
+"pause_before": false
+},
+{
+"i": 144,
+"emotion": "warm, moved, quiet",
+"pause_before": false
+},
+{
+"i": 145,
+"emotion": "nostalgic, soft, wistful",
+"pause_before": true
+},
+{
+"i": 146,
+"emotion": "wistful, slow",
+"pause_before": false
+},
+{
+"i": 147,
+"emotion": "wistful, light",
+"pause_before": false
+},
+{
+"i": 148,
+"emotion": "dry, fond",
+"pause_before": false
+},
+{
+"i": 149,
+"emotion": "building, amazed, expansive",
+"pause_before": false
+},
+{
+"i": 150,
+"emotion": "wry, gentle, deflating",
+"pause_before": false
+},
+{
+"i": 151,
+"emotion": "serious, grounded, warm",
+"pause_before": true
+},
+{
+"i": 152,
+"emotion": "explanatory, calm",
+"pause_before": false
+},
+{
+"i": 153,
+"emotion": "firm, quiet",
+"pause_before": false
+},
+{
+"i": 154,
+"emotion": "warm, wry, dignified",
+"pause_before": false
+},
+{
+"i": 155,
+"emotion": "firm, calm, gentle",
+"pause_before": false
+},
+{
+"i": 156,
+"emotion": "warm, practical, gentle",
+"pause_before": false
+},
+{
+"i": 157,
+"emotion": "quiet, direct",
+"pause_before": false
+},
+{
+"i": 158,
+"emotion": "slow, deliberate, profound",
+"pause_before": true
+},
+{
+"i": 159,
+"emotion": "slow, warm, reflective",
+"pause_before": false
+},
+{
+"i": 160,
+"emotion": "quiet, wry, gentle",
+"pause_before": false
+},
+{
+"i": 161,
+"emotion": "quiet, gentle",
+"pause_before": false
+},
+{
+"i": 162,
+"emotion": "quiet, tender",
+"pause_before": false
+},
+{
+"i": 163,
+"emotion": "soft, warm, intimate, slow",
+"pause_before": true
+},
+{
+"i": 164,
+"emotion": "hushed, tender",
+"pause_before": false
+}
+]
