@@ -1,0 +1,142 @@
+[
+{
+"i": 0,
+"emotion": "bold, intriguing, steady",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "emphatic, clipped",
+"pause_before": false
+},
+{
+"i": 2,
+"emotion": "ominous, slow",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "quiet, atmospheric, cold",
+"pause_before": true
+},
+{
+"i": 4,
+"emotion": "hushed, tense, building",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "wry, bitter",
+"pause_before": true
+},
+{
+"i": 6,
+"emotion": "amused, mocking",
+"pause_before": false
+},
+{
+"i": 7,
+"emotion": "mocking, laughing",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "calm, firm, confident",
+"pause_before": false
+},
+{
+"i": 9,
+"emotion": "quiet, certain",
+"pause_before": false
+},
+{
+"i": 10,
+"emotion": "dry, ironic, weary",
+"pause_before": true
+},
+{
+"i": 11,
+"emotion": "flat, soft",
+"pause_before": false
+},
+{
+"i": 12,
+"emotion": "flat",
+"pause_before": false
+},
+{
+"i": 13,
+"emotion": "sarcastic, dry",
+"pause_before": false
+},
+{
+"i": 14,
+"emotion": "grave, serious, building",
+"pause_before": true
+},
+{
+"i": 15,
+"emotion": "clipped, tense",
+"pause_before": false
+},
+{
+"i": 16,
+"emotion": "hushed, tense",
+"pause_before": false
+},
+{
+"i": 17,
+"emotion": "hushed",
+"pause_before": false
+},
+{
+"i": 18,
+"emotion": "grim, dark, vivid",
+"pause_before": false
+},
+{
+"i": 19,
+"emotion": "sudden, sharp, intense",
+"pause_before": false
+},
+{
+"i": 20,
+"emotion": "intense, loud, fast",
+"pause_before": false
+},
+{
+"i": 21,
+"emotion": "grave, heavy, slow",
+"pause_before": false
+},
+{
+"i": 22,
+"emotion": "hushed, tense, awestruck",
+"pause_before": true
+},
+{
+"i": 23,
+"emotion": "quiet, vivid, calm",
+"pause_before": false
+},
+{
+"i": 24,
+"emotion": "tense, whispering, building",
+"pause_before": false
+},
+{
+"i": 25,
+"emotion": "relieved, quiet, proud",
+"pause_before": false
+},
+{
+"i": 26,
+"emotion": "warm, wry, brisk",
+"pause_before": true
+},
+{
+"i": 27,
+"emotion": "warm, quiet, respectful",
+"pause_before": false
+}
+]
