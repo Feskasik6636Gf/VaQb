@@ -1,0 +1,92 @@
+[
+{
+"i": 0,
+"emotion": "bold, intriguing, confident",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "vivid, immersive, building",
+"pause_before": true
+},
+{
+"i": 2,
+"emotion": "competitive, tense",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "matter-of-fact, quiet",
+"pause_before": false
+},
+{
+"i": 4,
+"emotion": "amused, building, dramatic",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "angry, shouting",
+"pause_before": true
+},
+{
+"i": 6,
+"emotion": "calm, wry, dismissive",
+"pause_before": false
+},
+{
+"i": 7,
+"emotion": "vivid, light, rhythmic, playful",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "wry, mocking",
+"pause_before": false
+},
+{
+"i": 9,
+"emotion": "ominous, building, quiet",
+"pause_before": true
+},
+{
+"i": 10,
+"emotion": "quiet, curious, intriguing",
+"pause_before": true
+},
+{
+"i": 11,
+"emotion": "calm, gentle",
+"pause_before": false
+},
+{
+"i": 12,
+"emotion": "wry, smug",
+"pause_before": false
+},
+{
+"i": 13,
+"emotion": "smug, mocking",
+"pause_before": false
+},
+{
+"i": 14,
+"emotion": "smug, mocking",
+"pause_before": false
+},
+{
+"i": 15,
+"emotion": "tense, ominous, building",
+"pause_before": true
+},
+{
+"i": 16,
+"emotion": "grim, intense, slow",
+"pause_before": false
+},
+{
+"i": 17,
+"emotion": "sudden, dramatic, ominous",
+"pause_before": true
+}
+]
