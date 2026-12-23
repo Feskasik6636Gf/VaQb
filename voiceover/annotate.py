@@ -48,11 +48,14 @@ def is_title(line: str) -> bool:
 def parse_script(raw: str):
     """-> список Sentence; заголовки сцен и название отбрасываются."""
     sents, new_scene, para = [], True, -1
+    first = True
     for line in raw.splitlines():
         s = line.strip()
         if not s or s.lower().startswith("сценарий:"):
             continue
-        if is_title(s) or is_heading(s):
+        is_first, first = first, False
+        # название (КАПСОМ) считаем только первой строкой файла: ЗАГЛАВНЫЕ строки внутри истории озвучиваются
+        if (is_first and is_title(s)) or is_heading(s):
             new_scene = True
             continue
         para += 1

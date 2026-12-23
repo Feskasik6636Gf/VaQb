@@ -23,7 +23,8 @@ class T(unittest.TestCase):
             self.assertTrue(all(len(c) < limit + 200 for c in chunks))
 
     def test_long_script(self):
-        long = "\n".join([RAW] * 20)
+        body = RAW.split("\n", 1)[1]  # без названия
+        long = "\n".join([RAW] + [body] * 19)
         sents, chunks = pipeline.prepare(long, "expressive", "heuristic")
         self.assertGreater(len(chunks), 20)
         self.assertEqual(len(sents), 20 * len(annotate.parse_script(RAW)))
@@ -42,6 +43,12 @@ class T(unittest.TestCase):
         for l in ('«Основание?»', '«Вы? Что вам нужно?»', '"Why?"', 'Мебельная…'):
             self.assertFalse(annotate.is_heading(l), l)
         self.assertTrue(annotate.is_heading('Ball cart dead stop'))
+
+    def test_caps_line_inside_story_is_voiced(self):
+        raw = 'Titel der Geschichte\n\nEr las das Heft.\nDIE LETZTE WOCHE DER BRÜDER BLITZ.\nEnde.'
+        self.assertIn('DIE LETZTE WOCHE DER BRÜDER BLITZ.', [x.text for x in annotate.parse_script(raw)])
+        raw2 = 'WHAT IF YOU WORE SHOES?\n\nHello there.'
+        self.assertEqual([x.text for x in annotate.parse_script(raw2)], ['Hello there.'])
 
     def test_plain_has_no_tags(self):
         _, chunks = pipeline.prepare(RAW, "plain")
