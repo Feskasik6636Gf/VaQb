@@ -1,0 +1,2187 @@
+[
+{
+"i": 0,
+"emotion": "playful, comic, quick",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 2,
+"emotion": "curious, playful",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "dry, comic, deadpan",
+"pause_before": false
+},
+{
+"i": 4,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 5,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 6,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 7,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 8,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 9,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 10,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 11,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 12,
+"emotion": "calm, conversational, wry",
+"pause_before": true
+},
+{
+"i": 13,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 14,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 15,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 16,
+"emotion": "curious, amused",
+"pause_before": false
+},
+{
+"i": 17,
+"emotion": "amused, light, teasing",
+"pause_before": false
+},
+{
+"i": 18,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 19,
+"emotion": "quiet, warm, a little wistful",
+"pause_before": true
+},
+{
+"i": 20,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 21,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 22,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 23,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 24,
+"emotion": "comic, surprised, quick",
+"pause_before": false
+},
+{
+"i": 25,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 26,
+"emotion": "curious, comic",
+"pause_before": false
+},
+{
+"i": 27,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 28,
+"emotion": "curious, light, wry",
+"pause_before": false
+},
+{
+"i": 29,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 30,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 31,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 32,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 33,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 34,
+"emotion": "curious, light, wry",
+"pause_before": false
+},
+{
+"i": 35,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 36,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 37,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 38,
+"emotion": "comic, startled, fast",
+"pause_before": false
+},
+{
+"i": 39,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 40,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 41,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 42,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 43,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 44,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 45,
+"emotion": "comic, startled, fast",
+"pause_before": false
+},
+{
+"i": 46,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 47,
+"emotion": "playful, upbeat, amused",
+"pause_before": true
+},
+{
+"i": 48,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 49,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 50,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 51,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 52,
+"emotion": "playful, comic, lively",
+"pause_before": false
+},
+{
+"i": 53,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 54,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 55,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 56,
+"emotion": "playful, comic, lively",
+"pause_before": false
+},
+{
+"i": 57,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 58,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 59,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 60,
+"emotion": "curious, playful",
+"pause_before": false
+},
+{
+"i": 61,
+"emotion": "playful, comic, lively",
+"pause_before": false
+},
+{
+"i": 62,
+"emotion": "curious, playful",
+"pause_before": false
+},
+{
+"i": 63,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 64,
+"emotion": "curious, adventurous",
+"pause_before": true
+},
+{
+"i": 65,
+"emotion": "adventurous, brisk, amused",
+"pause_before": false
+},
+{
+"i": 66,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 67,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 68,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 69,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 70,
+"emotion": "wonder, building, amused",
+"pause_before": false
+},
+{
+"i": 71,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 72,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 73,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 74,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 75,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 76,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 77,
+"emotion": "dry, comic, deadpan",
+"pause_before": false
+},
+{
+"i": 78,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 79,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 80,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 81,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 82,
+"emotion": "quiet, gentle, melancholic",
+"pause_before": true
+},
+{
+"i": 83,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 84,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 85,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 86,
+"emotion": "gentle, subdued, warm",
+"pause_before": false
+},
+{
+"i": 87,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 88,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 89,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 90,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 91,
+"emotion": "curious, gentle",
+"pause_before": false
+},
+{
+"i": 92,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 93,
+"emotion": "gentle, subdued, warm",
+"pause_before": false
+},
+{
+"i": 94,
+"emotion": "wonder, quiet, warm",
+"pause_before": false
+},
+{
+"i": 95,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 96,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 97,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 98,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 99,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 100,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 101,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 102,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 103,
+"emotion": "gentle, tender, quiet",
+"pause_before": false
+},
+{
+"i": 104,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 105,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 106,
+"emotion": "curious, gentle",
+"pause_before": false
+},
+{
+"i": 107,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 108,
+"emotion": "gentle, tender, quiet",
+"pause_before": false
+},
+{
+"i": 109,
+"emotion": "curious, nostalgic, warm",
+"pause_before": false
+},
+{
+"i": 110,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 111,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 112,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 113,
+"emotion": "curious, nostalgic, warm",
+"pause_before": false
+},
+{
+"i": 114,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 115,
+"emotion": "curious, nostalgic, warm",
+"pause_before": false
+},
+{
+"i": 116,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 117,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 118,
+"emotion": "curious, nostalgic, warm",
+"pause_before": false
+},
+{
+"i": 119,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 120,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 121,
+"emotion": "curious, nostalgic, warm",
+"pause_before": false
+},
+{
+"i": 122,
+"emotion": "warm, amused, storytelling",
+"pause_before": true
+},
+{
+"i": 123,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 124,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 125,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 126,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 127,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 128,
+"emotion": "curious, warm",
+"pause_before": false
+},
+{
+"i": 129,
+"emotion": "warm, amused, storytelling",
+"pause_before": false
+},
+{
+"i": 130,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 131,
+"emotion": "curious, warm",
+"pause_before": false
+},
+{
+"i": 132,
+"emotion": "warm, amused, storytelling",
+"pause_before": false
+},
+{
+"i": 133,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 134,
+"emotion": "wistful, quiet, tender",
+"pause_before": true
+},
+{
+"i": 135,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 136,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 137,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 138,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 139,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 140,
+"emotion": "wonder, hushed, excited",
+"pause_before": false
+},
+{
+"i": 141,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 142,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 143,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 144,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 145,
+"emotion": "warm, amused, wondering",
+"pause_before": false
+},
+{
+"i": 146,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 147,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 148,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 149,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 150,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 151,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 152,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 153,
+"emotion": "playful, comic, brisk",
+"pause_before": false
+},
+{
+"i": 154,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 155,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 156,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 157,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 158,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 159,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 160,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 161,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 162,
+"emotion": "comic, deadpan, light",
+"pause_before": false
+},
+{
+"i": 163,
+"emotion": "excited, loud, comic",
+"pause_before": false
+},
+{
+"i": 164,
+"emotion": "comic, deadpan, light",
+"pause_before": false
+},
+{
+"i": 165,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 166,
+"emotion": "comic, deadpan, light",
+"pause_before": false
+},
+{
+"i": 167,
+"emotion": "curious, comic",
+"pause_before": false
+},
+{
+"i": 168,
+"emotion": "comic, deadpan, light",
+"pause_before": false
+},
+{
+"i": 169,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 170,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 171,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 172,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 173,
+"emotion": "amused, dry, warm",
+"pause_before": true
+},
+{
+"i": 174,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 175,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 176,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 177,
+"emotion": "curious, amused",
+"pause_before": false
+},
+{
+"i": 178,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 179,
+"emotion": "amused, dry, warm",
+"pause_before": false
+},
+{
+"i": 180,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 181,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 182,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 183,
+"emotion": "comic, loud, playful",
+"pause_before": false
+},
+{
+"i": 184,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 185,
+"emotion": "excited, loud, comic",
+"pause_before": false
+},
+{
+"i": 186,
+"emotion": "curious, comic",
+"pause_before": false
+},
+{
+"i": 187,
+"emotion": "comic, loud, playful",
+"pause_before": false
+},
+{
+"i": 188,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 189,
+"emotion": "amused, wry, lively",
+"pause_before": false
+},
+{
+"i": 190,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 191,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 192,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 193,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 194,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 195,
+"emotion": "curious, amused",
+"pause_before": false
+},
+{
+"i": 196,
+"emotion": "amused, wry, lively",
+"pause_before": false
+},
+{
+"i": 197,
+"emotion": "curious, amused",
+"pause_before": false
+},
+{
+"i": 198,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 199,
+"emotion": "amused, wry, lively",
+"pause_before": false
+},
+{
+"i": 200,
+"emotion": "hushed, tense, curious",
+"pause_before": true
+},
+{
+"i": 201,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 202,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 203,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 204,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 205,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 206,
+"emotion": "hushed, tense, curious",
+"pause_before": false
+},
+{
+"i": 207,
+"emotion": "building, intrigued, quiet excitement",
+"pause_before": false
+},
+{
+"i": 208,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 209,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 210,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 211,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 212,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 213,
+"emotion": "curious, building",
+"pause_before": false
+},
+{
+"i": 214,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 215,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 216,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 217,
+"emotion": "curious, building",
+"pause_before": false
+},
+{
+"i": 218,
+"emotion": "building, intrigued, quiet excitement",
+"pause_before": false
+},
+{
+"i": 219,
+"emotion": "curious, building",
+"pause_before": false
+},
+{
+"i": 220,
+"emotion": "building, intrigued, quiet excitement",
+"pause_before": false
+},
+{
+"i": 221,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 222,
+"emotion": "curious, building",
+"pause_before": false
+},
+{
+"i": 223,
+"emotion": "building, intrigued, quiet excitement",
+"pause_before": false
+},
+{
+"i": 224,
+"emotion": "stunned, hushed, tender",
+"pause_before": false
+},
+{
+"i": 225,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 226,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 227,
+"emotion": "urgent, excited, breathless",
+"pause_before": false
+},
+{
+"i": 228,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 229,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 230,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 231,
+"emotion": "curious, urgent",
+"pause_before": false
+},
+{
+"i": 232,
+"emotion": "urgent, excited, breathless",
+"pause_before": false
+},
+{
+"i": 233,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 234,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 235,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 236,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 237,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 238,
+"emotion": "excited, loud, urgent",
+"pause_before": false
+},
+{
+"i": 239,
+"emotion": "urgent, excited, breathless",
+"pause_before": false
+},
+{
+"i": 240,
+"emotion": "wonder, awed, slow",
+"pause_before": false
+},
+{
+"i": 241,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 242,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 243,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 244,
+"emotion": "moved, warm, quiet",
+"pause_before": false
+},
+{
+"i": 245,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 246,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 247,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 248,
+"emotion": "laughing, warm, amused",
+"pause_before": false
+},
+{
+"i": 249,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 250,
+"emotion": "curious, laughing",
+"pause_before": false
+},
+{
+"i": 251,
+"emotion": "laughing, warm, amused",
+"pause_before": false
+},
+{
+"i": 252,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 253,
+"emotion": "gentle, tender, quiet",
+"pause_before": false
+},
+{
+"i": 254,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 255,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 256,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 257,
+"emotion": "hushed, emotional, soft",
+"pause_before": false
+},
+{
+"i": 258,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 259,
+"emotion": "quiet, reverent, careful",
+"pause_before": true
+},
+{
+"i": 260,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 261,
+"emotion": "quiet, reverent, careful",
+"pause_before": false
+},
+{
+"i": 262,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 263,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 264,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 265,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 266,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 267,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 268,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 269,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 270,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 271,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 272,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 273,
+"emotion": "tender, gentle",
+"pause_before": false
+},
+{
+"i": 274,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 275,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 276,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 277,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 278,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 279,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 280,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 281,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 282,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 283,
+"emotion": "tender, gentle",
+"pause_before": false
+},
+{
+"i": 284,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 285,
+"emotion": "uneasy, quiet, hushed",
+"pause_before": false
+},
+{
+"i": 286,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 287,
+"emotion": "stunned, flat, quiet",
+"pause_before": false
+},
+{
+"i": 288,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 289,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 290,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 291,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 292,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 293,
+"emotion": "soft, sad, tender",
+"pause_before": false
+},
+{
+"i": 294,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 295,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 296,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 297,
+"emotion": "curious, soft",
+"pause_before": false
+},
+{
+"i": 298,
+"emotion": "warm, nostalgic, gentle",
+"pause_before": true
+},
+{
+"i": 299,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 300,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 301,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 302,
+"emotion": "curious, warm",
+"pause_before": false
+},
+{
+"i": 303,
+"emotion": "warm, nostalgic, gentle",
+"pause_before": false
+},
+{
+"i": 304,
+"emotion": "curious, warm",
+"pause_before": false
+},
+{
+"i": 305,
+"emotion": "warm, nostalgic, gentle",
+"pause_before": false
+},
+{
+"i": 306,
+"emotion": "light, warm, amused",
+"pause_before": false
+},
+{
+"i": 307,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 308,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 309,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 310,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 311,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 312,
+"emotion": "dry, comic, brisk",
+"pause_before": false
+},
+{
+"i": 313,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 314,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 315,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 316,
+"emotion": "tense, practical, comic",
+"pause_before": true
+},
+{
+"i": 317,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 318,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 319,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 320,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 321,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 322,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 323,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 324,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 325,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 326,
+"emotion": "tense, practical, comic",
+"pause_before": false
+},
+{
+"i": 327,
+"emotion": "focused, determined, brisk",
+"pause_before": true
+},
+{
+"i": 328,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 329,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 330,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 331,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 332,
+"emotion": "curious, focused",
+"pause_before": false
+},
+{
+"i": 333,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 334,
+"emotion": "focused, determined, brisk",
+"pause_before": false
+},
+{
+"i": 335,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 336,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 337,
+"emotion": "curious, focused",
+"pause_before": false
+},
+{
+"i": 338,
+"emotion": "focused, determined, brisk",
+"pause_before": false
+},
+{
+"i": 339,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 340,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 341,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 342,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 343,
+"emotion": "curious, focused",
+"pause_before": false
+},
+{
+"i": 344,
+"emotion": "tense, comic, loud, urgent",
+"pause_before": true
+},
+{
+"i": 345,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 346,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 347,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 348,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 349,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 350,
+"emotion": "curious, tense",
+"pause_before": false
+},
+{
+"i": 351,
+"emotion": "tense, comic, loud, urgent",
+"pause_before": false
+},
+{
+"i": 352,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 353,
+"emotion": "curious, tense",
+"pause_before": false
+},
+{
+"i": 354,
+"emotion": "tense, comic, loud, urgent",
+"pause_before": false
+},
+{
+"i": 355,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 356,
+"emotion": "tense, building, breathless",
+"pause_before": false
+},
+{
+"i": 357,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 358,
+"emotion": "tense, building, breathless",
+"pause_before": false
+},
+{
+"i": 359,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 360,
+"emotion": "surprised, hushed, revealing",
+"pause_before": false
+},
+{
+"i": 361,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 362,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 363,
+"emotion": "tender, quiet, moved",
+"pause_before": true
+},
+{
+"i": 364,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 365,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 366,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 367,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 368,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 369,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 370,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 371,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 372,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 373,
+"emotion": "tender, quiet, moved",
+"pause_before": false
+},
+{
+"i": 374,
+"emotion": "gentle, bittersweet, hushed",
+"pause_before": false
+},
+{
+"i": 375,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 376,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 377,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 378,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 379,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 380,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 381,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 382,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 383,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 384,
+"emotion": "curious, gentle",
+"pause_before": false
+},
+{
+"i": 385,
+"emotion": "warm, dry, playful",
+"pause_before": false
+},
+{
+"i": 386,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 387,
+"emotion": "bright, warm, joyful, light",
+"pause_before": true
+},
+{
+"i": 388,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 389,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 390,
+"emotion": "curious, bright",
+"pause_before": false
+},
+{
+"i": 391,
+"emotion": "bright, warm, joyful, light",
+"pause_before": false
+},
+{
+"i": 392,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 393,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 394,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 395,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 396,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 397,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 398,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 399,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 400,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 401,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 402,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 403,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 404,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 405,
+"emotion": "happy, warm, lively",
+"pause_before": false
+},
+{
+"i": 406,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 407,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 408,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 409,
+"emotion": "curious, warm, playful",
+"pause_before": false
+},
+{
+"i": 410,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 411,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 412,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 413,
+"emotion": "curious, warm, playful",
+"pause_before": false
+},
+{
+"i": 414,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 415,
+"emotion": "curious, warm, playful",
+"pause_before": false
+},
+{
+"i": 416,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 417,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 418,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 419,
+"emotion": "curious, warm, playful",
+"pause_before": false
+},
+{
+"i": 420,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 421,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 422,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 423,
+"emotion": "curious, warm, playful",
+"pause_before": false
+},
+{
+"i": 424,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 425,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 426,
+"emotion": "curious, curious",
+"pause_before": false
+},
+{
+"i": 427,
+"emotion": "deadpan, short",
+"pause_before": false
+},
+{
+"i": 428,
+"emotion": "quiet, expectant, tender",
+"pause_before": false
+},
+{
+"i": 429,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 430,
+"emotion": "curious, quiet",
+"pause_before": false
+},
+{
+"i": 431,
+"emotion": "quiet, expectant, tender",
+"pause_before": false
+},
+{
+"i": 432,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 433,
+"emotion": "soft, tender, tearful, slow",
+"pause_before": true
+},
+{
+"i": 434,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 435,
+"emotion": "",
+"pause_before": false
+},
+{
+"i": 436,
+"emotion": "curious, soft",
+"pause_before": true
+}
+]
