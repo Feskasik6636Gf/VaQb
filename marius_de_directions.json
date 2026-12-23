@@ -1,0 +1,27 @@
+[
+{
+"i": 0,
+"emotion": "calm, mysterious, storytelling",
+"pause_before": false
+},
+{
+"i": 1,
+"emotion": "quiet, eerie",
+"pause_before": false
+},
+{
+"i": 2,
+"emotion": "tense, hushed",
+"pause_before": false
+},
+{
+"i": 3,
+"emotion": "gentle, uncanny",
+"pause_before": true
+},
+{
+"i": 4,
+"emotion": "slow, stunned, revealing",
+"pause_before": true
+}
+]
